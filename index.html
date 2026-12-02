@@ -440,6 +440,374 @@
       background: rgba(25, 36, 66, 0.78);
     }
 
+    .btn-cli {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 13px 20px;
+      border-radius: 999px;
+      background: rgba(9, 14, 28, 0.78);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(0, 255, 136, 0.36);
+      color: var(--accent-cos);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition-smooth);
+      box-shadow: 0 8px 24px rgba(0, 255, 136, 0.12);
+    }
+
+    .btn-cli:hover {
+      background: rgba(0, 255, 136, 0.14);
+      border-color: var(--accent-cos);
+      color: #f8fafc;
+      transform: translateY(-2px);
+      box-shadow: 0 12px 30px rgba(0, 255, 136, 0.24);
+    }
+
+    .btn-cli-prompt {
+      color: var(--accent-sin);
+      font-weight: 700;
+    }
+
+    /* ==========================================================================
+       INTERACTIVE CLI TERMINAL MODAL (macOS / Linux Glass Style)
+       ========================================================================== */
+    .cli-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      background: rgba(3, 5, 12, 0.78);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: clamp(12px, 3vw, 28px);
+      opacity: 0;
+      transition: opacity 0.22s ease;
+    }
+
+    .cli-overlay.open {
+      display: flex;
+      opacity: 1;
+    }
+
+    .cli-overlay.fullscreen-overlay {
+      padding: 0;
+    }
+
+    .cli-window {
+      width: 100%;
+      max-width: 820px;
+      height: min(560px, 82vh);
+      background: rgba(7, 11, 22, 0.96);
+      border: 1px solid rgba(0, 240, 255, 0.34);
+      border-radius: 16px;
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.85), 0 0 36px rgba(0, 240, 255, 0.14);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      transform: translateY(10px) scale(0.985);
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+                  width 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+                  max-width 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+                  height 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+                  border-radius 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .cli-overlay.open .cli-window {
+      transform: translateY(0) scale(1);
+    }
+
+    .cli-window.maximized {
+      width: 100vw;
+      max-width: 100vw;
+      height: 100vh;
+      border-radius: 0;
+      border: none;
+    }
+
+    /* Minimized Floating Dock Pill (Bottom-Right above trig-dock) */
+    .cli-minimized-dock {
+      position: fixed;
+      right: clamp(16px, 4vw, 48px);
+      bottom: 66px;
+      z-index: 115;
+      display: none;
+      align-items: center;
+      gap: 9px;
+      padding: 10px 16px;
+      border-radius: 999px;
+      background: rgba(9, 14, 28, 0.92);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(0, 255, 136, 0.48);
+      color: var(--text-primary);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.68), 0 0 22px rgba(0, 255, 136, 0.2);
+      transition: var(--transition-smooth);
+      min-height: 42px;
+      touch-action: manipulation;
+    }
+
+    .cli-minimized-dock.visible {
+      display: inline-flex;
+      animation: viewFadeIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .cli-minimized-dock:hover {
+      background: rgba(15, 24, 46, 0.96);
+      border-color: var(--accent-cos);
+      transform: translateY(-2px);
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.75), 0 0 26px rgba(0, 255, 136, 0.32);
+    }
+
+    .cli-minimized-dock .cli-dock-pulse {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent-cos);
+      box-shadow: 0 0 8px var(--accent-cos);
+    }
+
+    .cli-minimized-dock .cli-dock-prompt {
+      color: var(--accent-sin);
+      font-weight: 700;
+    }
+
+    /* Matrix Theme Mode for Terminal Easter Egg */
+    .cli-window.matrix-mode {
+      background: rgba(1, 8, 2, 0.98);
+      border-color: #00ff41;
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.92), 0 0 42px rgba(0, 255, 65, 0.28);
+    }
+
+    .cli-window.matrix-mode .cli-titlebar {
+      background: rgba(2, 18, 5, 0.96);
+      border-bottom-color: rgba(0, 255, 65, 0.3);
+    }
+
+    .cli-window.matrix-mode .cli-title-text,
+    .cli-window.matrix-mode .cli-esc-hint,
+    .cli-window.matrix-mode .cli-body,
+    .cli-window.matrix-mode .cli-output,
+    .cli-window.matrix-mode .cli-cmd-echo,
+    .cli-window.matrix-mode .cli-prompt-user,
+    .cli-window.matrix-mode .cli-input,
+    .cli-window.matrix-mode .cli-output .c-sin,
+    .cli-window.matrix-mode .cli-output .c-cos,
+    .cli-window.matrix-mode .cli-output .c-tan,
+    .cli-window.matrix-mode .cli-output .c-gold,
+    .cli-window.matrix-mode .cli-output .c-muted,
+    .cli-window.matrix-mode .cli-output a {
+      color: #00ff41 !important;
+      text-shadow: 0 0 6px rgba(0, 255, 65, 0.45);
+    }
+
+    .cli-window.matrix-mode .cli-input {
+      caret-color: #00ff41;
+    }
+
+    .cli-window.matrix-mode .cli-item-block {
+      border-left-color: rgba(0, 255, 65, 0.45);
+    }
+
+    .cli-ascii {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      line-height: 1.25;
+      color: var(--accent-gold);
+      white-space: pre;
+      margin: 4px 0 8px;
+    }
+
+    .cli-titlebar {
+      height: 42px;
+      padding: 0 16px;
+      background: rgba(15, 23, 42, 0.92);
+      border-bottom: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      user-select: none;
+      flex-shrink: 0;
+    }
+
+    .cli-traffic-lights {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .cli-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      border: none;
+      padding: 0;
+      display: inline-grid;
+      place-items: center;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      font-weight: 800;
+      line-height: 1;
+      color: transparent;
+      cursor: pointer;
+      transition: transform 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .cli-traffic-lights:hover .cli-dot,
+    .cli-dot:focus-visible {
+      color: rgba(15, 23, 42, 0.88);
+    }
+
+    .cli-dot.close {
+      background: #ff5f56;
+      box-shadow: 0 0 8px rgba(255, 95, 86, 0.45);
+    }
+
+    .cli-dot.close:hover {
+      color: #4c0505;
+      transform: scale(1.12);
+    }
+
+    .cli-dot.minimize {
+      background: #ffbd2e;
+      box-shadow: 0 0 8px rgba(255, 189, 46, 0.35);
+    }
+
+    .cli-dot.minimize:hover {
+      color: #451a03;
+      transform: scale(1.12);
+    }
+
+    .cli-dot.maximize {
+      background: #27c93f;
+      box-shadow: 0 0 8px rgba(39, 201, 63, 0.35);
+    }
+
+    .cli-dot.maximize:hover {
+      color: #052e16;
+      transform: scale(1.12);
+    }
+
+    .cli-title-text {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.76rem;
+      color: var(--text-secondary);
+      letter-spacing: 0.03em;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .cli-esc-hint {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.68rem;
+      color: var(--text-muted);
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border-subtle);
+      padding: 2px 7px;
+      border-radius: 5px;
+    }
+
+    .cli-body {
+      flex: 1;
+      padding: 18px 20px;
+      overflow-y: auto;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.84rem;
+      line-height: 1.62;
+      color: #e2e8f0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      cursor: text;
+    }
+
+    .cli-body::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    .cli-body::-webkit-scrollbar-thumb {
+      background: rgba(148, 163, 184, 0.25);
+      border-radius: 999px;
+    }
+
+    .cli-entry {
+      word-break: break-word;
+    }
+
+    .cli-cmd-echo {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    .cli-prompt-user {
+      color: var(--accent-cos);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .cli-output {
+      margin-top: 4px;
+      padding-left: 2px;
+      color: #cbd5e1;
+    }
+
+    .cli-output .c-sin { color: var(--accent-sin); font-weight: 600; }
+    .cli-output .c-cos { color: var(--accent-cos); font-weight: 600; }
+    .cli-output .c-tan { color: var(--accent-tan); font-weight: 600; }
+    .cli-output .c-gold { color: var(--accent-gold); font-weight: 600; }
+    .cli-output .c-muted { color: var(--text-secondary); }
+
+    .cli-output a {
+      color: var(--accent-sin);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .cli-output a:hover {
+      color: var(--accent-cos);
+    }
+
+    .cli-item-block {
+      margin-bottom: 10px;
+      padding-left: 10px;
+      border-left: 2px solid rgba(0, 240, 255, 0.35);
+    }
+
+    .cli-item-block:last-child {
+      margin-bottom: 0;
+    }
+
+    .cli-input-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 2px;
+    }
+
+    .cli-input {
+      flex: 1;
+      min-width: 0;
+      background: transparent;
+      border: none;
+      outline: none;
+      color: var(--text-primary);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.84rem;
+      caret-color: var(--accent-sin);
+    }
+
     /* ==========================================================================
        FROSTED GLASS CONTENT PANELS
        ========================================================================== */
@@ -863,6 +1231,73 @@
       border-color: var(--accent-tan);
     }
 
+    .action-btn.youtube {
+      border-color: rgba(255, 68, 68, 0.48);
+      background: linear-gradient(135deg, rgba(255, 0, 51, 0.2), rgba(255, 0, 127, 0.14));
+      box-shadow: 0 6px 20px rgba(255, 0, 51, 0.14);
+    }
+
+    .action-btn.youtube:hover {
+      background: linear-gradient(135deg, rgba(255, 0, 51, 0.34), rgba(255, 0, 127, 0.24));
+      border-color: #ff3b3b;
+      box-shadow: 0 8px 24px rgba(255, 0, 51, 0.26);
+      transform: translateY(-1px);
+    }
+
+    /* ==========================================================================
+       DESTROY / SUDO RM -RF / VISUAL ILLUSION OVERLAY
+       ========================================================================== */
+    .destroy-illusion-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background-color: #050811;
+      overflow: hidden;
+      pointer-events: all;
+      user-select: none;
+      touch-action: none;
+      transition: background-color 0.45s ease;
+    }
+
+    .destroy-illusion-overlay.whiteout {
+      background-color: #ffffff;
+    }
+
+    .destroy-clone-stage {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+    }
+
+    .destroy-clone-stage * {
+      animation: none !important;
+      transition: none !important;
+    }
+
+    .destroy-status-msg {
+      position: fixed;
+      inset: 0;
+      z-index: 10000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      text-align: center;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: clamp(0.98rem, 2.6vw, 1.35rem);
+      font-weight: 700;
+      color: #050811;
+      letter-spacing: -0.01em;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease;
+    }
+
+    .destroy-status-msg.visible {
+      opacity: 1;
+    }
+
     /* ==========================================================================
        DISCRETE BOTTOM-RIGHT TELEMETRY & SIMULATION CONTROLS
        ========================================================================== */
@@ -1050,12 +1485,50 @@
       }
 
       .btn-explore,
-      .btn-ghost {
+      .btn-ghost,
+      .btn-cli {
         flex: 1 1 auto;
         justify-content: center;
         padding: 12px 16px;
         font-size: 0.86rem;
         min-height: 44px;
+      }
+
+      .cli-window {
+        height: min(520px, 84vh);
+      }
+
+      .cli-window.maximized {
+        height: 100vh;
+        height: 100dvh;
+      }
+
+      .cli-dot {
+        width: 18px;
+        height: 18px;
+        font-size: 11px;
+        color: rgba(15, 23, 42, 0.72);
+      }
+
+      .cli-minimized-dock {
+        right: 12px;
+        bottom: 92px;
+        padding: 10px 14px;
+        font-size: 0.78rem;
+        min-height: 44px;
+      }
+
+      .cli-body {
+        padding: 14px;
+        font-size: 0.78rem;
+      }
+
+      .cli-input {
+        font-size: 16px; /* Prevents iOS auto-zoom on focus */
+      }
+
+      .cli-esc-hint {
+        display: none;
       }
 
       .glass-panel {
@@ -1168,7 +1641,8 @@
       }
 
       .btn-explore,
-      .btn-ghost {
+      .btn-ghost,
+      .btn-cli {
         width: 100%;
       }
     }
@@ -1277,6 +1751,10 @@
           <button type="button" class="btn-ghost" data-target="stack">
             <span id="btnStackText">Stack &amp; Education</span>
           </button>
+          <button type="button" class="btn-cli" id="btnOpenCli" aria-haspopup="dialog" aria-controls="cliModalOverlay">
+            <span class="btn-cli-prompt">&gt;_</span>
+            <span id="btnCliText">Terminal</span>
+          </button>
         </div>
       </div>
     </section>
@@ -1374,6 +1852,52 @@
   <div class="toast-banner" id="toastBanner" role="status" aria-live="polite"></div>
 
   <!-- =======================================================================
+       INTERACTIVE CLI TERMINAL MODAL OVERLAY
+       ======================================================================= -->
+  <div class="cli-overlay" id="cliModalOverlay" role="dialog" aria-modal="true" aria-labelledby="cliWindowTitle">
+    <div class="cli-window" id="cliWindow">
+      <div class="cli-titlebar" id="cliTitlebar">
+        <div class="cli-traffic-lights">
+          <button type="button" class="cli-dot close" id="cliCloseBtn" title="Close (ESC)" aria-label="Close terminal">×</button>
+          <button type="button" class="cli-dot minimize" id="cliMinimizeBtn" title="Minimize" aria-label="Minimize terminal">−</button>
+          <button type="button" class="cli-dot maximize" id="cliMaximizeBtn" title="Maximize / Restore" aria-label="Maximize or restore terminal">+</button>
+        </div>
+        <div class="cli-title-text" id="cliWindowTitle">binotto@resume: ~ (zsh)</div>
+        <span class="cli-esc-hint">ESC</span>
+      </div>
+
+      <div class="cli-body" id="cliBody">
+        <div id="cliOutputHistory"></div>
+        <div class="cli-input-row">
+          <span class="cli-prompt-user" id="cliPromptLabel">guest@binotto:~$</span>
+          <input
+            type="text"
+            class="cli-input"
+            id="cliInput"
+            autocomplete="off"
+            autocorrect="off"
+            autocapitalize="off"
+            spellcheck="false"
+            aria-label="Terminal command input"
+          />
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Minimized Floating Pill for Interactive Terminal -->
+  <button
+    type="button"
+    class="cli-minimized-dock"
+    id="cliMinimizedDock"
+    aria-label="Restore minimized terminal"
+  >
+    <span class="cli-dock-pulse" aria-hidden="true"></span>
+    <span class="cli-dock-prompt">&gt;_</span>
+    <span id="cliMinimizedLabel">Terminal</span>
+  </button>
+
+  <!-- =======================================================================
        JAVASCRIPT ENGINE: VIEW NAVIGATION, VCARD GENERATOR & 60FPS CANVAS
        ======================================================================= -->
   <script>
@@ -1435,6 +1959,12 @@
         </svg>
       `;
 
+      const youtubeIconSvg = `
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M23.5 6.19a3.02 3.02 0 0 0-2.12-2.14C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.38.55A3.02 3.02 0 0 0 .5 6.19 31.6 31.6 0 0 0 0 12a31.6 31.6 0 0 0 .5 5.81 3.02 3.02 0 0 0 2.12 2.14c1.88.55 9.38.55 9.38.55s7.5 0 9.38-.55a3.02 3.02 0 0 0 2.12-2.14A31.6 31.6 0 0 0 24 12a31.6 31.6 0 0 0-.5-5.81ZM9.55 15.57V8.43L15.82 12l-6.27 3.57Z"/>
+        </svg>
+      `;
+
       const translations = {
         en: {
           resumePill: 'Interactive Resume',
@@ -1449,6 +1979,7 @@
           heroLine3: 'feel free to continue',
           btnExploreText: 'Explore Experience',
           btnStackText: 'Stack & Education',
+          btnCliText: 'Terminal',
           expTag: '01 // Career Timeline',
           experienceHeading: 'Professional Experience',
           expSubtitle: 'Complete trajectory spanning connected cloud healthcare ecosystems (Medcloud), B2B financial & insurance brokerage platforms (Quiver / Dimensa TOTVS), As-Is/To-Be business process analysis, full-stack web development, and industrial IT operations.',
@@ -1471,6 +2002,88 @@
           toastAlien: '🛸 Beam activated — opening Contact!',
           toastJupiter: '🪐💥 JUPITER SHATTERED!',
           toastBigBang: '💥 25.0x SINGULARITY REACHED — BIG BANG!',
+          cliWelcome: `Welcome! Type <span class="c-cos">help</span> and press <span class="c-gold">Enter</span> to explore <span class="c-sin">Luiz Matheus Binotto</span>'s interactive resume.<br><span class="c-muted">Tips: <span class="c-gold">Tab</span> to autocomplete • <span class="c-gold">↑/↓</span> for history • <span class="c-gold">ESC</span> to close.</span>`,
+          cliHelp: `
+            <div><span class="c-gold">Core Commands:</span></div>
+            <div>• <span class="c-cos">help</span>             — List available commands</div>
+            <div>• <span class="c-cos">whoami</span>           — Executive summary &amp; profile overview</div>
+            <div>• <span class="c-cos">experience</span>       — Career timeline (Medcloud, Dimensa/TOTVS, etc.)</div>
+            <div>• <span class="c-cos">stack</span>            — Technical stack, databases, BPM, networks &amp; dev</div>
+            <div>• <span class="c-cos">education</span>        — Academic degrees &amp; certifications</div>
+            <div>• <span class="c-cos">playground</span>       — Browser mini-games (Masmorra &amp; Pico Paraná)</div>
+            <div>• <span class="c-cos">contact</span>          — WhatsApp, LinkedIn, GitHub, Instagram &amp; vCard</div>
+            <div>• <span class="c-cos">goto &lt;section&gt;</span>   — Close terminal &amp; jump to <span class="c-sin">home</span>, <span class="c-sin">experience</span>, <span class="c-sin">stack</span>, <span class="c-sin">playground</span>, or <span class="c-sin">contact</span></div>
+            <div>• <span class="c-cos">clear</span>            — Clear terminal screen</div>
+            <div>• <span class="c-cos">exit</span>             — Close terminal modal</div>
+            <div style="margin-top:6px;"><span class="c-muted">💡 Psst... curious minds might also find a few hidden commands (try <span class="c-tan">coffee</span>, <span class="c-tan">matrix</span>, <span class="c-tan">python</span>, or <span class="c-tan">sudo hire-me</span>).</span></div>
+          `,
+          cliWhoami: `
+            <div><span class="c-sin">Luiz Matheus Binotto</span> <span class="c-muted">| Application Analyst I &amp; Systems/Process Analyst</span></div>
+            <div>Location: <span class="c-gold">Ponta Grossa, PR, Brazil</span> • Dual Citizenship (<span class="c-cos">German / European &amp; Brazilian</span>)</div>
+            <div style="margin-top:4px;">Specialist in cloud healthcare SaaS ecosystems (EHR, RIS, PACS, TISS/TUSS), B2B financial &amp; insurance brokerage platforms (Quiver / Dimensa TOTVS), As-Is/To-Be process optimization, complex SQL diagnostics, ITSM/ITIL governance, and full-stack web development. Also active as a certified aerial cinematographer (DJI Air 3) &amp; photographer (<span class="c-tan">@shotsbybinotto</span>).</div>
+          `,
+          cliExperience: `
+            <div class="cli-item-block"><span class="c-sin">[Dec 2026 — Present]</span> <strong>Application Analyst I</strong> @ <span class="c-cos">Medcloud</span><br><span class="c-muted">Cloud healthcare SaaS (EHR, RIS, PACS, Teleradiology), TISS/TUSS workflows, As-Is/To-Be mapping, SQL root-cause analysis, LGPD/HIPAA &amp; Go-Live operations.</span></div>
+            <div class="cli-item-block"><span class="c-cos">[Aug 2020 — May 2026]</span> <strong>Support Analyst II</strong> @ <span class="c-cos">Dimensa / TOTVS</span><br><span class="c-muted">Mission-critical B2B insurance brokerage platforms (Quiver Plus, MAX, IN, Virtual), Multicálculo, SQL production diagnostics, ERP Go-Live &amp; ITSM/ITIL governance.</span></div>
+            <div class="cli-item-block"><span class="c-sin">[Jul 2019 — Oct 2019]</span> <strong>Junior Systems Developer</strong> @ <span class="c-cos">Minhas Audiências</span><br><span class="c-muted">Full-stack legal SaaS development with Node.js, AngularJS, MongoDB, and RESTful APIs.</span></div>
+            <div class="cli-item-block"><span class="c-tan">[Sep 2018 — Apr 2019]</span> <strong>Junior Technical Support Analyst</strong> @ <span class="c-cos">Medcloud</span><br><span class="c-muted">Frontline N1/N2 cloud SaaS support, integration monitoring, and clinical onboarding.</span></div>
+            <div class="cli-item-block"><span class="c-gold">[Apr 2018 — Sep 2018]</span> <strong>Junior IT Support</strong> @ <span class="c-cos">Grupo Marista</span><br><span class="c-muted">LAN/WAN infrastructure, access policies, and enterprise workstation support.</span></div>
+            <div class="cli-item-block"><span class="c-sin">[Feb 2016 — Dec 2017]</span> <strong>IT Support Assistant (Intern)</strong> @ <span class="c-cos">Continental</span><br><span class="c-muted">Manufacturing plant &amp; corporate IT support, industrial data collectors, and global compliance.</span></div>
+            <div class="cli-item-block"><span class="c-cos">[Jan 2015 — Dec 2015]</span> <strong>IT Support Assistant (Intern)</strong> @ <span class="c-cos">Prefeitura Municipal de Carambeí</span><br><span class="c-muted">Public management systems, routers/switches, and backup routines.</span></div>
+          `,
+          cliStack: `
+            <div><span class="c-sin">Data &amp; BI:</span> SQL, PostgreSQL, NoSQL, MongoDB, Power BI, Advanced Excel</div>
+            <div><span class="c-cos">BPM, Governance &amp; ERP:</span> As-Is / To-Be Process Modeling, Process Optimization, ITSM / ITIL, SLA / KPI Management, SAP MM</div>
+            <div><span class="c-gold">Infrastructure &amp; Networks:</span> Windows &amp; Linux Administration, Server Virtualization, Network Security, IoT, TCP/IP &amp; Cloud</div>
+            <div><span class="c-tan">Web &amp; Programming:</span> JavaScript, Python, Node.js, Angular, React, REST APIs</div>
+          `,
+          cliEducation: `
+            <div class="cli-item-block"><span class="c-cos">[2022 – Present | In Progress]</span> <strong>B.Tech in Management Processes</strong><br><span class="c-muted">Focus: Business Analytical Intelligence, Process Modeling &amp; Optimization, Governance &amp; Compliance.</span></div>
+            <div class="cli-item-block"><span class="c-sin">[2022 – 2024 | Completed]</span> <strong>Postgraduate Specialization in Computer Networks</strong><br><span class="c-muted">Focus: Corporate Network Architecture, Security, Protocols &amp; High-Availability IT Infrastructure.</span></div>
+            <div class="cli-item-block"><span class="c-sin">[2015 – 2017 | Completed]</span> <strong>B.Tech in Systems Analysis &amp; Development</strong><br><span class="c-muted">Focus: Software Engineering, Web Systems Architecture, SQL Databases &amp; Information Security.</span></div>
+            <div class="cli-item-block"><span class="c-gold">[Certifications &amp; Languages]</span> English Language Studies (CCAA — In Progress) • Excellence in Customer Service (V2 Consulting, 02/2021)</div>
+          `,
+          cliPlayground: `
+            <div class="cli-item-block"><span class="c-cos">1. Masmorra (Puzzle)</span> — Dungeon logic puzzle built for the browser.<br>Launch: <a href="https://binootto.github.io/masmorra/" target="_blank" rel="noopener noreferrer">https://binootto.github.io/masmorra/</a></div>
+            <div class="cli-item-block"><span class="c-sin">2. Pico Paraná (Adventure)</span> — Climb the highest peak in Southern Brazil.<br>Launch: <a href="https://binootto.github.io/picoparana/" target="_blank" rel="noopener noreferrer">https://binootto.github.io/picoparana/</a></div>
+          `,
+          cliContact: `
+            <div>• <span class="c-cos">Phone / WhatsApp:</span> <a href="https://web.whatsapp.com/send?phone=5542999095468" target="_blank" rel="noopener noreferrer">+55 (42) 99909-5468</a></div>
+            <div>• <span class="c-sin">LinkedIn:</span> <a href="https://www.linkedin.com/in/matheus-binotto-b944622ba/" target="_blank" rel="noopener noreferrer">linkedin.com/in/matheus-binotto-b944622ba</a></div>
+            <div>• <span class="c-sin">GitHub:</span> <a href="https://github.com/Binotto" target="_blank" rel="noopener noreferrer">github.com/Binotto</a></div>
+            <div>• <span class="c-tan">Gaming &amp; Gameplays (YouTube):</span> <a href="https://www.youtube.com/@binottera" target="_blank" rel="noopener noreferrer">youtube.com/@binottera</a></div>
+            <div>• <span class="c-tan">Photography &amp; Drone:</span> <a href="https://www.instagram.com/shotsbybinotto/" target="_blank" rel="noopener noreferrer">@shotsbybinotto</a></div>
+          `,
+          cliSudoHire: `
+            <div><span class="c-cos">[sudo] password for recruiter: ********</span></div>
+            <div><span class="c-sin">✔ Permission granted!</span> Initializing hiring protocol for <span class="c-gold">Luiz Matheus Binotto</span>...</div>
+            <div style="margin-top:4px;">• Analytical mindset + 10+ years across Healthcare SaaS, B2B FinTech/Insurance &amp; IT Infrastructure: <span class="c-cos">VERIFIED</span></div>
+            <div>• Ready to optimize processes, query complex SQL, and ship resilient solutions: <span class="c-cos">CONFIRMED</span></div>
+            <div style="margin-top:6px;">Direct channels unlocked → <a href="https://web.whatsapp.com/send?phone=5542999095468" target="_blank" rel="noopener noreferrer">WhatsApp Web (+55 42 99909-5468)</a> • <a href="https://www.linkedin.com/in/matheus-binotto-b944622ba/" target="_blank" rel="noopener noreferrer">LinkedIn Profile</a> • <a href="https://github.com/Binotto" target="_blank" rel="noopener noreferrer">GitHub</a></div>
+          `,
+          cliCoffee: `
+            <div class="cli-ascii">      (  )   (   )  )
+       ) (   )  (  (
+       ( )  (    ) )
+       _____________
+      &lt;_____________&gt; ___
+      |             |/ _ \\
+      |   COFFEE    | | | |
+      |    200 OK   |_| |_|
+      |             |\\___/
+      \\_____________/</div>
+            <div><span class="c-gold">System Status:</span> Turning caffeine into clean SQL queries, As-Is/To-Be workflows, and resilient web apps since 2015. ☕⚡</div>
+          `,
+          cliMatrixOn: `<span class="c-cos">Wake up, Neo...</span> Matrix theme enabled. Type <span class="c-cos">matrix</span> again to restore standard theme.`,
+          cliMatrixOff: `<span class="c-sin">Disconnected from the Matrix.</span> Standard cyberpunk glass theme restored.`,
+          cliPythonBanner: `<span class="c-gold">Python 3.12.0 (Browser Sandbox REPL)</span> — Try math expressions like <span class="c-cos">2 + 2</span>, <span class="c-cos">8 * (4 + 3)</span>, or <span class="c-cos">print("Hello!")</span>. Type <span class="c-tan">exit()</span> to return.`,
+          cliPythonExit: `<span class="c-muted">Exited Python interactive console.</span>`,
+          cliRmRfAlert: `<span class="c-tan">⚠️ CRITICAL ALERT: Deleting system files...</span>`,
+          cliRmRfJoke: `Oops... Just kidding! 😉 Rebuilding structure...`,
+          cliRmRfRestored: `<span class="c-cos">[✔] System 100% restored!</span>`,
+          cliGotoUsage: `Usage: <span class="c-cos">goto &lt;section&gt;</span> — Available sections: <span class="c-sin">home</span>, <span class="c-sin">experience</span>, <span class="c-sin">stack</span>, <span class="c-sin">playground</span>, <span class="c-sin">contact</span>.`,
+          cliGotoSuccess: (sec) => `Navigating to <span class="c-cos">${sec}</span>...`,
+          cliNotFound: (cmd) => `Command not found: <span class="c-tan">${cmd}</span>. Type <span class="c-cos">help</span> to see available commands.`,
           playgroundHtml: `
             <div class="action-card">
               <div>
@@ -1778,6 +2391,17 @@
             </div>
             <div class="action-card">
               <div>
+                <div class="action-card-title">YouTube Gaming Channel</div>
+                <div class="action-card-sub">Digital gaming sessions, walkthroughs, and gameplay highlights from the games I play — recorded, edited, and shared on <strong>@binottera</strong>.</div>
+              </div>
+              <a href="https://www.youtube.com/@binottera" target="_blank" rel="noopener noreferrer" class="action-btn youtube">
+                ${youtubeIconSvg}
+                <span>YouTube @binottera</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+            <div class="action-card">
+              <div>
                 <div class="action-card-title">Digital Contact Card</div>
                 <div class="action-card-sub">Download a ready-to-import <strong>.vcf (vCard)</strong> file with phone, location, LinkedIn, and role summary.</div>
               </div>
@@ -1798,6 +2422,7 @@
           heroLine3: 'sinta-se à vontade para continuar',
           btnExploreText: 'Explorar Experiência',
           btnStackText: 'Stack & Formação',
+          btnCliText: 'Terminal',
           expTag: '01 // Linha do Tempo Profissional',
           experienceHeading: 'Experiência Profissional',
           expSubtitle: 'Trajetória completa abrangendo ecossistemas conectados de saúde em nuvem (Medcloud), plataformas financeiras e de corretagem de seguros B2B (Quiver / Dimensa TOTVS), mapeamento de processos As-Is/To-Be, desenvolvimento web full-stack e operações de TI industrial.',
@@ -1820,6 +2445,88 @@
           toastAlien: '🛸 Feixe ativado — abrindo Contato!',
           toastJupiter: '🪐💥 JÚPITER ESTILHAÇADO!',
           toastBigBang: '💥 SINGULARIDADE 25.0x ATINGIDA — BIG BANG!',
+          cliWelcome: `Bem-vindo! Digite <span class="c-cos">help</span> e pressione <span class="c-gold">Enter</span> para explorar o currículo interativo de <span class="c-sin">Luiz Matheus Binotto</span>.<br><span class="c-muted">Dicas: <span class="c-gold">Tab</span> para autocompletar • <span class="c-gold">↑/↓</span> para histórico • <span class="c-gold">ESC</span> para fechar.</span>`,
+          cliHelp: `
+            <div><span class="c-gold">Comandos Principais:</span></div>
+            <div>• <span class="c-cos">help</span>             — Lista os comandos disponíveis</div>
+            <div>• <span class="c-cos">whoami</span>           — Resumo executivo e perfil profissional</div>
+            <div>• <span class="c-cos">experience</span>       — Trajetória profissional (Medcloud, Dimensa/TOTVS, etc.)</div>
+            <div>• <span class="c-cos">stack</span>            — Stack técnica, bancos de dados, BPM, redes e dev</div>
+            <div>• <span class="c-cos">education</span>        — Formação acadêmica e certificações</div>
+            <div>• <span class="c-cos">playground</span>       — Jogos interativos no navegador (Masmorra &amp; Pico Paraná)</div>
+            <div>• <span class="c-cos">contact</span>          — WhatsApp, LinkedIn, GitHub, Instagram e vCard</div>
+            <div>• <span class="c-cos">goto &lt;secao&gt;</span>     — Fecha o terminal e navega para <span class="c-sin">home</span>, <span class="c-sin">experience</span>, <span class="c-sin">stack</span>, <span class="c-sin">playground</span> ou <span class="c-sin">contact</span></div>
+            <div>• <span class="c-cos">clear</span>            — Limpa o histórico visual do terminal</div>
+            <div>• <span class="c-cos">exit</span>             — Fecha a janela do terminal</div>
+            <div style="margin-top:6px;"><span class="c-muted">💡 Psst... mentes curiosas também encontram comandos secretos (experimente <span class="c-tan">coffee</span>, <span class="c-tan">matrix</span>, <span class="c-tan">python</span> ou <span class="c-tan">sudo hire-me</span>).</span></div>
+          `,
+          cliWhoami: `
+            <div><span class="c-sin">Luiz Matheus Binotto</span> <span class="c-muted">| Analista de Aplicações I &amp; Analista de Sistemas/Processos</span></div>
+            <div>Localização: <span class="c-gold">Ponta Grossa, PR, Brasil</span> • Dupla Cidadania (<span class="c-cos">Alemã / Europeia e Brasileira</span>)</div>
+            <div style="margin-top:4px;">Especialista em ecossistemas SaaS de saúde em nuvem (PEP/EHR, RIS, PACS, TISS/TUSS), plataformas B2B financeiras e de seguros (Quiver / Dimensa TOTVS), mapeamento e otimização de processos As-Is/To-Be, diagnósticos complexos em SQL, governança ITSM/ITIL e desenvolvimento web full-stack. Também atua como fotógrafo e cinegrafista aéreo certificado com DJI Air 3 (<span class="c-tan">@shotsbybinotto</span>).</div>
+          `,
+          cliExperience: `
+            <div class="cli-item-block"><span class="c-sin">[Dez 2026 — Atual]</span> <strong>Analista de Aplicações I</strong> @ <span class="c-cos">Medcloud</span><br><span class="c-muted">SaaS de saúde em nuvem (PEP, RIS, PACS, Telerradiologia), fluxos TISS/TUSS, mapeamento As-Is/To-Be, investigação SQL, LGPD/HIPAA e Go-Live.</span></div>
+            <div class="cli-item-block"><span class="c-cos">[Ago 2020 — Mai 2026]</span> <strong>Analista de Suporte Técnico Pleno</strong> @ <span class="c-cos">Dimensa / TOTVS</span><br><span class="c-muted">Plataformas B2B de corretagem de seguros (Quiver Plus, MAX, IN, Virtual), Multicálculo, diagnósticos SQL em produção, Go-Live ERP e governança ITSM/ITIL.</span></div>
+            <div class="cli-item-block"><span class="c-sin">[Jul 2019 — Out 2019]</span> <strong>Desenvolvedor de Sistemas Júnior</strong> @ <span class="c-cos">Minhas Audiências</span><br><span class="c-muted">Desenvolvimento web full-stack em plataforma jurídica SaaS com Node.js, AngularJS, MongoDB e APIs REST.</span></div>
+            <div class="cli-item-block"><span class="c-tan">[Set 2018 — Abr 2019]</span> <strong>Analista de Suporte Técnico Júnior</strong> @ <span class="c-cos">Medcloud</span><br><span class="c-muted">Suporte SaaS cloud N1/N2, monitoramento de integrações e onboarding de clínicas e hospitais.</span></div>
+            <div class="cli-item-block"><span class="c-gold">[Abr 2018 — Set 2018]</span> <strong>Suporte de TI Júnior</strong> @ <span class="c-cos">Grupo Marista</span><br><span class="c-muted">Infraestrutura LAN/WAN, políticas de acesso e suporte corporativo/acadêmico.</span></div>
+            <div class="cli-item-block"><span class="c-sin">[Fev 2016 — Dez 2017]</span> <strong>Assistente de Suporte de TI (Estágio)</strong> @ <span class="c-cos">Continental</span><br><span class="c-muted">Suporte industrial de fábrica e escritórios, coletores de dados e auditoria global de TI.</span></div>
+            <div class="cli-item-block"><span class="c-cos">[Jan 2015 — Dez 2015]</span> <strong>Assistente de Suporte de TI (Estágio)</strong> @ <span class="c-cos">Prefeitura Municipal de Carambeí</span><br><span class="c-muted">Sistemas de gestão pública, roteadores/switches e rotinas de backup.</span></div>
+          `,
+          cliStack: `
+            <div><span class="c-sin">Dados &amp; BI:</span> SQL, PostgreSQL, NoSQL, MongoDB, Power BI, Excel Avançado</div>
+            <div><span class="c-cos">BPM, Governança &amp; ERP:</span> Modelagem As-Is / To-Be, Otimização de Processos, ITSM / ITIL, Gestão de SLA / KPI, SAP MM</div>
+            <div><span class="c-gold">Infraestrutura &amp; Redes:</span> Administração Windows &amp; Linux, Virtualização, Segurança de Redes, IoT, TCP/IP &amp; Cloud</div>
+            <div><span class="c-tan">Web &amp; Programação:</span> JavaScript, Python, Node.js, Angular, React, APIs REST</div>
+          `,
+          cliEducation: `
+            <div class="cli-item-block"><span class="c-cos">[2022 – Presente | Em Andamento]</span> <strong>Graduação em Processos Gerenciais</strong><br><span class="c-muted">Foco: Inteligência Analítica em Negócios, Modelagem e Otimização de Processos, Governança e Compliance.</span></div>
+            <div class="cli-item-block"><span class="c-sin">[2022 – 2024 | Concluído]</span> <strong>Especialização em Redes de Computadores</strong><br><span class="c-muted">Foco: Arquitetura de Redes Corporativas, Segurança, Protocolos e Alta Disponibilidade.</span></div>
+            <div class="cli-item-block"><span class="c-sin">[2015 – 2017 | Concluído]</span> <strong>Graduação em Análise e Desenvolvimento de Sistemas</strong><br><span class="c-muted">Foco: Engenharia de Software, Arquitetura Web, Bancos de Dados SQL e Segurança da Informação.</span></div>
+            <div class="cli-item-block"><span class="c-gold">[Certificações &amp; Idiomas]</span> Inglês (CCAA — Em Andamento) • Excelência no Atendimento ao Cliente (V2 Consulting, 02/2021)</div>
+          `,
+          cliPlayground: `
+            <div class="cli-item-block"><span class="c-cos">1. Masmorra (Puzzle)</span> — Puzzle de lógica em masmorra feito para navegador.<br>Jogar: <a href="https://binootto.github.io/masmorra/" target="_blank" rel="noopener noreferrer">https://binootto.github.io/masmorra/</a></div>
+            <div class="cli-item-block"><span class="c-sin">2. Pico Paraná (Aventura)</span> — Escale o ponto mais alto do Sul do Brasil.<br>Jogar: <a href="https://binootto.github.io/picoparana/" target="_blank" rel="noopener noreferrer">https://binootto.github.io/picoparana/</a></div>
+          `,
+          cliContact: `
+            <div>• <span class="c-cos">Telefone / WhatsApp:</span> <a href="https://web.whatsapp.com/send?phone=5542999095468" target="_blank" rel="noopener noreferrer">+55 (42) 99909-5468</a></div>
+            <div>• <span class="c-sin">LinkedIn:</span> <a href="https://www.linkedin.com/in/matheus-binotto-b944622ba/" target="_blank" rel="noopener noreferrer">linkedin.com/in/matheus-binotto-b944622ba</a></div>
+            <div>• <span class="c-sin">GitHub:</span> <a href="https://github.com/Binotto" target="_blank" rel="noopener noreferrer">github.com/Binotto</a></div>
+            <div>• <span class="c-tan">Canal de Gameplays (YouTube):</span> <a href="https://www.youtube.com/@binottera" target="_blank" rel="noopener noreferrer">youtube.com/@binottera</a></div>
+            <div>• <span class="c-tan">Fotografia &amp; Drone:</span> <a href="https://www.instagram.com/shotsbybinotto/" target="_blank" rel="noopener noreferrer">@shotsbybinotto</a></div>
+          `,
+          cliSudoHire: `
+            <div><span class="c-cos">[sudo] senha para recrutador: ********</span></div>
+            <div><span class="c-sin">✔ Permissão concedida!</span> Iniciando protocolo de contratação para <span class="c-gold">Luiz Matheus Binotto</span>...</div>
+            <div style="margin-top:4px;">• Perfil analítico + 10+ anos em SaaS Saúde, FinTech/Seguros B2B e Infraestrutura de TI: <span class="c-cos">VERIFICADO</span></div>
+            <div>• Pronto para otimizar processos, investigar SQL complexo e entregar soluções robustas: <span class="c-cos">CONFIRMADO</span></div>
+            <div style="margin-top:6px;">Canais diretos liberados → <a href="https://web.whatsapp.com/send?phone=5542999095468" target="_blank" rel="noopener noreferrer">WhatsApp Web (+55 42 99909-5468)</a> • <a href="https://www.linkedin.com/in/matheus-binotto-b944622ba/" target="_blank" rel="noopener noreferrer">Perfil LinkedIn</a> • <a href="https://github.com/Binotto" target="_blank" rel="noopener noreferrer">GitHub</a></div>
+          `,
+          cliCoffee: `
+            <div class="cli-ascii">      (  )   (   )  )
+       ) (   )  (  (
+       ( )  (    ) )
+       _____________
+      &lt;_____________&gt; ___
+      |             |/ _ \\
+      |   COFFEE    | | | |
+      |    200 OK   |_| |_|
+      |             |\\___/
+      \\_____________/</div>
+            <div><span class="c-gold">Status do Sistema:</span> Transformando cafeína em queries SQL otimizadas, fluxos As-Is/To-Be e aplicações web desde 2015. ☕⚡</div>
+          `,
+          cliMatrixOn: `<span class="c-cos">Acorde, Neo...</span> Tema Matrix ativado. Digite <span class="c-cos">matrix</span> novamente para restaurar o visual padrão.`,
+          cliMatrixOff: `<span class="c-sin">Desconectado da Matrix.</span> Tema glassmorphism padrão restaurado.`,
+          cliPythonBanner: `<span class="c-gold">Python 3.12.0 (Console Interativo)</span> — Teste cálculos matemáticos como <span class="c-cos">2 + 2</span>, <span class="c-cos">8 * (4 + 3)</span> ou <span class="c-cos">print("Olá!")</span>. Digite <span class="c-tan">exit()</span> para sair.`,
+          cliPythonExit: `<span class="c-muted">Sessão do console Python encerrada.</span>`,
+          cliRmRfAlert: `<span class="c-tan">⚠️ ALERTA CRÍTICO: Excluindo arquivos do sistema...</span>`,
+          cliRmRfJoke: `Ops... Brincadeira! 😉 Reconstruindo estrutura...`,
+          cliRmRfRestored: `<span class="c-cos">[✔] Sistema 100% restaurado!</span>`,
+          cliGotoUsage: `Uso: <span class="c-cos">goto &lt;secao&gt;</span> — Seções disponíveis: <span class="c-sin">home</span>, <span class="c-sin">experience</span>, <span class="c-sin">stack</span>, <span class="c-sin">playground</span>, <span class="c-sin">contact</span>.`,
+          cliGotoSuccess: (sec) => `Navegando para <span class="c-cos">${sec}</span>...`,
+          cliNotFound: (cmd) => `Comando não encontrado: <span class="c-tan">${cmd}</span>. Digite <span class="c-cos">help</span> para ver os comandos disponíveis.`,
           playgroundHtml: `
             <div class="action-card">
               <div>
@@ -2127,6 +2834,17 @@
             </div>
             <div class="action-card">
               <div>
+                <div class="action-card-title">Canal de Gameplays no YouTube</div>
+                <div class="action-card-sub">Gameplays, partidas completas e melhores momentos dos jogos digitais que eu jogo — gravados, editados e compartilhados no canal <strong>@binottera</strong>.</div>
+              </div>
+              <a href="https://www.youtube.com/@binottera" target="_blank" rel="noopener noreferrer" class="action-btn youtube">
+                ${youtubeIconSvg}
+                <span>YouTube @binottera</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+            <div class="action-card">
+              <div>
                 <div class="action-card-title">Cartão de Contato Digital</div>
                 <div class="action-card-sub">Baixe um arquivo <strong>.vcf (vCard)</strong> pronto para importar com telefone, localização, LinkedIn e resumo profissional.</div>
               </div>
@@ -2223,6 +2941,8 @@
         document.getElementById('heroLine3').textContent = t.heroLine3;
         document.getElementById('btnExploreText').textContent = t.btnExploreText;
         document.getElementById('btnStackText').textContent = t.btnStackText;
+        document.getElementById('btnCliText').textContent = t.btnCliText;
+        document.getElementById('cliMinimizedLabel').textContent = t.btnCliText;
 
         document.getElementById('expTag').textContent = t.expTag;
         document.getElementById('experienceHeading').textContent = t.experienceHeading;
@@ -2266,6 +2986,574 @@
 
       // Hydrate initial English views immediately
       applyLanguage('en');
+
+      // =====================================================================
+      // 2.5 INTERACTIVE CLI TERMINAL MODAL ENGINE
+      // =====================================================================
+      const cliOverlay = document.getElementById('cliModalOverlay');
+      const cliWindow = document.getElementById('cliWindow');
+      const cliTitlebar = document.getElementById('cliTitlebar');
+      const cliBody = document.getElementById('cliBody');
+      const cliOutputHistory = document.getElementById('cliOutputHistory');
+      const cliInput = document.getElementById('cliInput');
+      const cliPromptLabel = document.getElementById('cliPromptLabel');
+      const btnOpenCli = document.getElementById('btnOpenCli');
+      const cliCloseBtn = document.getElementById('cliCloseBtn');
+      const cliMinimizeBtn = document.getElementById('cliMinimizeBtn');
+      const cliMaximizeBtn = document.getElementById('cliMaximizeBtn');
+      const cliMinimizedDock = document.getElementById('cliMinimizedDock');
+
+      const availableCommands = [
+        'help',
+        'whoami',
+        'experience',
+        'stack',
+        'education',
+        'playground',
+        'contact',
+        'goto home',
+        'goto experience',
+        'goto stack',
+        'goto playground',
+        'goto contact',
+        'clear',
+        'exit',
+        'sudo hire-me',
+        'coffee',
+        'matrix',
+        'python',
+        'sudo rm -rf /',
+        'destroy'
+      ];
+
+      const sectionAliases = {
+        home: 'home',
+        inicio: 'home',
+        início: 'home',
+        experience: 'experience',
+        experiencia: 'experience',
+        experiência: 'experience',
+        stack: 'stack',
+        education: 'stack',
+        educacao: 'stack',
+        educação: 'stack',
+        formacao: 'stack',
+        formação: 'stack',
+        playground: 'playground',
+        jogos: 'playground',
+        contact: 'contact',
+        contato: 'contact'
+      };
+
+      const commandHistory = [];
+      let historyCursor = -1;
+      let cliInitialized = false;
+      let isPythonMode = false;
+      let isCliMaximized = false;
+      let isCliMinimized = false;
+      let isDestroyAnimating = false;
+
+      function runDestroyIllusion() {
+        if (isDestroyAnimating) return;
+        isDestroyAnimating = true;
+        const t = translations[currentLang];
+
+        setTimeout(() => {
+          closeCliModal();
+
+          const scrollY = window.scrollY || window.pageYOffset || 0;
+          const prevBodyOverflow = document.body.style.overflow;
+          const prevHtmlOverflow = document.documentElement.style.overflow;
+          document.body.style.overflow = 'hidden';
+          document.documentElement.style.overflow = 'hidden';
+
+          const realElements = Array.from(document.body.children).filter(
+            (el) => el.tagName !== 'SCRIPT' && el.id !== 'cliModalOverlay' && el.id !== 'cliMinimizedDock'
+          );
+          const prevVisibility = realElements.map((el) => el.style.visibility);
+
+          const overlay = document.createElement('div');
+          overlay.className = 'destroy-illusion-overlay';
+          overlay.setAttribute('aria-hidden', 'true');
+
+          const stage = document.createElement('div');
+          stage.className = 'destroy-clone-stage';
+
+          const bgClone = document.querySelector('.bg-canvas-layer');
+          if (bgClone) {
+            const clonedBg = bgClone.cloneNode(true);
+            clonedBg.removeAttribute('id');
+            const origCanvas = bgClone.querySelector('canvas');
+            const clonedCanvas = clonedBg.querySelector('canvas');
+            if (origCanvas && clonedCanvas) {
+              clonedCanvas.removeAttribute('id');
+              clonedCanvas.width = origCanvas.width;
+              clonedCanvas.height = origCanvas.height;
+              const cCtx = clonedCanvas.getContext('2d');
+              if (cCtx) cCtx.drawImage(origCanvas, 0, 0);
+            }
+            stage.appendChild(clonedBg);
+          }
+
+          const vignetteClone = document.querySelector('.bg-vignette');
+          if (vignetteClone) {
+            const clonedVig = vignetteClone.cloneNode(true);
+            clonedVig.removeAttribute('id');
+            stage.appendChild(clonedVig);
+          }
+
+          const headerEl = document.querySelector('.site-header');
+          if (headerEl) {
+            const clonedHeader = headerEl.cloneNode(true);
+            clonedHeader.querySelectorAll('[id]').forEach((n) => n.removeAttribute('id'));
+            stage.appendChild(clonedHeader);
+          }
+
+          const mainEl = document.querySelector('.main-stage');
+          if (mainEl) {
+            const clonedMain = mainEl.cloneNode(true);
+            clonedMain.querySelectorAll('[id]').forEach((n) => n.removeAttribute('id'));
+            clonedMain.style.marginTop = `-${scrollY}px`;
+            stage.appendChild(clonedMain);
+          }
+
+          const dockEl = document.querySelector('.trig-dock');
+          if (dockEl) {
+            const clonedDock = dockEl.cloneNode(true);
+            clonedDock.querySelectorAll('[id]').forEach((n) => n.removeAttribute('id'));
+            stage.appendChild(clonedDock);
+          }
+
+          const statusMsg = document.createElement('div');
+          statusMsg.className = 'destroy-status-msg';
+          statusMsg.textContent = t.cliRmRfJoke;
+
+          overlay.appendChild(stage);
+          overlay.appendChild(statusMsg);
+          document.body.appendChild(overlay);
+
+          // Hide real site behind the visual illusion clone
+          realElements.forEach((el) => {
+            el.style.visibility = 'hidden';
+          });
+
+          // Collect all non-empty text nodes in the clone
+          const textEntries = [];
+          const walker = document.createTreeWalker(stage, NodeFilter.SHOW_TEXT, null);
+          let currentNode = walker.nextNode();
+          while (currentNode) {
+            if (currentNode.nodeValue && currentNode.nodeValue.trim().length > 0) {
+              textEntries.push({
+                node: currentNode,
+                fullText: currentNode.nodeValue
+              });
+            }
+            currentNode = walker.nextNode();
+          }
+
+          // Collect visual boxes, icons, SVGs, borders, and canvas layers
+          const boxElements = Array.from(
+            stage.querySelectorAll(
+              'svg, canvas, button, a, article, .glass-panel, .timeline-card, .sub-block, .action-card, .hero-eyebrow, .tech-pill, .skill-chip, .resume-pill, .brand-badge-icon, .header-nav, .lang-toggle, .trig-dock, .site-header, .bg-vignette, .bg-canvas-layer'
+            )
+          ).reverse();
+
+          const totalChars = textEntries.reduce((acc, item) => acc + item.fullText.length, 0);
+          const destroyDuration = 3000;
+          const whitePauseDuration = 1500;
+          const jokeDuration = 1000;
+          const rebuildDuration = 2500;
+
+          function renderTextProgress(fractionRemoved) {
+            const targetRemoved = Math.floor(totalChars * fractionRemoved);
+            let remainingToRemove = targetRemoved;
+
+            for (let i = textEntries.length - 1; i >= 0; i--) {
+              const entry = textEntries[i];
+              const len = entry.fullText.length;
+              if (remainingToRemove <= 0) {
+                entry.node.nodeValue = entry.fullText;
+              } else if (remainingToRemove >= len) {
+                entry.node.nodeValue = '';
+                remainingToRemove -= len;
+              } else {
+                entry.node.nodeValue = entry.fullText.slice(0, len - remainingToRemove);
+                remainingToRemove = 0;
+              }
+            }
+          }
+
+          function renderBoxProgress(fractionHidden) {
+            const hideCount = Math.floor(boxElements.length * fractionHidden);
+            for (let i = 0; i < boxElements.length; i++) {
+              const el = boxElements[i];
+              if (i < hideCount) {
+                el.style.opacity = '0';
+                el.style.borderColor = 'transparent';
+                el.style.boxShadow = 'none';
+              } else {
+                el.style.opacity = '';
+                el.style.borderColor = '';
+                el.style.boxShadow = '';
+              }
+            }
+          }
+
+          // Phase 1: Character-by-character destruction (~3s)
+          const phase1Start = performance.now();
+          function stepDestroy(now) {
+            const elapsed = now - phase1Start;
+            const p = Math.min(1, elapsed / destroyDuration);
+            renderTextProgress(p);
+            const boxP = Math.max(0, Math.min(1, (p - 0.12) / 0.88));
+            renderBoxProgress(boxP);
+
+            if (p > 0.72) {
+              overlay.classList.add('whiteout');
+            }
+
+            if (p < 1) {
+              requestAnimationFrame(stepDestroy);
+            } else {
+              renderTextProgress(1);
+              renderBoxProgress(1);
+              overlay.classList.add('whiteout');
+
+              // Phase 2: 1.5s pure white pause -> 1.0s monospace message
+              setTimeout(() => {
+                statusMsg.classList.add('visible');
+
+                setTimeout(() => {
+                  statusMsg.classList.remove('visible');
+                  overlay.classList.remove('whiteout');
+
+                  // Phase 3: Character-by-character reconstruction (~2.5s)
+                  const phase3Start = performance.now();
+                  function stepRebuild(nowRebuild) {
+                    const rElapsed = nowRebuild - phase3Start;
+                    const rp = Math.min(1, rElapsed / rebuildDuration);
+                    const boxRestore = Math.max(0, 1 - Math.min(1, rp / 0.75));
+                    renderBoxProgress(boxRestore);
+                    renderTextProgress(1 - rp);
+
+                    if (rp < 1) {
+                      requestAnimationFrame(stepRebuild);
+                    } else {
+                      renderBoxProgress(0);
+                      renderTextProgress(0);
+
+                      // Phase 4: Seamless restoration of real DOM & reopen terminal
+                      realElements.forEach((el, idx) => {
+                        el.style.visibility = prevVisibility[idx] || '';
+                      });
+                      document.body.style.overflow = prevBodyOverflow;
+                      document.documentElement.style.overflow = prevHtmlOverflow;
+                      overlay.remove();
+                      isDestroyAnimating = false;
+
+                      openCliModal();
+                      appendCliBlock(null, translations[currentLang].cliRmRfRestored);
+                    }
+                  }
+                  requestAnimationFrame(stepRebuild);
+                }, jokeDuration);
+              }, whitePauseDuration);
+            }
+          }
+
+          requestAnimationFrame(stepDestroy);
+        }, 1000);
+      }
+
+      function evaluateMiniPython(code) {
+        const trimmed = code.trim();
+        if (trimmed === 'exit()' || trimmed === 'quit()') {
+          setPythonReplMode(false);
+          return translations[currentLang].cliPythonExit;
+        }
+
+        const printMatch = trimmed.match(/^print\s*\(\s*(["'])([\s\S]*)\1\s*\)$/);
+        if (printMatch) {
+          return escapeHtml(printMatch[2]);
+        }
+
+        const printExprMatch = trimmed.match(/^print\s*\(\s*([^"']+)\s*\)$/);
+        const exprCandidate = printExprMatch ? printExprMatch[1].trim() : trimmed;
+
+        if (/^[0-9+\-*/().%\s]+$/.test(exprCandidate) && /[0-9]/.test(exprCandidate)) {
+          try {
+            const sanitized = exprCandidate.replace(/\*\*/g, '^');
+            if (sanitized.includes('^')) {
+              return `<span class="c-tan">SyntaxError:</span> use standard operators (+, -, *, /, %)`;
+            }
+            const result = Function(`"use strict"; return (${exprCandidate});`)();
+            if (typeof result === 'number' && Number.isFinite(result)) {
+              return `<span class="c-cos">${result}</span>`;
+            }
+          } catch (err) {
+            return `<span class="c-tan">SyntaxError:</span> invalid expression`;
+          }
+        }
+
+        return `<span class="c-tan">NameError / SyntaxError:</span> supported syntax: math expressions (e.g. <span class="c-cos">2 + 2</span>), <span class="c-cos">print("text")</span>, or <span class="c-cos">exit()</span>.`;
+      }
+
+      function escapeHtml(raw) {
+        return raw
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function scrollCliToBottom() {
+        cliBody.scrollTop = cliBody.scrollHeight;
+      }
+
+      function appendCliBlock(commandText, responseHtml, promptOverride = null) {
+        const entry = document.createElement('div');
+        entry.className = 'cli-entry';
+
+        if (commandText !== null) {
+          const promptText = promptOverride || 'guest@binotto:~$';
+          const echo = document.createElement('div');
+          echo.className = 'cli-cmd-echo';
+          echo.innerHTML = `<span class="cli-prompt-user">${promptText}</span><span>${escapeHtml(commandText)}</span>`;
+          entry.appendChild(echo);
+        }
+
+        if (responseHtml) {
+          const out = document.createElement('div');
+          out.className = 'cli-output';
+          out.innerHTML = responseHtml;
+          entry.appendChild(out);
+        }
+
+        cliOutputHistory.appendChild(entry);
+        scrollCliToBottom();
+      }
+
+      function executeCliCommand(rawInput) {
+        const trimmed = rawInput.trim();
+        const normalized = trimmed.toLowerCase();
+        const t = translations[currentLang];
+
+        if (isPythonMode) {
+          if (!trimmed) {
+            appendCliBlock('', '', '>>>');
+            return;
+          }
+          commandHistory.push(trimmed);
+          historyCursor = commandHistory.length;
+          const pyOut = evaluateMiniPython(trimmed);
+          appendCliBlock(trimmed, pyOut, '>>>');
+          return;
+        }
+
+        if (!trimmed) {
+          appendCliBlock('', '');
+          return;
+        }
+
+        commandHistory.push(trimmed);
+        historyCursor = commandHistory.length;
+
+        if (normalized === 'clear') {
+          cliOutputHistory.innerHTML = '';
+          return;
+        }
+
+        if (normalized === 'exit' || normalized === 'quit') {
+          appendCliBlock(trimmed, '');
+          closeCliModal();
+          return;
+        }
+
+        if (normalized === 'goto' || normalized.startsWith('goto ')) {
+          const arg = normalized.replace(/^goto\s*/, '').trim();
+          const targetSection = sectionAliases[arg];
+          if (!targetSection) {
+            appendCliBlock(trimmed, t.cliGotoUsage);
+            return;
+          }
+          appendCliBlock(trimmed, t.cliGotoSuccess(targetSection));
+          setTimeout(() => {
+            closeCliModal();
+            switchView(targetSection);
+          }, 260);
+          return;
+        }
+
+        let response = '';
+        switch (normalized) {
+          case 'help':
+            response = t.cliHelp;
+            break;
+          case 'whoami':
+            response = t.cliWhoami;
+            break;
+          case 'experience':
+            response = t.cliExperience;
+            break;
+          case 'stack':
+            response = t.cliStack;
+            break;
+          case 'education':
+            response = t.cliEducation;
+            break;
+          case 'playground':
+            response = t.cliPlayground;
+            break;
+          case 'contact':
+            response = t.cliContact;
+            break;
+          case 'sudo hire-me':
+            response = t.cliSudoHire;
+            break;
+          case 'coffee':
+            response = t.cliCoffee;
+            break;
+          case 'matrix': {
+            const isMatrix = cliWindow.classList.toggle('matrix-mode');
+            response = isMatrix ? t.cliMatrixOn : t.cliMatrixOff;
+            break;
+          }
+          case 'python':
+          case 'python3':
+            setPythonReplMode(true);
+            response = t.cliPythonBanner;
+            break;
+          case 'sudo rm -rf /':
+          case 'rm -rf /':
+          case 'sudo rm -rf /*':
+          case 'destroy':
+            appendCliBlock(trimmed, t.cliRmRfAlert);
+            runDestroyIllusion();
+            return;
+          default:
+            response = t.cliNotFound(escapeHtml(trimmed));
+            break;
+        }
+
+        appendCliBlock(trimmed, response);
+      }
+
+      function setCliMaximized(maximized) {
+        isCliMaximized = maximized;
+        cliWindow.classList.toggle('maximized', maximized);
+        cliOverlay.classList.toggle('fullscreen-overlay', maximized);
+        cliMaximizeBtn.textContent = maximized ? '❐' : '+';
+      }
+
+      function openCliModal() {
+        if (!cliInitialized) {
+          appendCliBlock(null, translations[currentLang].cliWelcome);
+          cliInitialized = true;
+        }
+        isCliMinimized = false;
+        cliMinimizedDock.classList.remove('visible');
+        cliOverlay.classList.add('open');
+        requestAnimationFrame(() => {
+          cliInput.focus();
+          scrollCliToBottom();
+        });
+      }
+
+      function minimizeCliModal() {
+        isCliMinimized = true;
+        cliOverlay.classList.remove('open');
+        cliMinimizedDock.classList.add('visible');
+      }
+
+      function toggleCliMaximize() {
+        if (isCliMinimized) {
+          setCliMaximized(false);
+          openCliModal();
+          return;
+        }
+        setCliMaximized(!isCliMaximized);
+        requestAnimationFrame(() => {
+          cliInput.focus();
+          scrollCliToBottom();
+        });
+      }
+
+      function closeCliModal() {
+        isCliMinimized = false;
+        setCliMaximized(false);
+        cliMinimizedDock.classList.remove('visible');
+        cliOverlay.classList.remove('open');
+      }
+
+      btnOpenCli.addEventListener('click', openCliModal);
+      cliCloseBtn.addEventListener('click', closeCliModal);
+      cliMinimizeBtn.addEventListener('click', minimizeCliModal);
+      cliMaximizeBtn.addEventListener('click', toggleCliMaximize);
+      cliMinimizedDock.addEventListener('click', openCliModal);
+
+      cliTitlebar.addEventListener('dblclick', (e) => {
+        if (!e.target.closest('.cli-dot')) {
+          toggleCliMaximize();
+        }
+      });
+
+      cliOverlay.addEventListener('click', (e) => {
+        if (e.target === cliOverlay) {
+          closeCliModal();
+        }
+      });
+
+      cliBody.addEventListener('click', (e) => {
+        if (e.target.tagName !== 'A') {
+          cliInput.focus();
+        }
+      });
+
+      window.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && (cliOverlay.classList.contains('open') || isCliMinimized)) {
+          e.preventDefault();
+          closeCliModal();
+        }
+      });
+
+      cliInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          const val = cliInput.value;
+          cliInput.value = '';
+          executeCliCommand(val);
+        } else if (e.key === 'ArrowUp') {
+          e.preventDefault();
+          if (commandHistory.length > 0 && historyCursor > 0) {
+            historyCursor -= 1;
+            cliInput.value = commandHistory[historyCursor];
+          }
+        } else if (e.key === 'ArrowDown') {
+          e.preventDefault();
+          if (historyCursor < commandHistory.length - 1) {
+            historyCursor += 1;
+            cliInput.value = commandHistory[historyCursor];
+          } else {
+            historyCursor = commandHistory.length;
+            cliInput.value = '';
+          }
+        } else if (e.key === 'Tab') {
+          e.preventDefault();
+          const current = cliInput.value.trim().toLowerCase();
+          if (!current) return;
+
+          const matches = availableCommands.filter((cmd) => cmd.startsWith(current));
+          if (matches.length === 1) {
+            cliInput.value = matches[0];
+          } else if (matches.length > 1) {
+            appendCliBlock(
+              cliInput.value,
+              `<span class="c-muted">${matches.map((m) => `<span class="c-cos">${m}</span>`).join(' &nbsp; ')}</span>`
+            );
+          }
+        }
+      });
 
       // =====================================================================
       // 3. BACKGROUND FOCUS MODE & SIMULATION CONTROLS
