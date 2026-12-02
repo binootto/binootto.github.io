@@ -1,0 +1,3588 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Luiz Matheus Binotto — Interactive Resume</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    /* ==========================================================================
+       DESIGN TOKENS & DARK GLASSMORPHISM / NEON TRIGONOMETRIC PALETTE
+       ========================================================================== */
+    :root {
+      --bg-void: #050811;
+      --bg-surface: rgba(9, 14, 28, 0.76);
+      --bg-card: rgba(13, 20, 38, 0.82);
+      --bg-card-hover: rgba(19, 29, 54, 0.92);
+      --border-subtle: rgba(148, 163, 184, 0.16);
+      --border-strong: rgba(148, 163, 184, 0.34);
+
+      --text-primary: #f8fafc;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+
+      --accent-sin: #00f0ff;   /* Sine — Electric Cyan */
+      --accent-cos: #00ff88;   /* Cosine — Emerald Neon */
+      --accent-tan: #ff007f;   /* Tangent — Magenta */
+      --accent-gold: #ffd166;  /* Radius / Angle — Gold */
+
+      --radius-xl: 20px;
+      --radius-lg: 14px;
+      --radius-md: 10px;
+      --radius-sm: 8px;
+      --shadow-glass: 0 24px 60px rgba(0, 0, 0, 0.65);
+      --transition-smooth: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      min-height: 100vh;
+      background-color: var(--bg-void);
+      color: var(--text-primary);
+      font-family: 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ==========================================================================
+       FULL-SCREEN INTERACTIVE TRIGONOMETRIC CANVAS BACKGROUND (60 FPS HiDPI)
+       ========================================================================== */
+    .bg-canvas-layer {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 0;
+      background:
+        radial-gradient(ellipse at 16% 18%, rgba(56, 189, 248, 0.14) 0%, transparent 46%),
+        radial-gradient(ellipse at 82% 24%, rgba(139, 92, 246, 0.14) 0%, transparent 48%),
+        radial-gradient(ellipse at 74% 84%, rgba(255, 0, 127, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 32% 78%, rgba(0, 255, 136, 0.06) 0%, transparent 44%),
+        radial-gradient(circle at 50% 45%, #090d1f 0%, #03050c 72%, #010206 100%);
+    }
+
+    #trigBgCanvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      cursor: grab;
+      touch-action: none;
+    }
+
+    #trigBgCanvas:active {
+      cursor: grabbing;
+    }
+
+    .bg-vignette {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background: radial-gradient(circle at center, rgba(5, 8, 17, 0.14) 0%, rgba(5, 8, 17, 0.74) 100%);
+      transition: opacity 0.4s ease;
+    }
+
+    body.focus-mode .bg-vignette {
+      opacity: 0.08;
+    }
+
+    /* ==========================================================================
+       FROSTED-GLASS STICKY HEADER
+       ========================================================================== */
+    .site-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 50;
+      height: 72px;
+      padding: 0 clamp(16px, 4vw, 48px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      background: rgba(5, 8, 17, 0.72);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border-subtle);
+      transition: var(--transition-smooth);
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      background: none;
+      border: none;
+      color: var(--text-primary);
+      cursor: pointer;
+      text-align: left;
+      padding: 6px 0;
+    }
+
+    .brand-badge-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, rgba(0, 240, 255, 0.16), rgba(0, 255, 136, 0.14));
+      border: 1px solid rgba(0, 240, 255, 0.35);
+      display: grid;
+      place-items: center;
+      box-shadow: 0 0 18px rgba(0, 240, 255, 0.15);
+    }
+
+    .brand-monogram {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.92rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--text-primary);
+    }
+
+    .brand-monogram span {
+      color: var(--accent-sin);
+    }
+
+    .resume-pill {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent-cos);
+      background: rgba(0, 255, 136, 0.08);
+      border: 1px solid rgba(0, 255, 136, 0.25);
+      padding: 4px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .header-nav {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(13, 20, 38, 0.62);
+      padding: 5px;
+      border-radius: 999px;
+      border: 1px solid var(--border-subtle);
+    }
+
+    .nav-btn {
+      appearance: none;
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--text-secondary);
+      font-family: 'Outfit', sans-serif;
+      font-size: 0.86rem;
+      font-weight: 500;
+      padding: 8px 16px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: var(--transition-smooth);
+      white-space: nowrap;
+    }
+
+    .nav-btn:hover {
+      color: var(--text-primary);
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    .nav-btn.active {
+      color: #050811;
+      background: linear-gradient(135deg, var(--accent-sin), #67f7ff);
+      font-weight: 600;
+      box-shadow: 0 0 20px rgba(0, 240, 255, 0.32);
+    }
+
+    .header-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .lang-toggle {
+      display: inline-flex;
+      align-items: center;
+      background: rgba(13, 20, 38, 0.72);
+      border: 1px solid var(--border-subtle);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 2px;
+    }
+
+    .lang-btn {
+      appearance: none;
+      background: transparent;
+      border: none;
+      color: var(--text-secondary);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: var(--transition-smooth);
+    }
+
+    .lang-btn:hover {
+      color: var(--text-primary);
+    }
+
+    .lang-btn.active {
+      background: linear-gradient(135deg, var(--accent-cos), #6ee7b7);
+      color: #050811;
+      box-shadow: 0 0 14px rgba(0, 255, 136, 0.3);
+    }
+
+    /* ==========================================================================
+       MAIN STAGE & VIEW TRANSITIONS
+       ========================================================================== */
+    .main-stage {
+      position: relative;
+      z-index: 10;
+      min-height: 100vh;
+      padding: 98px clamp(16px, 4vw, 48px) 88px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      max-width: 1180px;
+      margin: 0 auto;
+      pointer-events: none;
+    }
+
+    .view-section {
+      display: none;
+      opacity: 0;
+      transform: translateY(14px);
+    }
+
+    .view-section.active {
+      display: block;
+      animation: viewFadeIn 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes viewFadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes bigBangShake {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      12% { transform: translate(-8px, 6px) scale(1.015); }
+      24% { transform: translate(9px, -7px) scale(0.99); }
+      36% { transform: translate(-7px, -5px) scale(1.02); }
+      48% { transform: translate(8px, 6px) scale(0.995); }
+      60% { transform: translate(-5px, 4px) scale(1.01); }
+      75% { transform: translate(4px, -3px) scale(1.005); }
+    }
+
+    body.big-bang-shake .site-header,
+    body.big-bang-shake .main-stage,
+    body.big-bang-shake .trig-dock {
+      animation: bigBangShake 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* ==========================================================================
+       1. HOME HERO VIEW
+       ========================================================================== */
+    .hero-wrapper {
+      min-height: calc(100vh - 190px);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: flex-start;
+      max-width: 840px;
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+
+    .hero-eyebrow,
+    .hero-statement,
+    .hero-actions,
+    .glass-panel {
+      pointer-events: auto;
+    }
+
+    body.focus-mode .hero-wrapper {
+      opacity: 0.08;
+      transform: scale(0.985);
+      pointer-events: none;
+    }
+
+    body.focus-mode .hero-eyebrow,
+    body.focus-mode .hero-statement,
+    body.focus-mode .hero-actions {
+      pointer-events: none;
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent-sin);
+      background: rgba(0, 240, 255, 0.08);
+      border: 1px solid rgba(0, 240, 255, 0.25);
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 24px;
+      backdrop-filter: blur(8px);
+    }
+
+    .eyebrow-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent-cos);
+      box-shadow: 0 0 10px var(--accent-cos);
+    }
+
+    .hero-statement {
+      font-size: clamp(2.55rem, 6.2vw, 4.9rem);
+      font-weight: 800;
+      line-height: 1.07;
+      letter-spacing: -0.03em;
+      color: var(--text-primary);
+      text-shadow: 0 10px 35px rgba(0, 0, 0, 0.7);
+      margin-bottom: 24px;
+    }
+
+    .hero-statement .line-block {
+      display: block;
+    }
+
+    .hero-statement .curious-highlight {
+      background: linear-gradient(90deg, var(--accent-sin) 0%, var(--accent-cos) 52%, var(--accent-tan) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      display: inline-block;
+    }
+
+    .hero-statement .continue-subtle {
+      font-weight: 300;
+      color: #cbd5e1;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .btn-explore {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 13px 24px;
+      border-radius: 999px;
+      background: rgba(13, 20, 38, 0.86);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(0, 240, 255, 0.48);
+      color: var(--text-primary);
+      font-family: 'Outfit', sans-serif;
+      font-size: 0.94rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition-smooth);
+      box-shadow: 0 8px 28px rgba(0, 240, 255, 0.16);
+    }
+
+    .btn-explore:hover {
+      background: rgba(0, 240, 255, 0.18);
+      border-color: var(--accent-sin);
+      transform: translateY(-2px);
+      box-shadow: 0 12px 34px rgba(0, 240, 255, 0.28);
+    }
+
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 13px 22px;
+      border-radius: 999px;
+      background: rgba(13, 20, 38, 0.62);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      font-family: 'Outfit', sans-serif;
+      font-size: 0.92rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: var(--transition-smooth);
+    }
+
+    .btn-ghost:hover {
+      color: var(--text-primary);
+      border-color: var(--border-strong);
+      background: rgba(25, 36, 66, 0.78);
+    }
+
+    /* ==========================================================================
+       FROSTED GLASS CONTENT PANELS
+       ========================================================================== */
+    .glass-panel {
+      background: var(--bg-surface);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-xl);
+      padding: clamp(22px, 3.5vw, 38px);
+      box-shadow: var(--shadow-glass);
+    }
+
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 22px;
+      margin-bottom: 28px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .section-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--accent-cos);
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    .section-title {
+      font-size: clamp(1.55rem, 3vw, 2.15rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+    }
+
+    .section-subtitle {
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+      max-width: 490px;
+      line-height: 1.55;
+    }
+
+    /* ==========================================================================
+       2. EXPERIENCE TIMELINE CARDS
+       ========================================================================== */
+    .timeline-list {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .timeline-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 22px 24px;
+      transition: var(--transition-smooth);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .timeline-card::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 3px;
+      background: var(--card-accent, var(--accent-sin));
+    }
+
+    .timeline-card.highlight-emerald {
+      border-color: rgba(0, 255, 136, 0.34);
+      box-shadow: 0 10px 32px rgba(0, 255, 136, 0.08);
+    }
+
+    .timeline-card:hover {
+      background: var(--bg-card-hover);
+      border-color: var(--border-strong);
+      transform: translateY(-2px);
+    }
+
+    .role-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+
+    .role-title {
+      font-size: 1.14rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .role-period {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: rgba(0, 240, 255, 0.1);
+      color: var(--card-accent, var(--accent-sin));
+      border: 1px solid rgba(0, 240, 255, 0.22);
+    }
+
+    .role-company {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-bottom: 12px;
+    }
+
+    .role-bullets {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      margin-bottom: 14px;
+    }
+
+    .role-bullets li {
+      position: relative;
+      padding-left: 16px;
+      font-size: 0.91rem;
+      line-height: 1.58;
+      color: #cbd5e1;
+    }
+
+    .role-bullets li::before {
+      content: '▹';
+      position: absolute;
+      left: 0;
+      top: 0;
+      color: var(--card-accent, var(--accent-sin));
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tech-pill {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.73rem;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(148, 163, 184, 0.16);
+      color: var(--text-secondary);
+    }
+
+    /* ==========================================================================
+       3. STACK & EDUCATION PANELS
+       ========================================================================== */
+    .stack-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+      gap: 22px;
+    }
+
+    @media (max-width: 900px) {
+      .stack-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .sub-block {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .sub-block-title {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent-sin);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 10px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+    }
+
+    .edu-item {
+      padding-bottom: 16px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.1);
+    }
+
+    .edu-item:last-child {
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+
+    .edu-degree {
+      font-size: 0.98rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 6px;
+      line-height: 1.4;
+    }
+
+    .edu-meta {
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .edu-details {
+      margin-top: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 0.81rem;
+      line-height: 1.48;
+      color: #cbd5e1;
+    }
+
+    .edu-details span strong {
+      color: var(--accent-sin);
+      font-weight: 600;
+    }
+
+    .edu-details span.highlight-line strong {
+      color: var(--accent-cos);
+    }
+
+    .badge-ongoing {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      color: var(--accent-cos);
+      background: rgba(0, 255, 136, 0.1);
+      border: 1px solid rgba(0, 255, 136, 0.28);
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+
+    .badge-completed {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      color: var(--accent-sin);
+      background: rgba(0, 240, 255, 0.08);
+      border: 1px solid rgba(0, 240, 255, 0.22);
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+
+    .skill-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .skill-group-label {
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .skill-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .skill-chip {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.79rem;
+      font-weight: 500;
+      padding: 6px 12px;
+      border-radius: 8px;
+      background: rgba(13, 20, 38, 0.94);
+      border: 1px solid rgba(0, 240, 255, 0.24);
+      color: var(--text-primary);
+      transition: var(--transition-smooth);
+    }
+
+    .skill-chip:hover {
+      border-color: var(--accent-sin);
+      box-shadow: 0 0 14px rgba(0, 240, 255, 0.2);
+      transform: translateY(-1px);
+    }
+
+    /* ==========================================================================
+       4. CONTACT & INTERACTIVE TOOLS
+       ========================================================================== */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 18px;
+    }
+
+    .action-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      transition: var(--transition-smooth);
+    }
+
+    .action-card:hover {
+      border-color: var(--border-strong);
+      background: var(--bg-card-hover);
+      transform: translateY(-2px);
+    }
+
+    .action-card-title {
+      font-size: 1.04rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 6px;
+    }
+
+    .action-card-sub {
+      font-size: 0.86rem;
+      color: var(--text-secondary);
+      line-height: 1.55;
+    }
+
+    .card-actions-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .action-btn {
+      width: 100%;
+      padding: 11px 16px;
+      border-radius: var(--radius-sm);
+      border: 1px solid rgba(0, 240, 255, 0.35);
+      background: rgba(0, 240, 255, 0.12);
+      color: var(--text-primary);
+      font-family: 'Outfit', sans-serif;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-decoration: none;
+      transition: var(--transition-smooth);
+    }
+
+    .action-btn:hover {
+      background: rgba(0, 240, 255, 0.24);
+      border-color: var(--accent-sin);
+    }
+
+    .action-btn.green {
+      border-color: rgba(0, 255, 136, 0.35);
+      background: rgba(0, 255, 136, 0.12);
+    }
+
+    .action-btn.green:hover {
+      background: rgba(0, 255, 136, 0.24);
+      border-color: var(--accent-cos);
+    }
+
+    .action-btn.whatsapp {
+      border-color: rgba(37, 211, 102, 0.48);
+      background: linear-gradient(135deg, rgba(37, 211, 102, 0.22), rgba(0, 255, 136, 0.14));
+      box-shadow: 0 6px 20px rgba(37, 211, 102, 0.16);
+    }
+
+    .action-btn.whatsapp:hover {
+      background: linear-gradient(135deg, rgba(37, 211, 102, 0.36), rgba(0, 255, 136, 0.24));
+      border-color: #25d366;
+      box-shadow: 0 8px 24px rgba(37, 211, 102, 0.28);
+      transform: translateY(-1px);
+    }
+
+    .action-btn.subtle {
+      padding: 8px 14px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      border-color: var(--border-subtle);
+      background: rgba(255, 255, 255, 0.03);
+    }
+
+    .action-btn.subtle:hover {
+      color: var(--text-primary);
+      border-color: var(--border-strong);
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .action-btn.magenta {
+      border-color: rgba(255, 0, 127, 0.38);
+      background: rgba(255, 0, 127, 0.12);
+    }
+
+    .action-btn.magenta:hover {
+      background: rgba(255, 0, 127, 0.24);
+      border-color: var(--accent-tan);
+    }
+
+    /* ==========================================================================
+       DISCRETE BOTTOM-RIGHT TELEMETRY & SIMULATION CONTROLS
+       ========================================================================== */
+    .trig-dock {
+      position: fixed;
+      bottom: 16px;
+      right: clamp(16px, 4vw, 48px);
+      z-index: 45;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(9, 14, 28, 0.8);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--border-subtle);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.74rem;
+      color: var(--text-secondary);
+    }
+
+    .dock-readout {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding-right: 8px;
+      border-right: 1px solid var(--border-subtle);
+    }
+
+    .dock-val-sin { color: var(--accent-sin); }
+    .dock-val-cos { color: var(--accent-cos); }
+    .dock-val-tan { color: var(--accent-tan); }
+    .dock-val-cot { color: #c084fc; }
+    .dock-val-sec { color: #f472b6; }
+    .dock-val-csc { color: #38bdf8; }
+    .dock-val-versin { color: var(--accent-gold); }
+    .dock-val-exsec { color: #fb923c; }
+
+    .dock-ctrl-btn {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      color: var(--text-primary);
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      cursor: pointer;
+      transition: var(--transition-smooth);
+    }
+
+    .dock-ctrl-btn:hover {
+      border-color: var(--accent-sin);
+      color: var(--accent-sin);
+    }
+
+    .dock-ctrl-btn.active {
+      background: rgba(0, 240, 255, 0.18);
+      border-color: var(--accent-sin);
+      color: var(--accent-sin);
+    }
+
+    /* Floating Toast Notification */
+    .toast-banner {
+      position: fixed;
+      bottom: 72px;
+      right: clamp(16px, 4vw, 48px);
+      z-index: 60;
+      padding: 12px 18px;
+      border-radius: var(--radius-md);
+      background: rgba(9, 14, 28, 0.94);
+      border: 1px solid var(--accent-cos);
+      color: var(--text-primary);
+      font-size: 0.86rem;
+      font-weight: 500;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.6);
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: var(--transition-smooth);
+    }
+
+    .toast-banner.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ==========================================================================
+       RESPONSIVE BREAKPOINTS (TABLET, MOBILE PORTRAIT & COMPACT PHONES)
+       ========================================================================== */
+    @media (max-width: 1180px) {
+      .dock-extra {
+        display: none;
+      }
+    }
+
+    @media (max-width: 820px) {
+      .site-header {
+        height: auto;
+        padding: 10px 14px;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 8px;
+      }
+
+      .brand-group {
+        justify-content: space-between;
+        gap: 8px;
+      }
+
+      .brand-monogram {
+        font-size: 0.84rem;
+      }
+
+      .resume-pill {
+        font-size: 0.64rem;
+        padding: 3px 8px;
+      }
+
+      .header-nav {
+        justify-content: space-between;
+        overflow-x: auto;
+        scrollbar-width: none;
+        -ms-overflow-style: none;
+        padding: 4px;
+        gap: 4px;
+      }
+
+      .header-nav::-webkit-scrollbar {
+        display: none;
+      }
+
+      .header-controls {
+        width: 100%;
+        justify-content: space-between;
+        gap: 6px;
+      }
+
+      .lang-btn {
+        padding: 6px 8px;
+        font-size: 0.7rem;
+        min-height: 34px;
+      }
+
+      .nav-btn {
+        flex: 1 0 auto;
+        text-align: center;
+        padding: 8px 10px;
+        font-size: 0.78rem;
+        min-height: 36px;
+      }
+
+      .main-stage {
+        padding: 116px 14px 104px;
+      }
+
+      .hero-wrapper {
+        min-height: calc(100vh - 220px);
+        justify-content: flex-start;
+        padding-top: 10px;
+      }
+
+      .hero-eyebrow {
+        font-size: 0.68rem;
+        padding: 5px 11px;
+        margin-bottom: 16px;
+        max-width: 100%;
+      }
+
+      .hero-eyebrow span:last-child {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+
+      .hero-statement {
+        font-size: clamp(2.05rem, 8.8vw, 3.2rem);
+        margin-bottom: 20px;
+      }
+
+      .hero-actions {
+        width: 100%;
+        gap: 10px;
+      }
+
+      .btn-explore,
+      .btn-ghost {
+        flex: 1 1 auto;
+        justify-content: center;
+        padding: 12px 16px;
+        font-size: 0.86rem;
+        min-height: 44px;
+      }
+
+      .glass-panel {
+        padding: 18px 16px;
+        border-radius: 16px;
+      }
+
+      .section-header {
+        padding-bottom: 16px;
+        margin-bottom: 20px;
+        gap: 10px;
+      }
+
+      .timeline-card {
+        padding: 16px 16px 16px 18px;
+      }
+
+      .role-title {
+        font-size: 1.02rem;
+      }
+
+      .role-period {
+        font-size: 0.72rem;
+        padding: 3px 9px;
+      }
+
+      .role-bullets li {
+        font-size: 0.85rem;
+        line-height: 1.5;
+      }
+
+      .sub-block {
+        padding: 16px;
+      }
+
+      .contact-grid {
+        grid-template-columns: minmax(min(100%, 260px), 1fr);
+        gap: 14px;
+      }
+
+      .action-card {
+        padding: 18px;
+      }
+
+      .action-btn {
+        min-height: 44px;
+      }
+
+      .trig-dock {
+        left: 10px;
+        right: 10px;
+        bottom: 10px;
+        padding: 7px 10px;
+        border-radius: 16px;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 6px 8px;
+      }
+
+      .dock-readout {
+        width: 100%;
+        justify-content: center;
+        border-right: none;
+        border-bottom: 1px solid var(--border-subtle);
+        padding-right: 0;
+        padding-bottom: 5px;
+        gap: 8px;
+        font-size: 0.7rem;
+        overflow-x: auto;
+        scrollbar-width: none;
+      }
+
+      .dock-readout::-webkit-scrollbar {
+        display: none;
+      }
+
+      .dock-ctrl-btn {
+        flex: 1;
+        text-align: center;
+        padding: 6px 8px;
+        font-size: 0.72rem;
+        min-height: 32px;
+      }
+
+      .toast-banner {
+        left: 14px;
+        right: 14px;
+        bottom: 94px;
+        text-align: center;
+        font-size: 0.8rem;
+      }
+    }
+
+    @media (max-width: 390px) {
+      .resume-pill {
+        display: none;
+      }
+
+      .nav-btn {
+        padding: 7px 7px;
+        font-size: 0.74rem;
+      }
+
+      .hero-statement {
+        font-size: 1.92rem;
+      }
+
+      .hero-actions {
+        flex-direction: column;
+      }
+
+      .btn-explore,
+      .btn-ghost {
+        width: 100%;
+      }
+    }
+
+    @media (max-height: 500px) and (orientation: landscape) {
+      .site-header {
+        flex-direction: row;
+        padding: 6px 16px;
+      }
+
+      .main-stage {
+        padding-top: 72px;
+        padding-bottom: 66px;
+      }
+
+      .hero-wrapper {
+        min-height: auto;
+      }
+
+      .hero-statement {
+        font-size: 1.95rem;
+        margin-bottom: 14px;
+      }
+
+      .trig-dock {
+        flex-wrap: nowrap;
+        border-radius: 999px;
+      }
+
+      .dock-readout {
+        width: auto;
+        border-bottom: none;
+        border-right: 1px solid var(--border-subtle);
+        padding-bottom: 0;
+        padding-right: 8px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- =======================================================================
+       INTERACTIVE TRIGONOMETRIC CANVAS LAYER (60 FPS HiDPI)
+       ======================================================================= -->
+  <div class="bg-canvas-layer">
+    <canvas id="trigBgCanvas" aria-label="Interactive unit circle trigonometric simulation"></canvas>
+  </div>
+  <div class="bg-vignette" aria-hidden="true"></div>
+
+  <!-- =======================================================================
+       FROSTED-GLASS STICKY HEADER
+       ======================================================================= -->
+  <header class="site-header">
+    <div class="brand-group">
+      <button type="button" class="brand-logo" data-target="home" aria-label="Return to Home">
+        <span class="brand-badge-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+            <circle cx="12" cy="12" r="9" stroke="#00f0ff" stroke-width="1.8" stroke-dasharray="3 2"/>
+            <path d="M4 12C6.8 6 9.2 6 12 12C14.8 18 17.2 18 20 12" stroke="#00ff88" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="16.5" cy="7.5" r="2.2" fill="#ff007f"/>
+          </svg>
+        </span>
+        <span class="brand-monogram">LMB <span>//</span> BINOTTO</span>
+      </button>
+      <span class="resume-pill" id="resumePill">Interactive Resume</span>
+    </div>
+
+    <div class="header-controls">
+      <nav class="header-nav" aria-label="Primary Navigation">
+        <button type="button" class="nav-btn active" data-target="home" id="navHome">Home</button>
+        <button type="button" class="nav-btn" data-target="experience" id="navExperience">Experience</button>
+        <button type="button" class="nav-btn" data-target="stack" id="navStack">Stack &amp; Education</button>
+        <button type="button" class="nav-btn" data-target="playground" id="navPlayground">Playground</button>
+        <button type="button" class="nav-btn" data-target="contact" id="navContact">Contact</button>
+      </nav>
+
+      <div class="lang-toggle" role="group" aria-label="Language switcher">
+        <button type="button" class="lang-btn active" data-lang="en" id="btnLangEn">EN</button>
+        <button type="button" class="lang-btn" data-lang="pt" id="btnLangPt">PT</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- =======================================================================
+       MAIN CONTENT STAGE
+       ======================================================================= -->
+  <main class="main-stage">
+    <!-- 1. HOME HERO VIEW -->
+    <section id="view-home" class="view-section active" aria-labelledby="heroHeading">
+      <div class="hero-wrapper">
+        <div class="hero-eyebrow">
+          <span class="eyebrow-dot"></span>
+          <span id="heroLocation">Luiz Matheus Binotto • Ponta Grossa, PR, Brazil</span>
+        </div>
+
+        <h1 id="heroHeading" class="hero-statement">
+          <span class="line-block" id="heroLine1">You are now,</span>
+          <span class="line-block"><span class="curious-highlight" id="heroLine2">curious.</span></span>
+          <span class="line-block continue-subtle" id="heroLine3">feel free to continue</span>
+        </h1>
+
+        <div class="hero-actions">
+          <button type="button" class="btn-explore" data-target="experience">
+            <span id="btnExploreText">Explore Experience</span>
+            <span aria-hidden="true">→</span>
+          </button>
+          <button type="button" class="btn-ghost" data-target="stack">
+            <span id="btnStackText">Stack &amp; Education</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. EXPERIENCE SECTION -->
+    <section id="view-experience" class="view-section" aria-labelledby="experienceHeading">
+      <div class="glass-panel">
+        <div class="section-header">
+          <div>
+            <span class="section-tag" id="expTag">01 // Career Timeline</span>
+            <h2 id="experienceHeading" class="section-title">Professional Experience</h2>
+          </div>
+          <p class="section-subtitle" id="expSubtitle">
+            Complete trajectory spanning connected cloud healthcare ecosystems (Medcloud), B2B financial &amp; insurance brokerage platforms (Quiver / Dimensa TOTVS), As-Is/To-Be business process analysis, full-stack web development, and industrial IT operations.
+          </p>
+        </div>
+
+        <div class="timeline-list" id="experienceTimeline"></div>
+      </div>
+    </section>
+
+    <!-- 3. STACK & EDUCATION SECTION -->
+    <section id="view-stack" class="view-section" aria-labelledby="stackHeading">
+      <div class="glass-panel">
+        <div class="section-header">
+          <div>
+            <span class="section-tag" id="stackTag">02 // Capabilities &amp; Credentials</span>
+            <h2 id="stackHeading" class="section-title">Stack &amp; Education</h2>
+          </div>
+          <p class="section-subtitle" id="stackSubtitle">
+            Multidisciplinary academic background in Software Development, Management Processes, and Computer Networks paired with data, governance, and full-stack capabilities.
+          </p>
+        </div>
+
+        <div class="stack-grid" id="stackGridContainer"></div>
+      </div>
+    </section>
+
+    <!-- 4. PLAYGROUND & MINI-GAMES SECTION -->
+    <section id="view-playground" class="view-section" aria-labelledby="playgroundHeading">
+      <div class="glass-panel">
+        <div class="section-header">
+          <div>
+            <span class="section-tag" id="playgroundTag">03 // Interactive Experiments &amp; Games</span>
+            <h2 id="playgroundHeading" class="section-title">Playground</h2>
+          </div>
+          <p class="section-subtitle" id="playgroundSubtitle">
+            Browser mini-games, logic puzzles, and interactive coding experiments hosted on GitHub Pages.
+          </p>
+        </div>
+
+        <div class="contact-grid" id="playgroundGridContainer"></div>
+      </div>
+    </section>
+
+    <!-- 5. CONTACT & DIRECT ACTIONS SECTION -->
+    <section id="view-contact" class="view-section" aria-labelledby="contactHeading">
+      <div class="glass-panel">
+        <div class="section-header">
+          <div>
+            <span class="section-tag" id="contactTag">04 // Direct Channels</span>
+            <h2 id="contactHeading" class="section-title">Contact &amp; Connect</h2>
+          </div>
+          <p class="section-subtitle" id="contactSubtitle">
+            Based in Ponta Grossa, PR, Brazil — Dual Citizenship (German / European &amp; Brazilian). Open to opportunities in Systems Analysis, Process Optimization, IT Governance, and Creative Visual Production.
+          </p>
+        </div>
+
+        <div class="contact-grid" id="contactGridContainer"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =======================================================================
+       DISCRETE BOTTOM-RIGHT TELEMETRY & SIMULATION CONTROLS
+       ======================================================================= -->
+  <aside class="trig-dock" aria-label="Trigonometric simulation controls">
+    <div class="dock-readout">
+      <span id="dockDeg">θ=45°</span>
+      <span class="dock-val-sin" id="dockSin">sin:+0.71</span>
+      <span class="dock-val-cos" id="dockCos">cos:+0.71</span>
+      <span class="dock-val-tan" id="dockTan">tan:+1.00</span>
+      <span class="dock-val-cot dock-extra" id="dockCot">cot:+1.00</span>
+      <span class="dock-val-sec dock-extra" id="dockSec">sec:+1.41</span>
+      <span class="dock-val-csc dock-extra" id="dockCsc">csc:+1.41</span>
+      <span class="dock-val-versin dock-extra" id="dockVersin">versin:+0.29</span>
+      <span class="dock-val-exsec dock-extra" id="dockExsec">exsec:+0.41</span>
+    </div>
+    <button type="button" class="dock-ctrl-btn" id="dockPlayBtn" title="Pause or play simulation">Pause</button>
+    <button type="button" class="dock-ctrl-btn" id="dockSpeedBtn" title="Cycle angular speed">1.0x</button>
+    <button type="button" class="dock-ctrl-btn" id="dockFocusBtn" title="Toggle background focus mode">BG Focus</button>
+  </aside>
+
+  <!-- Floating Status Toast -->
+  <div class="toast-banner" id="toastBanner" role="status" aria-live="polite"></div>
+
+  <!-- =======================================================================
+       JAVASCRIPT ENGINE: VIEW NAVIGATION, VCARD GENERATOR & 60FPS CANVAS
+       ======================================================================= -->
+  <script>
+    (() => {
+      'use strict';
+
+      // =====================================================================
+      // 1. SPA VIEW NAVIGATION
+      // =====================================================================
+      const navButtons = document.querySelectorAll('.nav-btn');
+      const triggerButtons = document.querySelectorAll('[data-target]');
+      const viewSections = document.querySelectorAll('.view-section');
+
+      function switchView(targetId) {
+        if (document.body.classList.contains('focus-mode') && targetId !== 'home') {
+          setFocusMode(false);
+        }
+
+        viewSections.forEach((sec) => {
+          sec.classList.toggle('active', sec.id === `view-${targetId}`);
+        });
+
+        navButtons.forEach((btn) => {
+          btn.classList.toggle('active', btn.dataset.target === targetId);
+        });
+
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      triggerButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const target = btn.dataset.target;
+          if (target) switchView(target);
+        });
+      });
+
+      // =====================================================================
+      // 2. TOAST FEEDBACK, PHONE COPY, WHATSAPP LINK & VCARD (.VCF) DOWNLOAD
+      // =====================================================================
+      const toastBanner = document.getElementById('toastBanner');
+      let toastTimer = null;
+      let currentLang = 'en';
+      let isPlaying = true;
+      const speedSteps = [0.3, 0.6, 1.0, 1.5, 2.0, 3.0, 4.5, 6.0, 8.0, 10.0, 12.5, 15.0, 17.5, 20.0, 22.5, 25.0];
+      let speedIndex = 2;
+
+      function showToast(message) {
+        toastBanner.textContent = message;
+        toastBanner.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toastBanner.classList.remove('show');
+        }, 3200);
+      }
+
+      const whatsappIconSvg = `
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.15 1.6 5.95L0 24l6.33-1.66a11.86 11.86 0 0 0 5.73 1.46h.01c6.56 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.45-8.42ZM12.07 21.79h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.76.98 1-3.66-.24-.38a9.84 9.84 0 0 1-1.51-5.24c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.13 1.03 7 2.9a9.83 9.83 0 0 1 2.9 7c0 5.46-4.44 9.89-9.89 9.89Zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35Z"/>
+        </svg>
+      `;
+
+      const translations = {
+        en: {
+          resumePill: 'Interactive Resume',
+          navHome: 'Home',
+          navExperience: 'Experience',
+          navStack: 'Stack & Education',
+          navPlayground: 'Playground',
+          navContact: 'Contact',
+          heroLocation: 'Luiz Matheus Binotto • Ponta Grossa, PR, Brazil',
+          heroLine1: 'You are now,',
+          heroLine2: 'curious.',
+          heroLine3: 'feel free to continue',
+          btnExploreText: 'Explore Experience',
+          btnStackText: 'Stack & Education',
+          expTag: '01 // Career Timeline',
+          experienceHeading: 'Professional Experience',
+          expSubtitle: 'Complete trajectory spanning connected cloud healthcare ecosystems (Medcloud), B2B financial & insurance brokerage platforms (Quiver / Dimensa TOTVS), As-Is/To-Be business process analysis, full-stack web development, and industrial IT operations.',
+          stackTag: '02 // Capabilities & Credentials',
+          stackHeading: 'Stack & Education',
+          stackSubtitle: 'Multidisciplinary academic background in Software Development, Management Processes, and Computer Networks paired with data, governance, and full-stack capabilities.',
+          playgroundTag: '03 // Interactive Experiments & Games',
+          playgroundHeading: 'Playground',
+          playgroundSubtitle: 'Browser mini-games, logic puzzles, and interactive coding experiments hosted on GitHub Pages.',
+          contactTag: '04 // Direct Channels',
+          contactHeading: 'Contact & Connect',
+          contactSubtitle: 'Based in Ponta Grossa, PR, Brazil — Dual Citizenship (German / European & Brazilian). Open to opportunities in Systems Analysis, Process Optimization, IT Governance, and Creative Visual Production.',
+          pauseLabel: 'Pause',
+          playLabel: 'Play',
+          focusLabel: 'BG Focus',
+          toastPhone: 'Phone copied to clipboard: ',
+          toastWhatsapp: 'Opening WhatsApp Web (+55 42 99909-5468)...',
+          toastVcf: 'Downloaded Luiz_Matheus_Binotto.vcf',
+          toastFocus: 'BG Focus active — drag the unit circle point directly',
+          toastAlien: '🛸 Beam activated — opening Contact!',
+          toastJupiter: '🪐💥 JUPITER SHATTERED!',
+          toastBigBang: '💥 25.0x SINGULARITY REACHED — BIG BANG!',
+          playgroundHtml: `
+            <div class="action-card">
+              <div>
+                <div class="role-top" style="margin-bottom: 8px;">
+                  <div class="action-card-title" style="margin-bottom: 0;">Masmorra</div>
+                  <span class="badge-completed">Puzzle</span>
+                </div>
+                <div class="action-card-sub">
+                  A dungeon logic puzzle game built for the browser — navigate chambers, solve spatial mechanisms, and find your way out.
+                </div>
+              </div>
+              <a href="https://binootto.github.io/masmorra/" target="_blank" rel="noopener noreferrer" class="action-btn green">
+                <span>Play Masmorra</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+            <div class="action-card">
+              <div>
+                <div class="role-top" style="margin-bottom: 8px;">
+                  <div class="action-card-title" style="margin-bottom: 0;">Pico Paraná</div>
+                  <span class="badge-completed">Adventure</span>
+                </div>
+                <div class="action-card-sub">
+                  Climb the highest peak in Southern Brazil in this browser game — navigate steep trails, face weather challenges, and reach the summit.
+                </div>
+              </div>
+              <a href="https://binootto.github.io/picoparana/" target="_blank" rel="noopener noreferrer" class="action-btn">
+                <span>Play Pico Paraná</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+          `,
+          experienceHtml: `
+            <article class="timeline-card highlight-emerald" style="--card-accent: var(--accent-sin);">
+              <div class="role-top">
+                <h3 class="role-title">Application Analyst I</h3>
+                <span class="role-period" style="color: var(--accent-sin); background: rgba(0, 240, 255, 0.12); border-color: rgba(0, 240, 255, 0.32);">Dec 2026 — Present</span>
+              </div>
+              <div class="role-company"><span>Medcloud • Ponta Grossa, PR</span></div>
+              <ul class="role-bullets">
+                <li>Specialized technical and consultative application analysis for connected cloud healthcare ecosystems spanning <strong>Electronic Health Records (EHR)</strong>, <strong>Radiology Information Systems (RIS)</strong>, and cloud medical imaging/reporting workflows (<strong>PACS &amp; Teleradiology</strong>).</li>
+                <li><strong>As-Is / To-Be</strong> clinical and operational process mapping across patient scheduling, exam lifecycle, online results delivery, and <strong>TISS/TUSS</strong> healthcare billing workflows to eliminate bottlenecks.</li>
+                <li>Complex <strong>SQL</strong> querying for root-cause investigation, clinical/operational business rule validation, system interoperability troubleshooting, and production data integrity under <strong>LGPD &amp; HIPAA</strong> compliance standards.</li>
+                <li>Healthcare platform implementation support and <em>Go-Live</em> assisted operations, ensuring post-deployment stability while delivering structured training for clinical and administrative system users.</li>
+                <li>Technical documentation, playbooks, data dictionaries, and knowledge base maintenance under <strong>ITSM / ITIL</strong> governance and strict SLA management.</li>
+              </ul>
+              <div class="tag-row">
+                <span class="tech-pill">Healthcare SaaS (EHR / RIS / PACS)</span>
+                <span class="tech-pill">TISS / TUSS &amp; Clinical Workflows</span>
+                <span class="tech-pill">As-Is / To-Be Process Mapping</span>
+                <span class="tech-pill">SQL &amp; Interoperability</span>
+                <span class="tech-pill">Go-Live &amp; User Training</span>
+                <span class="tech-pill">ITSM / ITIL &amp; LGPD/HIPAA</span>
+              </div>
+            </article>
+            <article class="timeline-card highlight-emerald" style="--card-accent: var(--accent-cos);">
+              <div class="role-top">
+                <h3 class="role-title">Support Analyst II</h3>
+                <span class="role-period" style="color: var(--accent-cos); background: rgba(0, 255, 136, 0.12); border-color: rgba(0, 255, 136, 0.3);">Aug 2020 — May 2026</span>
+              </div>
+              <div class="role-company"><span>Dimensa / TOTVS • Remote (São Paulo, SP)</span></div>
+              <ul class="role-bullets">
+                <li>Provided specialized technical and consultative support for mission-critical B2B financial and insurance platforms across N1/N2 tiers, including deep expertise in the <strong>Quiver Plus</strong>, <strong>Quiver MAX</strong>, <strong>Quiver IN</strong>, and <strong>Quiver Virtual</strong> insurance brokerage ecosystems.</li>
+                <li>Supported core operational and digital brokerage modules across <strong>Quiver Plus / MAX / IN / Virtual</strong>: policy &amp; proposal lifecycle management, automated carrier file processing (<em>baixa automática</em>), commission reconciliation &amp; splits, claims tracking, CRM/client portfolio management, digital broker portals, and multi-insurer quotation (<em>Multicálculo</em>) integrations.</li>
+                <li>Conducted <strong>As-Is / To-Be</strong> business process mapping, requirements gathering, and bottleneck analysis to drive continuous operational and system improvements.</li>
+                <li>Authored and executed complex <strong>SQL</strong> queries for root-cause investigation, business rule validation, management reporting, and production data fixes.</li>
+                <li>Led ERP implementation milestones and <em>Go-Live</em> assisted operations, ensuring post-deployment stability while delivering structured training for system users and key users.</li>
+                <li>Maintained technical documentation, playbooks, data dictionaries, and knowledge base articles under <strong>ITSM / ITIL</strong> governance and strict SLA management.</li>
+              </ul>
+              <div class="tag-row">
+                <span class="tech-pill">Quiver Plus / MAX / IN / Virtual</span>
+                <span class="tech-pill">Insurance Brokerage &amp; Multicálculo</span>
+                <span class="tech-pill">As-Is / To-Be Process Mapping</span>
+                <span class="tech-pill">SQL Production Diagnostics</span>
+                <span class="tech-pill">ERP Go-Live &amp; User Training</span>
+                <span class="tech-pill">ITSM / ITIL Governance</span>
+              </div>
+            </article>
+            <article class="timeline-card" style="--card-accent: var(--accent-sin);">
+              <div class="role-top">
+                <h3 class="role-title">Junior Systems Developer</h3>
+                <span class="role-period">Jul 2019 — Oct 2019</span>
+              </div>
+              <div class="role-company"><span>Minhas Audiências • Ponta Grossa, PR</span></div>
+              <ul class="role-bullets">
+                <li>Developed new features and resolved bugs in a legal SaaS web platform using <strong>Node.js</strong> on the back-end and <strong>AngularJS</strong> on the front-end.</li>
+                <li>Designed queries, structured collections, and maintained data integrity and performance in <strong>MongoDB</strong> (NoSQL).</li>
+                <li>Built, integrated, and maintained <strong>RESTful APIs</strong> while troubleshooting staging and production environments from technical requirements through clean delivery.</li>
+              </ul>
+              <div class="tag-row">
+                <span class="tech-pill">Node.js</span>
+                <span class="tech-pill">AngularJS</span>
+                <span class="tech-pill">MongoDB</span>
+                <span class="tech-pill">REST APIs</span>
+              </div>
+            </article>
+            <article class="timeline-card" style="--card-accent: var(--accent-tan);">
+              <div class="role-top">
+                <h3 class="role-title">Junior Technical Support Analyst</h3>
+                <span class="role-period" style="color: var(--accent-tan); background: rgba(255, 0, 127, 0.1); border-color: rgba(255, 0, 127, 0.25);">Sep 2018 — Apr 2019</span>
+              </div>
+              <div class="role-company"><span>Medcloud • Ponta Grossa, PR</span></div>
+              <ul class="role-bullets">
+                <li>Delivered frontline cloud SaaS technical support and N1/N2 incident triage for healthcare clinics and hospitals operating in high-availability environments.</li>
+                <li>Investigated connectivity issues, registration inconsistencies, and monitored web system integrations to prevent workflow disruptions.</li>
+                <li>Conducted onboarding and practical training for system users to ensure smooth platform adoption and reduce recurring tickets.</li>
+              </ul>
+              <div class="tag-row">
+                <span class="tech-pill">Cloud SaaS Platform</span>
+                <span class="tech-pill">N1 / N2 Triage</span>
+                <span class="tech-pill">Integration Monitoring</span>
+                <span class="tech-pill">User Training</span>
+              </div>
+            </article>
+            <article class="timeline-card" style="--card-accent: var(--accent-gold);">
+              <div class="role-top">
+                <h3 class="role-title">Junior IT Support</h3>
+                <span class="role-period" style="color: var(--accent-gold); background: rgba(255, 209, 102, 0.1); border-color: rgba(255, 209, 102, 0.26);">Apr 2018 — Sep 2018</span>
+              </div>
+              <div class="role-company"><span>Grupo Marista • Ponta Grossa, PR</span></div>
+              <ul class="role-bullets">
+                <li>Executed preventive and corrective maintenance across IT infrastructure, local/wide area networks (<strong>LAN/WAN</strong>), servers, and network equipment.</li>
+                <li>Managed user accounts, security permissions, and network access policies in compliance with institutional information security standards.</li>
+                <li>Delivered N1/N2 hardware, workstation, and enterprise software support across academic and administrative departments.</li>
+              </ul>
+              <div class="tag-row">
+                <span class="tech-pill">LAN / WAN Networks</span>
+                <span class="tech-pill">Access Management</span>
+                <span class="tech-pill">IT Asset Lifecycle</span>
+                <span class="tech-pill">N1 / N2 Support</span>
+              </div>
+            </article>
+            <article class="timeline-card" style="--card-accent: var(--accent-sin);">
+              <div class="role-top">
+                <h3 class="role-title">IT Support Assistant (Intern)</h3>
+                <span class="role-period">Feb 2016 — Dec 2017</span>
+              </div>
+              <div class="role-company"><span>Continental • Ponta Grossa, PR</span></div>
+              <ul class="role-bullets">
+                <li>Provided frontline N1/N2 technical support for manufacturing plant operations and corporate offices, covering desktops, notebooks, industrial data collectors, and OS deployment.</li>
+                <li>Assisted with shop-floor network monitoring, structured cabling, and terminal connectivity under strict global IT governance, security, and audit compliance.</li>
+              </ul>
+              <div class="tag-row">
+                <span class="tech-pill">Industrial &amp; Corporate Support</span>
+                <span class="tech-pill">Network &amp; Cabling</span>
+                <span class="tech-pill">Global Compliance &amp; Audit</span>
+              </div>
+            </article>
+            <article class="timeline-card" style="--card-accent: var(--accent-cos);">
+              <div class="role-top">
+                <h3 class="role-title">IT Support Assistant (Intern)</h3>
+                <span class="role-period" style="color: var(--accent-cos); background: rgba(0, 255, 136, 0.1); border-color: rgba(0, 255, 136, 0.25);">Jan 2015 — Dec 2015</span>
+              </div>
+              <div class="role-company"><span>Prefeitura Municipal de Carambeí • Carambeí, PR</span></div>
+              <ul class="role-bullets">
+                <li>Supported integrated public management systems, local network infrastructure (routers, switches, structured cabling), and daily backup/permission routines across municipal departments.</li>
+                <li>Delivered N1/N2 hardware, operating system, and productivity software support to public sector staff.</li>
+              </ul>
+              <div class="tag-row">
+                <span class="tech-pill">Public Systems Support</span>
+                <span class="tech-pill">Routers &amp; Switches</span>
+                <span class="tech-pill">Backup &amp; Access Routines</span>
+              </div>
+            </article>
+          `,
+          stackHtml: `
+            <div class="sub-block">
+              <div class="sub-block-title">
+                <span>Technical Stack &amp; Skills</span>
+                <span style="color: var(--text-muted);">Core Competencies</span>
+              </div>
+              <div class="skill-group">
+                <span class="skill-group-label">Data, Databases &amp; Business Intelligence</span>
+                <div class="skill-chips">
+                  <span class="skill-chip">SQL</span>
+                  <span class="skill-chip">PostgreSQL</span>
+                  <span class="skill-chip">NoSQL</span>
+                  <span class="skill-chip">MongoDB</span>
+                  <span class="skill-chip">Power BI</span>
+                  <span class="skill-chip">Advanced Excel</span>
+                </div>
+              </div>
+              <div class="skill-group">
+                <span class="skill-group-label">Business Process Management (BPM), Governance &amp; ERP</span>
+                <div class="skill-chips">
+                  <span class="skill-chip">As-Is / To-Be Process Modeling</span>
+                  <span class="skill-chip">Process Optimization</span>
+                  <span class="skill-chip">ITSM / ITIL</span>
+                  <span class="skill-chip">SLA / KPI Management</span>
+                  <span class="skill-chip">SAP MM</span>
+                </div>
+              </div>
+              <div class="skill-group">
+                <span class="skill-group-label">Infrastructure, Networks &amp; Web Development</span>
+                <div class="skill-chips">
+                  <span class="skill-chip">Windows &amp; Linux Network Administration</span>
+                  <span class="skill-chip">Server Virtualization</span>
+                  <span class="skill-chip">Network Security</span>
+                  <span class="skill-chip">Internet of Things (IoT)</span>
+                  <span class="skill-chip">TCP/IP &amp; Cloud Infrastructure</span>
+                  <span class="skill-chip">JavaScript</span>
+                  <span class="skill-chip">Python</span>
+                  <span class="skill-chip">Node.js</span>
+                  <span class="skill-chip">Angular</span>
+                  <span class="skill-chip">React</span>
+                  <span class="skill-chip">REST APIs</span>
+                </div>
+              </div>
+            </div>
+            <div class="sub-block">
+              <div class="sub-block-title">
+                <span>Academic Education</span>
+                <span style="color: var(--accent-cos);">Degrees</span>
+              </div>
+              <div class="edu-item">
+                <div class="edu-degree">B.Tech in Management Processes</div>
+                <div class="edu-meta">
+                  <span>2022 – Present</span>
+                  <span class="badge-ongoing">In Progress</span>
+                </div>
+                <div class="edu-details">
+                  <span><strong>Academic Focus:</strong> Business Analytical Intelligence, Process Modeling &amp; Optimization, Governance, and Compliance.</span>
+                  <span class="highlight-line"><strong>Highlight:</strong> Practical application of Data Analysis for decision-making and operational performance improvement.</span>
+                </div>
+              </div>
+              <div class="edu-item">
+                <div class="edu-degree">Postgraduate Specialization in Computer Networks</div>
+                <div class="edu-meta">
+                  <span>2022 – 2024</span>
+                  <span class="badge-completed">Completed</span>
+                </div>
+                <div class="edu-details">
+                  <span><strong>Academic Focus:</strong> Corporate Network Architecture, Network Security, Communication Protocols, and IT Infrastructure Management.</span>
+                  <span class="highlight-line"><strong>Highlight:</strong> Advanced connectivity diagnostics, network fault mitigation, and system availability assurance in high-criticality environments.</span>
+                </div>
+              </div>
+              <div class="edu-item">
+                <div class="edu-degree">B.Tech in Systems Analysis &amp; Development</div>
+                <div class="edu-meta">
+                  <span>2015 – 2017</span>
+                  <span class="badge-completed">Completed</span>
+                </div>
+                <div class="edu-details">
+                  <span><strong>Academic Focus:</strong> Software Engineering, Web Systems Architecture, Databases (SQL), and Information Security.</span>
+                  <span class="highlight-line"><strong>Highlight:</strong> Troubleshooting complex systems, application integration, and programming logic tailored for cloud and web environments.</span>
+                </div>
+              </div>
+            </div>
+            <div class="sub-block">
+              <div class="sub-block-title">
+                <span>Additional Education</span>
+                <span style="color: var(--accent-gold);">Certifications</span>
+              </div>
+              <div class="edu-item">
+                <div class="edu-degree">English Language Studies</div>
+                <div class="edu-meta">
+                  <span>CCAA • Paraná, Brazil</span>
+                  <span class="badge-ongoing">In Progress</span>
+                </div>
+              </div>
+              <div class="edu-item">
+                <div class="edu-degree">Excellence in Customer Service Certification</div>
+                <div class="edu-meta">
+                  <span>02/2021 • V2 Consulting</span>
+                  <span class="badge-completed">Certified</span>
+                </div>
+              </div>
+            </div>
+          `,
+          contactHtml: `
+            <div class="action-card">
+              <div>
+                <div class="action-card-title">Phone &amp; WhatsApp</div>
+                <div class="action-card-sub">Direct mobile contact for interviews, technical discussions, and project inquiries: <strong>+55 (42) 99909-5468</strong>.</div>
+              </div>
+              <div class="card-actions-stack">
+                <a href="https://wa.me/5542999095468" target="_blank" rel="noopener noreferrer" class="action-btn whatsapp" id="btnWhatsappWeb">
+                  ${whatsappIconSvg}
+                  <span>Message on WhatsApp Web</span>
+                  <span aria-hidden="true">↗</span>
+                </a>
+                <button type="button" class="action-btn subtle" id="btnCopyPhone"><span>Copy Phone Number</span></button>
+              </div>
+            </div>
+            <div class="action-card">
+              <div>
+                <div class="action-card-title">LinkedIn Profile</div>
+                <div class="action-card-sub">Connect on LinkedIn to view recommendations, career milestones, and professional updates.</div>
+              </div>
+              <a href="https://www.linkedin.com/in/matheus-binotto-b944622ba/" target="_blank" rel="noopener noreferrer" class="action-btn"><span>Open LinkedIn</span><span aria-hidden="true">↗</span></a>
+            </div>
+            <div class="action-card">
+              <div>
+                <div class="action-card-title">GitHub &amp; Code</div>
+                <div class="action-card-sub">Explore repositories, web experiments, automation scripts, and interactive UI prototypes.</div>
+              </div>
+              <a href="https://github.com/Binotto" target="_blank" rel="noopener noreferrer" class="action-btn"><span>Open GitHub</span><span aria-hidden="true">↗</span></a>
+            </div>
+            <div class="action-card">
+              <div>
+                <div class="action-card-title">Professional Photographer</div>
+                <div class="action-card-sub">Visual storytelling and multimedia production across conventional photography, action capture with <strong>GoPro</strong>, and certified aerial cinematography with <strong>DJI Air 3</strong> — including color grading, framing, and post-processing.</div>
+              </div>
+              <a href="https://www.instagram.com/shotsbybinotto/" target="_blank" rel="noopener noreferrer" class="action-btn magenta"><span>Instagram @shotsbybinotto</span><span aria-hidden="true">↗</span></a>
+            </div>
+            <div class="action-card">
+              <div>
+                <div class="action-card-title">Digital Contact Card</div>
+                <div class="action-card-sub">Download a ready-to-import <strong>.vcf (vCard)</strong> file with phone, location, LinkedIn, and role summary.</div>
+              </div>
+              <button type="button" class="action-btn green" id="btnDownloadVcf"><span>Download vCard (.vcf)</span></button>
+            </div>
+          `
+        },
+        pt: {
+          resumePill: 'Currículo Interativo',
+          navHome: 'Início',
+          navExperience: 'Experiência',
+          navStack: 'Stack & Formação',
+          navPlayground: 'Jogos',
+          navContact: 'Contato',
+          heroLocation: 'Luiz Matheus Binotto • Ponta Grossa, PR, Brasil',
+          heroLine1: 'Você agora está,',
+          heroLine2: 'curioso.',
+          heroLine3: 'sinta-se à vontade para continuar',
+          btnExploreText: 'Explorar Experiência',
+          btnStackText: 'Stack & Formação',
+          expTag: '01 // Linha do Tempo Profissional',
+          experienceHeading: 'Experiência Profissional',
+          expSubtitle: 'Trajetória completa abrangendo ecossistemas conectados de saúde em nuvem (Medcloud), plataformas financeiras e de corretagem de seguros B2B (Quiver / Dimensa TOTVS), mapeamento de processos As-Is/To-Be, desenvolvimento web full-stack e operações de TI industrial.',
+          stackTag: '02 // Competências & Formação',
+          stackHeading: 'Stack & Educação',
+          stackSubtitle: 'Formação acadêmica multidisciplinar em Análise e Desenvolvimento de Sistemas, Processos Gerenciais e Redes de Computadores aliada a dados, governança e desenvolvimento.',
+          playgroundTag: '03 // Experimentos & Jogos Interativos',
+          playgroundHeading: 'Jogos & Experimentos',
+          playgroundSubtitle: 'Minijogos de navegador, puzzles de lógica e experimentos interativos hospedados no GitHub Pages.',
+          contactTag: '04 // Canais Diretos',
+          contactHeading: 'Contato & Conexões',
+          contactSubtitle: 'Residente em Ponta Grossa, PR, Brasil — Dupla Cidadania (Alemã / Europeia e Brasileira). Aberto a oportunidades em Análise de Sistemas, Otimização de Processos, Governança de TI e Produção Visual Criativa.',
+          pauseLabel: 'Pausar',
+          playLabel: 'Iniciar',
+          focusLabel: 'Foco Fundo',
+          toastPhone: 'Telefone copiado para a área de transferência: ',
+          toastWhatsapp: 'Abrindo WhatsApp Web (+55 42 99909-5468)...',
+          toastVcf: 'Arquivo Luiz_Matheus_Binotto.vcf baixado',
+          toastFocus: 'Modo Foco ativo — arraste o ponto no círculo trigonométrico',
+          toastAlien: '🛸 Feixe ativado — abrindo Contato!',
+          toastJupiter: '🪐💥 JÚPITER ESTILHAÇADO!',
+          toastBigBang: '💥 SINGULARIDADE 25.0x ATINGIDA — BIG BANG!',
+          playgroundHtml: `
+            <div class="action-card">
+              <div>
+                <div class="role-top" style="margin-bottom: 8px;">
+                  <div class="action-card-title" style="margin-bottom: 0;">Masmorra</div>
+                  <span class="badge-completed">Puzzle</span>
+                </div>
+                <div class="action-card-sub">
+                  Um jogo de puzzle e lógica em masmorra feito para navegador — explore câmaras, resolva mecanismos espaciais e encontre a saída.
+                </div>
+              </div>
+              <a href="https://binootto.github.io/masmorra/" target="_blank" rel="noopener noreferrer" class="action-btn green">
+                <span>Jogar Masmorra</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+            <div class="action-card">
+              <div>
+                <div class="role-top" style="margin-bottom: 8px;">
+                  <div class="action-card-title" style="margin-bottom: 0;">Pico Paraná</div>
+                  <span class="badge-completed">Aventura</span>
+                </div>
+                <div class="action-card-sub">
+                  Escale o ponto mais alto do Sul do Brasil neste jogo de navegador — encare trilhas íngremes, mudanças climáticas e conquiste o cume.
+                </div>
+              </div>
+              <a href="https://binootto.github.io/picoparana/" target="_blank" rel="noopener noreferrer" class="action-btn">
+                <span>Jogar Pico Paraná</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+          `,
+          experienceHtml: `
+            <article class="timeline-card highlight-emerald" style="--card-accent: var(--accent-sin);">
+              <div class="role-top">
+                <h3 class="role-title">Analista de Aplicações I</h3>
+                <span class="role-period" style="color: var(--accent-sin); background: rgba(0, 240, 255, 0.12); border-color: rgba(0, 240, 255, 0.32);">Dez 2026 — Atual</span>
+              </div>
+              <div class="role-company"><span>Medcloud • Ponta Grossa, PR</span></div>
+              <ul class="role-bullets">
+                <li>Análise técnica e consultiva especializada de aplicações para ecossistemas conectados de saúde em nuvem abrangendo <strong>Prontuário Eletrônico do Paciente (PEP/EHR)</strong>, <strong>RIS</strong> e fluxos de imagens médicas e laudos em nuvem (<strong>PACS &amp; Telerradiologia</strong>).</li>
+                <li>Mapeamento de processos clínicos e operacionais <strong>As-Is / To-Be</strong> envolvendo agendamento de pacientes, ciclo de exames, entrega de resultados online e faturamento <strong>TISS/TUSS</strong> para eliminação de gargalos.</li>
+                <li>Consultas complexas em <strong>SQL</strong> para investigação de causa raiz, validação de regras de negócio clínicas/operacionais, diagnóstico de interoperabilidade e integridade de dados em produção sob conformidade <strong>LGPD &amp; HIPAA</strong>.</li>
+                <li>Apoio à implantação de plataformas de saúde e operação assistida em <em>Go-Live</em>, garantindo estabilidade pós-implantação e ministrando treinamentos estruturados para equipes clínicas e administrativas.</li>
+                <li>Elaboração e manutenção de documentação técnica, playbooks, dicionários de dados e base de conhecimento sob governança <strong>ITSM / ITIL</strong> e gestão rigorosa de SLAs.</li>
+              </ul>
+              <div class="tag-row">
+                <span class="tech-pill">SaaS Saúde (PEP / RIS / PACS)</span>
+                <span class="tech-pill">TISS / TUSS &amp; Fluxos Clínicos</span>
+                <span class="tech-pill">Mapeamento As-Is / To-Be</span>
+                <span class="tech-pill">SQL &amp; Interoperabilidade</span>
+                <span class="tech-pill">Go-Live &amp; Treinamento</span>
+                <span class="tech-pill">ITSM / ITIL &amp; LGPD/HIPAA</span>
+              </div>
+            </article>
+            <article class="timeline-card highlight-emerald" style="--card-accent: var(--accent-cos);">
+              <div class="role-top">
+                <h3 class="role-title">Analista de Suporte Técnico Pleno</h3>
+                <span class="role-period" style="color: var(--accent-cos); background: rgba(0, 255, 136, 0.12); border-color: rgba(0, 255, 136, 0.3);">Ago 2020 — Mai 2026</span>
+              </div>
+              <div class="role-company"><span>Dimensa / TOTVS • Remoto (São Paulo, SP)</span></div>
+              <ul class="role-bullets">
+                <li>Suporte técnico e consultivo especializado para plataformas B2B financeiras e de seguros de missão crítica (N1/N2), com profundo domínio nos ecossistemas <strong>Quiver Plus</strong>, <strong>Quiver MAX</strong>, <strong>Quiver IN</strong> e <strong>Quiver Virtual</strong>.</li>
+                <li>Atuação nos módulos operacionais e digitais de corretagem: ciclo de apólices e propostas, processamento automatizado de arquivos de seguradoras (<em>baixa automática</em>), conciliação e repasse de comissões, sinistros, CRM, portais digitais e integrações de <em>Multicálculo</em>.</li>
+                <li>Condução de mapeamento de processos <strong>As-Is / To-Be</strong>, levantamento de requisitos e análise de gargalos para melhoria contínua operacional e sistêmica.</li>
+                <li>Criação e execução de queries complexas em <strong>SQL</strong> para investigação de causa raiz, validação de regras de negócio, relatórios gerenciais e saneamento de dados em produção.</li>
+                <li>Liderança em marcos de implantação e operação assistida em <em>Go-Live</em>, assegurando estabilidade pós-virada e treinando usuários-chave e equipes operacionais.</li>
+                <li>Manutenção de documentação técnica, playbooks, dicionários de dados e artigos da base de conhecimento sob governança <strong>ITSM / ITIL</strong> e gestão rigorosa de SLAs.</li>
+              </ul>
+              <div class="tag-row">
+                <span class="tech-pill">Quiver Plus / MAX / IN / Virtual</span>
+                <span class="tech-pill">Corretagem de Seguros &amp; Multicálculo</span>
+                <span class="tech-pill">Mapeamento As-Is / To-Be</span>
+                <span class="tech-pill">Diagnóstico SQL em Produção</span>
+                <span class="tech-pill">Go-Live ERP &amp; Treinamento</span>
+                <span class="tech-pill">Governança ITSM / ITIL</span>
+              </div>
+            </article>
+            <article class="timeline-card" style="--card-accent: var(--accent-sin);">
+              <div class="role-top">
+                <h3 class="role-title">Desenvolvedor de Sistemas Júnior</h3>
+                <span class="role-period">Jul 2019 — Out 2019</span>
+              </div>
+              <div class="role-company"><span>Minhas Audiências • Ponta Grossa, PR</span></div>
+              <ul class="role-bullets">
+                <li>Desenvolvimento de novas funcionalidades e correção de bugs em plataforma web SaaS jurídica utilizando <strong>Node.js</strong> no back-end e <strong>AngularJS</strong> no front-end.</li>
+                <li>Modelagem de consultas, estruturação de coleções e manutenção de integridade e performance em <strong>MongoDB</strong> (NoSQL).</li>
+                <li>Construção, integração e manutenção de <strong>APIs RESTful</strong>, atuando nos ambientes de homologação e produção desde os requisitos técnicos até a entrega.</li>
+              </ul>
+              <div class="tag-row">
+                <span class="tech-pill">Node.js</span>
+                <span class="tech-pill">AngularJS</span>
+                <span class="tech-pill">MongoDB</span>
+                <span class="tech-pill">APIs REST</span>
+              </div>
+            </article>
+            <article class="timeline-card" style="--card-accent: var(--accent-tan);">
+              <div class="role-top">
+                <h3 class="role-title">Analista de Suporte Técnico Júnior</h3>
+                <span class="role-period" style="color: var(--accent-tan); background: rgba(255, 0, 127, 0.1); border-color: rgba(255, 0, 127, 0.25);">Set 2018 — Abr 2019</span>
+              </div>
+              <div class="role-company"><span>Medcloud • Ponta Grossa, PR</span></div>
+              <ul class="role-bullets">
+                <li>Suporte técnico SaaS em nuvem e triagem de incidentes N1/N2 para clínicas e hospitais em ambientes de alta disponibilidade.</li>
+                <li>Investigação de falhas de conectividade, inconsistências cadastrais e monitoramento de integrações web para evitar interrupções no fluxo clínico.</li>
+                <li>Condução de onboarding e treinamentos práticos para usuários, promovendo adoção fluida da plataforma e redução de chamados recorrentes.</li>
+              </ul>
+              <div class="tag-row">
+                <span class="tech-pill">Plataforma SaaS Cloud</span>
+                <span class="tech-pill">Triagem N1 / N2</span>
+                <span class="tech-pill">Monitoramento de Integrações</span>
+                <span class="tech-pill">Treinamento de Usuários</span>
+              </div>
+            </article>
+            <article class="timeline-card" style="--card-accent: var(--accent-gold);">
+              <div class="role-top">
+                <h3 class="role-title">Suporte de TI Júnior</h3>
+                <span class="role-period" style="color: var(--accent-gold); background: rgba(255, 209, 102, 0.1); border-color: rgba(255, 209, 102, 0.26);">Abr 2018 — Set 2018</span>
+              </div>
+              <div class="role-company"><span>Grupo Marista • Ponta Grossa, PR</span></div>
+              <ul class="role-bullets">
+                <li>Manutenção preventiva e corretiva em infraestrutura de TI, redes locais e remotas (<strong>LAN/WAN</strong>), servidores e ativos de rede.</li>
+                <li>Administração de contas de usuários, permissões de segurança e políticas de acesso em conformidade com normas institucionais de segurança da informação.</li>
+                <li>Atendimento técnico N1/N2 de hardware, estações de trabalho e softwares corporativos nos setores acadêmicos e administrativos.</li>
+              </ul>
+              <div class="tag-row">
+                <span class="tech-pill">Redes LAN / WAN</span>
+                <span class="tech-pill">Gestão de Acessos</span>
+                <span class="tech-pill">Ciclo de Vida de Ativos</span>
+                <span class="tech-pill">Suporte N1 / N2</span>
+              </div>
+            </article>
+            <article class="timeline-card" style="--card-accent: var(--accent-sin);">
+              <div class="role-top">
+                <h3 class="role-title">Assistente de Suporte de TI (Estágio)</h3>
+                <span class="role-period">Fev 2016 — Dez 2017</span>
+              </div>
+              <div class="role-company"><span>Continental • Ponta Grossa, PR</span></div>
+              <ul class="role-bullets">
+                <li>Suporte técnico N1/N2 para operações industriais de fábrica e escritórios corporativos, abrangendo desktops, notebooks, coletores de dados industriais e imagens de SO.</li>
+                <li>Apoio no monitoramento de rede de chão de fábrica, cabeamento estruturado e conectividade de terminais sob rigorosa governança global e auditoria de TI.</li>
+              </ul>
+              <div class="tag-row">
+                <span class="tech-pill">Suporte Industrial &amp; Corporativo</span>
+                <span class="tech-pill">Redes &amp; Cabeamento</span>
+                <span class="tech-pill">Compliance &amp; Auditoria Global</span>
+              </div>
+            </article>
+            <article class="timeline-card" style="--card-accent: var(--accent-cos);">
+              <div class="role-top">
+                <h3 class="role-title">Assistente de Suporte de TI (Estágio)</h3>
+                <span class="role-period" style="color: var(--accent-cos); background: rgba(0, 255, 136, 0.1); border-color: rgba(0, 255, 136, 0.25);">Jan 2015 — Dec 2015</span>
+              </div>
+              <div class="role-company"><span>Prefeitura Municipal de Carambeí • Carambeí, PR</span></div>
+              <ul class="role-bullets">
+                <li>Suporte a sistemas integrados de gestão pública, infraestrutura de rede local (roteadores, switches, cabeamento estruturado) e rotinas diárias de backup e permissões.</li>
+                <li>Atendimento técnico N1/N2 de hardware, sistemas operacionais e softwares de produtividade para servidores públicos.</li>
+              </ul>
+              <div class="tag-row">
+                <span class="tech-pill">Sistemas de Gestão Pública</span>
+                <span class="tech-pill">Roteadores &amp; Switches</span>
+                <span class="tech-pill">Rotinas de Backup &amp; Acesso</span>
+              </div>
+            </article>
+          `,
+          stackHtml: `
+            <div class="sub-block">
+              <div class="sub-block-title">
+                <span>Stack Técnica &amp; Habilidades</span>
+                <span style="color: var(--text-muted);">Competências</span>
+              </div>
+              <div class="skill-group">
+                <span class="skill-group-label">Dados, Bancos de Dados &amp; Business Intelligence</span>
+                <div class="skill-chips">
+                  <span class="skill-chip">SQL</span>
+                  <span class="skill-chip">PostgreSQL</span>
+                  <span class="skill-chip">NoSQL</span>
+                  <span class="skill-chip">MongoDB</span>
+                  <span class="skill-chip">Power BI</span>
+                  <span class="skill-chip">Excel Avançado</span>
+                </div>
+              </div>
+              <div class="skill-group">
+                <span class="skill-group-label">Gestão de Processos (BPM), Governança &amp; ERP</span>
+                <div class="skill-chips">
+                  <span class="skill-chip">Modelagem As-Is / To-Be</span>
+                  <span class="skill-chip">Otimização de Processos</span>
+                  <span class="skill-chip">ITSM / ITIL</span>
+                  <span class="skill-chip">Gestão de SLA / KPI</span>
+                  <span class="skill-chip">SAP MM</span>
+                </div>
+              </div>
+              <div class="skill-group">
+                <span class="skill-group-label">Infraestrutura, Redes &amp; Desenvolvimento Web</span>
+                <div class="skill-chips">
+                  <span class="skill-chip">Administração de Redes Windows &amp; Linux</span>
+                  <span class="skill-chip">Virtualização de Servidores</span>
+                  <span class="skill-chip">Segurança em Redes</span>
+                  <span class="skill-chip">Internet das Coisas (IoT)</span>
+                  <span class="skill-chip">TCP/IP &amp; Infraestrutura Cloud</span>
+                  <span class="skill-chip">JavaScript</span>
+                  <span class="skill-chip">Python</span>
+                  <span class="skill-chip">Node.js</span>
+                  <span class="skill-chip">Angular</span>
+                  <span class="skill-chip">React</span>
+                  <span class="skill-chip">APIs REST</span>
+                </div>
+              </div>
+            </div>
+            <div class="sub-block">
+              <div class="sub-block-title">
+                <span>Formação Acadêmica</span>
+                <span style="color: var(--accent-cos);">Graduações &amp; Pós</span>
+              </div>
+              <div class="edu-item">
+                <div class="edu-degree">Graduação em Processos Gerenciais</div>
+                <div class="edu-meta">
+                  <span>2022 – Presente</span>
+                  <span class="badge-ongoing">Em Andamento</span>
+                </div>
+                <div class="edu-details">
+                  <span><strong>Foco Acadêmico:</strong> Inteligência Analítica em Negócios, Modelagem e Otimização de Processos, Governança e Compliance.</span>
+                  <span class="highlight-line"><strong>Destaque:</strong> Aplicação prática em Análise de Dados para tomada de decisão e melhoria de performance operacional.</span>
+                </div>
+              </div>
+              <div class="edu-item">
+                <div class="edu-degree">Especialização em Redes de Computadores</div>
+                <div class="edu-meta">
+                  <span>2022 – 2024</span>
+                  <span class="badge-completed">Concluído</span>
+                </div>
+                <div class="edu-details">
+                  <span><strong>Foco Acadêmico:</strong> Arquitetura de Redes Corporativas, Segurança de Redes, Protocolos de Comunicação e Gerenciamento de Infraestrutura de TI.</span>
+                  <span class="highlight-line"><strong>Destaque:</strong> Diagnóstico avançado de conectividade, mitigação de falhas de rede e garantia de disponibilidade de sistemas em ambientes de alta criticidade.</span>
+                </div>
+              </div>
+              <div class="edu-item">
+                <div class="edu-degree">Graduação em Análise e Desenvolvimento de Sistemas</div>
+                <div class="edu-meta">
+                  <span>2015 – 2017</span>
+                  <span class="badge-completed">Concluído</span>
+                </div>
+                <div class="edu-details">
+                  <span><strong>Foco Acadêmico:</strong> Engenharia de Software, Arquitetura de Sistemas Web, Banco de Dados (SQL) e Segurança da Informação.</span>
+                  <span class="highlight-line"><strong>Destaque:</strong> Diagnóstico de falhas em sistemas complexos, integração de aplicações e lógica de programação voltada para ambientes em nuvem e internet.</span>
+                </div>
+              </div>
+            </div>
+            <div class="sub-block">
+              <div class="sub-block-title">
+                <span>Educação Adicional</span>
+                <span style="color: var(--accent-gold);">Certificações</span>
+              </div>
+              <div class="edu-item">
+                <div class="edu-degree">Estudante de Inglês</div>
+                <div class="edu-meta">
+                  <span>CCAA • Paraná, Brasil</span>
+                  <span class="badge-ongoing">Em Andamento</span>
+                </div>
+              </div>
+              <div class="edu-item">
+                <div class="edu-degree">Certificado — Excelência no Atendimento ao Cliente</div>
+                <div class="edu-meta">
+                  <span>02/2021 • V2 Consulting</span>
+                  <span class="badge-completed">Certificado</span>
+                </div>
+              </div>
+            </div>
+          `,
+          contactHtml: `
+            <div class="action-card">
+              <div>
+                <div class="action-card-title">Telefone &amp; WhatsApp</div>
+                <div class="action-card-sub">Contato direto para entrevistas, conversas técnicas e projetos: <strong>+55 (42) 99909-5468</strong>.</div>
+              </div>
+              <div class="card-actions-stack">
+                <a href="https://wa.me/5542999095468" target="_blank" rel="noopener noreferrer" class="action-btn whatsapp" id="btnWhatsappWeb">
+                  ${whatsappIconSvg}
+                  <span>Conversar no WhatsApp Web</span>
+                  <span aria-hidden="true">↗</span>
+                </a>
+                <button type="button" class="action-btn subtle" id="btnCopyPhone"><span>Copiar Telefone</span></button>
+              </div>
+            </div>
+            <div class="action-card">
+              <div>
+                <div class="action-card-title">Perfil no LinkedIn</div>
+                <div class="action-card-sub">Conecte-se no LinkedIn para acompanhar recomendações, marcos de carreira e atualizações profissionais.</div>
+              </div>
+              <a href="https://www.linkedin.com/in/matheus-binotto-b944622ba/" target="_blank" rel="noopener noreferrer" class="action-btn"><span>Abrir LinkedIn</span><span aria-hidden="true">↗</span></a>
+            </div>
+            <div class="action-card">
+              <div>
+                <div class="action-card-title">GitHub &amp; Código</div>
+                <div class="action-card-sub">Explore repositórios, experimentos web, scripts de automação e protótipos interativos de interface.</div>
+              </div>
+              <a href="https://github.com/Binotto" target="_blank" rel="noopener noreferrer" class="action-btn"><span>Abrir GitHub</span><span aria-hidden="true">↗</span></a>
+            </div>
+            <div class="action-card">
+              <div>
+                <div class="action-card-title">Fotógrafo Profissional</div>
+                <div class="action-card-sub">Narrativa visual e produção multimídia abrangendo fotografia convencional, captura de ação com <strong>GoPro</strong> e cinematografia aérea certificada com <strong>DJI Air 3</strong> — incluindo color grading, enquadramento e pós-processamento.</div>
+              </div>
+              <a href="https://www.instagram.com/shotsbybinotto/" target="_blank" rel="noopener noreferrer" class="action-btn magenta"><span>Instagram @shotsbybinotto</span><span aria-hidden="true">↗</span></a>
+            </div>
+            <div class="action-card">
+              <div>
+                <div class="action-card-title">Cartão de Contato Digital</div>
+                <div class="action-card-sub">Baixe um arquivo <strong>.vcf (vCard)</strong> pronto para importar com telefone, localização, LinkedIn e resumo profissional.</div>
+              </div>
+              <button type="button" class="action-btn green" id="btnDownloadVcf"><span>Baixar vCard (.vcf)</span></button>
+            </div>
+          `
+        }
+      };
+
+      function bindContactActions() {
+        const waBtn = document.getElementById('btnWhatsappWeb');
+        if (waBtn) {
+          waBtn.addEventListener('click', (e) => {
+            const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+            const targetUrl = isMobile
+              ? 'https://wa.me/5542999095468'
+              : 'https://web.whatsapp.com/send?phone=5542999095468';
+            waBtn.href = targetUrl;
+            showToast(translations[currentLang].toastWhatsapp);
+            const win = window.open(targetUrl, '_blank', 'noopener,noreferrer');
+            if (win) {
+              e.preventDefault();
+            }
+          });
+        }
+
+        const copyBtn = document.getElementById('btnCopyPhone');
+        if (copyBtn) {
+          copyBtn.addEventListener('click', () => {
+            const phone = '+55 (42) 99909-5468';
+            const tempInput = document.createElement('input');
+            tempInput.value = phone;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            try {
+              document.execCommand('copy');
+              showToast(translations[currentLang].toastPhone + phone);
+            } catch (err) {
+              showToast(phone);
+            }
+            document.body.removeChild(tempInput);
+          });
+        }
+
+        const vcfBtn = document.getElementById('btnDownloadVcf');
+        if (vcfBtn) {
+          vcfBtn.addEventListener('click', () => {
+            const vcardLines = [
+              'BEGIN:VCARD',
+              'VERSION:3.0',
+              'N:Binotto;Luiz Matheus;;;',
+              'FN:Luiz Matheus Binotto',
+              'TITLE:Application Analyst I | Process & Systems Analyst',
+              'TEL;TYPE=CELL,VOICE:+5542999095468',
+              'ADR;TYPE=HOME,PREF:;;Ponta Grossa;Parana;;Brazil',
+              'URL:https://www.linkedin.com/in/matheus-binotto-b944622ba/',
+              'X-SOCIALPROFILE;TYPE=github:https://github.com/Binotto',
+              'NOTE:Application Analyst I at Medcloud (Dec 2026) & Support Analyst II / Process & Systems Analyst (6 yrs Dimensa/TOTVS, Continental). Dual degree in Systems Analysis & Development and Management Processes (PUCPR); Postgraduate Specialization in Computer Networks (UTFPR).',
+              'END:VCARD'
+            ].join('\r\n');
+
+            const blob = new Blob([vcardLines], { type: 'text/vcard;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = 'Luiz_Matheus_Binotto.vcf';
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            URL.revokeObjectURL(url);
+            showToast(translations[currentLang].toastVcf);
+          });
+        }
+      }
+
+      function applyLanguage(lang) {
+        currentLang = lang === 'pt' ? 'pt' : 'en';
+        const t = translations[currentLang];
+        document.documentElement.lang = currentLang === 'pt' ? 'pt-BR' : 'en';
+
+        document.getElementById('btnLangEn').classList.toggle('active', currentLang === 'en');
+        document.getElementById('btnLangPt').classList.toggle('active', currentLang === 'pt');
+
+        document.getElementById('resumePill').textContent = t.resumePill;
+        document.getElementById('navHome').textContent = t.navHome;
+        document.getElementById('navExperience').textContent = t.navExperience;
+        document.getElementById('navStack').textContent = t.navStack;
+        document.getElementById('navPlayground').textContent = t.navPlayground;
+        document.getElementById('navContact').textContent = t.navContact;
+
+        document.getElementById('heroLocation').textContent = t.heroLocation;
+        document.getElementById('heroLine1').textContent = t.heroLine1;
+        document.getElementById('heroLine2').textContent = t.heroLine2;
+        document.getElementById('heroLine3').textContent = t.heroLine3;
+        document.getElementById('btnExploreText').textContent = t.btnExploreText;
+        document.getElementById('btnStackText').textContent = t.btnStackText;
+
+        document.getElementById('expTag').textContent = t.expTag;
+        document.getElementById('experienceHeading').textContent = t.experienceHeading;
+        document.getElementById('expSubtitle').textContent = t.expSubtitle;
+        document.getElementById('experienceTimeline').innerHTML = t.experienceHtml;
+
+        document.getElementById('stackTag').textContent = t.stackTag;
+        document.getElementById('stackHeading').textContent = t.stackHeading;
+        document.getElementById('stackSubtitle').textContent = t.stackSubtitle;
+        document.getElementById('stackGridContainer').innerHTML = t.stackHtml;
+
+        document.getElementById('playgroundTag').textContent = t.playgroundTag;
+        document.getElementById('playgroundHeading').textContent = t.playgroundHeading;
+        document.getElementById('playgroundSubtitle').textContent = t.playgroundSubtitle;
+        document.getElementById('playgroundGridContainer').innerHTML = t.playgroundHtml;
+
+        document.getElementById('contactTag').textContent = t.contactTag;
+        document.getElementById('contactHeading').textContent = t.contactHeading;
+        document.getElementById('contactSubtitle').textContent = t.contactSubtitle;
+        document.getElementById('contactGridContainer').innerHTML = t.contactHtml;
+
+        document.getElementById('dockFocusBtn').textContent = t.focusLabel;
+        document.getElementById('dockPlayBtn').textContent = isPlaying ? t.pauseLabel : t.playLabel;
+
+        bindContactActions();
+      }
+
+      document.getElementById('btnLangEn').addEventListener('click', () => {
+        if (currentLang !== 'en') {
+          applyLanguage('en');
+          showToast('Language switched to English (EN)');
+        }
+      });
+
+      document.getElementById('btnLangPt').addEventListener('click', () => {
+        if (currentLang !== 'pt') {
+          applyLanguage('pt');
+          showToast('Idioma alterado para Português (PT)');
+        }
+      });
+
+      // Hydrate initial English views immediately
+      applyLanguage('en');
+
+      // =====================================================================
+      // 3. BACKGROUND FOCUS MODE & SIMULATION CONTROLS
+      // =====================================================================
+      const dockPlayBtn = document.getElementById('dockPlayBtn');
+      const dockSpeedBtn = document.getElementById('dockSpeedBtn');
+      const dockFocusBtn = document.getElementById('dockFocusBtn');
+
+      const dockDeg = document.getElementById('dockDeg');
+      const dockSin = document.getElementById('dockSin');
+      const dockCos = document.getElementById('dockCos');
+      const dockTan = document.getElementById('dockTan');
+      const dockCot = document.getElementById('dockCot');
+      const dockSec = document.getElementById('dockSec');
+      const dockCsc = document.getElementById('dockCsc');
+      const dockVersin = document.getElementById('dockVersin');
+      const dockExsec = document.getElementById('dockExsec');
+
+      function setFocusMode(enabled) {
+        document.body.classList.toggle('focus-mode', enabled);
+        dockFocusBtn.classList.toggle('active', enabled);
+        if (enabled) {
+          switchView('home');
+          showToast(translations[currentLang].toastFocus);
+        }
+      }
+
+      dockFocusBtn.addEventListener('click', () => {
+        setFocusMode(!document.body.classList.contains('focus-mode'));
+      });
+
+      dockPlayBtn.addEventListener('click', () => {
+        isPlaying = !isPlaying;
+        dockPlayBtn.textContent = isPlaying ? translations[currentLang].pauseLabel : translations[currentLang].playLabel;
+        dockPlayBtn.classList.toggle('active', !isPlaying);
+      });
+
+      dockSpeedBtn.addEventListener('click', () => {
+        speedIndex = (speedIndex + 1) % speedSteps.length;
+        const currentSpeed = speedSteps[speedIndex];
+        dockSpeedBtn.textContent = currentSpeed.toFixed(1) + 'x';
+        if (currentSpeed === 25.0) {
+          triggerBigBang(performance.now());
+        }
+      });
+
+      // =====================================================================
+      // 4. 60FPS HiDPI TRIGONOMETRIC CANVAS ENGINE (SINE, COSINE & TANGENT)
+      // =====================================================================
+      const canvas = document.getElementById('trigBgCanvas');
+      const ctx = canvas.getContext('2d');
+
+      let width = 0;
+      let height = 0;
+      let dpr = 1;
+      let theta = Math.PI / 4; // Start at 45 degrees
+      let isDragging = false;
+      let lastTimestamp = 0;
+
+      // Subtle mouse parallax offsets
+      let targetParallaxX = 0;
+      let targetParallaxY = 0;
+      let parallaxX = 0;
+      let parallaxY = 0;
+
+      // Deep-space multi-layer starfield & cosmic dust
+      let starField = [];
+      let shootingStars = [];
+      let nextShootingStarAt = 1600;
+      let alienUfo = null;
+      let nextAlienUfoAt = 2400;
+      let bigBangState = null;
+      let planetExplosion = null;
+
+      function triggerPlanetExplosion(now, originX, originY, jupiterRadius) {
+        const chunkColors = ['#d97706', '#f59e0b', '#fef3c7', '#b45309', '#9a3412', '#c2410c', '#ea580c'];
+        const chunks = [];
+        const embers = [];
+
+        for (let i = 0; i < 46; i++) {
+          const angle = (i / 46) * Math.PI * 2 + (Math.random() - 0.5) * 0.25;
+          const distRatio = 0.2 + Math.random() * 0.8;
+          const speed = 115 + Math.random() * 300;
+          const size = (4.5 + Math.random() * 9.5) * (jupiterRadius / 52);
+          const vertices = [];
+          const sides = 4 + Math.floor(Math.random() * 3);
+          for (let v = 0; v < sides; v++) {
+            const va = (v / sides) * Math.PI * 2;
+            const vr = size * (0.65 + Math.random() * 0.55);
+            vertices.push({ x: Math.cos(va) * vr, y: Math.sin(va) * vr });
+          }
+
+          chunks.push({
+            x: originX + Math.cos(angle) * jupiterRadius * distRatio * 0.5,
+            y: originY + Math.sin(angle) * jupiterRadius * distRatio * 0.5,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed,
+            rot: Math.random() * Math.PI * 2,
+            vRot: (Math.random() - 0.5) * 9,
+            color: chunkColors[Math.floor(Math.random() * chunkColors.length)],
+            glow: i % 2 === 0 ? '#f97316' : '#fbbf24',
+            vertices
+          });
+        }
+
+        for (let i = 0; i < 130; i++) {
+          const angle = Math.random() * Math.PI * 2;
+          const speed = 165 + Math.random() * 450;
+          embers.push({
+            x: originX,
+            y: originY,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed,
+            size: 1.5 + Math.random() * 3.4,
+            color: Math.random() > 0.35 ? '#fb923c' : '#fde68a'
+          });
+        }
+
+        planetExplosion = {
+          started: now,
+          duration: 4600,
+          chunks,
+          embers
+        };
+      }
+
+      function triggerBigBang(now) {
+        const { circleCenterX, circleCenterY, radius } = getLayoutMetrics();
+        const originX = circleCenterX || width * 0.5;
+        const originY = circleCenterY || height * 0.5;
+        const jupiterRadius = Math.max(25, (radius || 120) * 0.38);
+        const palette = ['#ffffff', '#00f0ff', '#00ff88', '#ff007f', '#ffd166', '#a855f7'];
+        const particles = [];
+
+        triggerPlanetExplosion(now, originX, originY, jupiterRadius);
+
+        for (let i = 0; i < 240; i++) {
+          const angle = Math.random() * Math.PI * 2;
+          const speed = 140 + Math.pow(Math.random(), 0.7) * Math.max(width, height) * 1.15;
+          particles.push({
+            x: originX,
+            y: originY,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed,
+            size: 1.4 + Math.random() * 3.4,
+            color: palette[Math.floor(Math.random() * palette.length)],
+            drag: 0.965 + Math.random() * 0.025,
+            trail: 10 + Math.random() * 24
+          });
+        }
+
+        bigBangState = {
+          started: now,
+          duration: 3400,
+          originX,
+          originY,
+          particles
+        };
+
+        for (let i = 0; i < starField.length; i++) {
+          const s = starField[i];
+          const dx = s.x - originX;
+          const dy = s.y - originY;
+          const dist = Math.hypot(dx, dy) || 1;
+          s.burstVx = (dx / dist) * (90 + Math.random() * 240) * s.depth;
+          s.burstVy = (dy / dist) * (90 + Math.random() * 240) * s.depth;
+        }
+
+        document.body.classList.remove('big-bang-shake');
+        void document.body.offsetWidth;
+        document.body.classList.add('big-bang-shake');
+        showToast(translations[currentLang].toastBigBang);
+      }
+
+      function initStarField() {
+        const starCount = Math.min(480, Math.max(180, Math.floor((width * height) / 4800)));
+        const tints = ['#ffffff', '#e0f2fe', '#bae6fd', '#ddd6fe', '#fbcfe8', '#bbf7d0'];
+        starField = [];
+
+        for (let i = 0; i < starCount; i++) {
+          const depth = 0.15 + Math.random() * 0.85;
+          starField.push({
+            x: Math.random() * width,
+            y: Math.random() * height,
+            radius: depth > 0.78 ? 1.3 + Math.random() * 1.1 : 0.45 + Math.random() * 0.95,
+            depth,
+            alpha: 0.25 + Math.random() * 0.75,
+            twinkleSpeed: 0.8 + Math.random() * 2.6,
+            twinklePhase: Math.random() * Math.PI * 2,
+            color: tints[Math.floor(Math.random() * tints.length)],
+            burstVx: 0,
+            burstVy: 0
+          });
+        }
+      }
+
+      function spawnShootingStar(now) {
+        const startX = width * (0.1 + Math.random() * 0.85);
+        const startY = height * (0.04 + Math.random() * 0.42);
+        const angle = Math.PI * (0.68 + Math.random() * 0.16);
+        const speed = 780 + Math.random() * 520;
+
+        shootingStars.push({
+          x: startX,
+          y: startY,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          length: 95 + Math.random() * 90,
+          born: now,
+          life: 650 + Math.random() * 450
+        });
+      }
+
+      function spawnAlienUfo(now) {
+        const fromLeft = Math.random() > 0.45;
+        const startX = fromLeft ? -70 : width + 70;
+        const hoverX = fromLeft
+          ? width * (0.28 + Math.random() * 0.24)
+          : width * (0.48 + Math.random() * 0.24);
+        const exitX = fromLeft ? width + 90 : -90;
+
+        const startY = height * (0.14 + Math.random() * 0.56);
+        const diagonalDelta = (Math.random() > 0.5 ? 1 : -1) * height * (0.12 + Math.random() * 0.16);
+        const hoverY = Math.max(height * 0.14, Math.min(height * 0.74, startY + diagonalDelta));
+        const exitY = Math.max(40, Math.min(height - 40, hoverY + diagonalDelta * 0.9));
+
+        alienUfo = {
+          state: 'entering',
+          fromLeft,
+          startX,
+          startY,
+          hoverX,
+          hoverY,
+          exitX,
+          exitY,
+          x: startX,
+          y: startY,
+          tilt: 0,
+          stateStarted: now,
+          enterDuration: 2300,
+          hoverDuration: 4800,
+          exitDuration: 2100
+        };
+      }
+
+      function drawSpacecraft(x, y, headingAngle, primaryColor, glowColor, scale = 1, timeSec = 0) {
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.rotate(headingAngle);
+        ctx.scale(scale, scale);
+
+        const flamePulse = 0.78 + 0.28 * Math.sin(timeSec * 26);
+
+        const flameGrad = ctx.createLinearGradient(-22 * flamePulse, 0, -6, 0);
+        flameGrad.addColorStop(0, 'rgba(0, 240, 255, 0)');
+        flameGrad.addColorStop(0.55, glowColor);
+        flameGrad.addColorStop(1, '#ffffff');
+        ctx.fillStyle = flameGrad;
+        ctx.beginPath();
+        ctx.moveTo(-6, -3.2);
+        ctx.lineTo(-22 * flamePulse, 0);
+        ctx.lineTo(-6, 3.2);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.fillStyle = '#ff007f';
+        ctx.beginPath();
+        ctx.moveTo(-3, -10.5);
+        ctx.lineTo(4, -3.5);
+        ctx.lineTo(-7, -3.5);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.beginPath();
+        ctx.moveTo(-3, 10.5);
+        ctx.lineTo(4, 3.5);
+        ctx.lineTo(-7, 3.5);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.shadowColor = glowColor;
+        ctx.shadowBlur = 12;
+        ctx.fillStyle = '#f8fafc';
+        ctx.beginPath();
+        ctx.moveTo(14, 0);
+        ctx.lineTo(-5, -5.2);
+        ctx.lineTo(-8, 0);
+        ctx.lineTo(-5, 5.2);
+        ctx.closePath();
+        ctx.fill();
+        ctx.shadowBlur = 0;
+
+        ctx.fillStyle = primaryColor;
+        ctx.beginPath();
+        ctx.ellipse(3, 0, 4.4, 2.3, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.restore();
+      }
+
+      function drawRoundedBubble(cx, cy, text, borderColor, bgColor, alpha) {
+        ctx.save();
+        ctx.globalAlpha = alpha;
+        const isSmallScreen = width < 520;
+        ctx.font = isSmallScreen
+          ? '600 10px "JetBrains Mono", monospace'
+          : '600 11.5px "JetBrains Mono", monospace';
+        const metrics = ctx.measureText(text);
+        const padX = isSmallScreen ? 9 : 12;
+        const boxW = Math.min(width - 24, metrics.width + padX * 2);
+        const boxH = isSmallScreen ? 23 : 26;
+        const minCenterX = boxW / 2 + 12;
+        const maxCenterX = width - boxW / 2 - 12;
+        const clampedCx = Math.max(minCenterX, Math.min(maxCenterX, cx));
+        const x = clampedCx - boxW / 2;
+        const y = cy - boxH / 2;
+        const r = 8;
+
+        ctx.shadowColor = borderColor;
+        ctx.shadowBlur = 14;
+        ctx.fillStyle = bgColor;
+        ctx.strokeStyle = borderColor;
+        ctx.lineWidth = 1.25;
+
+        ctx.beginPath();
+        ctx.moveTo(x + r, y);
+        ctx.lineTo(x + boxW - r, y);
+        ctx.quadraticCurveTo(x + boxW, y, x + boxW, y + r);
+        ctx.lineTo(x + boxW, y + boxH - r);
+        ctx.quadraticCurveTo(x + boxW, y + boxH, x + boxW - r, y + boxH);
+        ctx.lineTo(x + r, y + boxH);
+        ctx.quadraticCurveTo(x, y + boxH, x, y + boxH - r);
+        ctx.lineTo(x, y + r);
+        ctx.quadraticCurveTo(x, y, x + r, y);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+        ctx.shadowBlur = 0;
+
+        ctx.fillStyle = '#f8fafc';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(text, clampedCx, cy + 0.5, boxW - padX);
+        ctx.restore();
+      }
+
+      function resizeCanvas() {
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        width = window.innerWidth;
+        height = window.innerHeight;
+        canvas.width = Math.floor(width * dpr);
+        canvas.height = Math.floor(height * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        initStarField();
+      }
+
+      function getLayoutMetrics() {
+        const isDesktop = width >= 860;
+        const isCompactPhone = width < 480;
+        const circleCenterX = isDesktop ? width * 0.72 : width * 0.5;
+        const circleCenterY = isDesktop
+          ? height * 0.52
+          : isCompactPhone
+            ? height * 0.66
+            : height * 0.64;
+        const radius = isDesktop
+          ? Math.min(width * 0.16, height * 0.25, 165)
+          : Math.min(width * 0.25, height * 0.165, 112);
+
+        return {
+          isDesktop,
+          circleCenterX: circleCenterX + parallaxX * (isDesktop ? 14 : 6),
+          circleCenterY: circleCenterY + parallaxY * (isDesktop ? 14 : 6),
+          radius
+        };
+      }
+
+      function renderScene(timestamp) {
+        if (!lastTimestamp) lastTimestamp = timestamp;
+        const dt = Math.min((timestamp - lastTimestamp) / 1000, 0.05);
+        lastTimestamp = timestamp;
+        const timeSec = timestamp * 0.001;
+
+        parallaxX += (targetParallaxX - parallaxX) * 0.06;
+        parallaxY += (targetParallaxY - parallaxY) * 0.06;
+
+        if (isPlaying && !isDragging) {
+          theta = (theta + dt * 0.55 * speedSteps[speedIndex]) % (Math.PI * 2);
+        }
+
+        ctx.clearRect(0, 0, width, height);
+
+        for (let i = 0; i < starField.length; i++) {
+          const s = starField[i];
+          if (s.burstVx || s.burstVy) {
+            s.x = (s.x + s.burstVx * dt + width) % width;
+            s.y = (s.y + s.burstVy * dt + height) % height;
+            s.burstVx *= 0.96;
+            s.burstVy *= 0.96;
+            if (Math.abs(s.burstVx) < 0.5 && Math.abs(s.burstVy) < 0.5) {
+              s.burstVx = 0;
+              s.burstVy = 0;
+            }
+          }
+          const sx = (s.x + parallaxX * 26 * s.depth + width) % width;
+          const sy = (s.y + parallaxY * 26 * s.depth + height) % height;
+          const twinkle = 0.65 + 0.35 * Math.sin(timeSec * s.twinkleSpeed + s.twinklePhase);
+          ctx.globalAlpha = s.alpha * twinkle;
+          ctx.fillStyle = s.color;
+          ctx.beginPath();
+          ctx.arc(sx, sy, s.radius, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.globalAlpha = 1;
+
+        if (bigBangState) {
+          const bbElapsed = timestamp - bigBangState.started;
+          const bbProgress = bbElapsed / bigBangState.duration;
+
+          if (bbProgress >= 1) {
+            bigBangState = null;
+          } else {
+            const { originX, originY, particles } = bigBangState;
+            const maxBlastRadius = Math.hypot(width, height) * 1.1;
+
+            if (bbProgress < 0.35) {
+              const flashAlpha = (1 - bbProgress / 0.35) * 0.85;
+              const flashRadius = 30 + (bbProgress / 0.35) * maxBlastRadius * 0.55;
+              const flashGrad = ctx.createRadialGradient(originX, originY, 0, originX, originY, flashRadius);
+              flashGrad.addColorStop(0, `rgba(255, 255, 255, ${flashAlpha})`);
+              flashGrad.addColorStop(0.35, `rgba(0, 240, 255, ${flashAlpha * 0.65})`);
+              flashGrad.addColorStop(0.7, `rgba(255, 0, 127, ${flashAlpha * 0.25})`);
+              flashGrad.addColorStop(1, 'rgba(0, 0, 0, 0)');
+              ctx.fillStyle = flashGrad;
+              ctx.beginPath();
+              ctx.arc(originX, originY, flashRadius, 0, Math.PI * 2);
+              ctx.fill();
+            }
+
+            const ringColors = ['rgba(0, 240, 255, ', 'rgba(255, 0, 127, ', 'rgba(0, 255, 136, '];
+            for (let r = 0; r < 3; r++) {
+              const delayed = Math.max(0, bbProgress - r * 0.06);
+              if (delayed > 0 && delayed < 1) {
+                const ringRadius = Math.pow(delayed, 0.72) * maxBlastRadius;
+                const ringAlpha = (1 - delayed) * 0.75;
+                ctx.strokeStyle = ringColors[r] + ringAlpha + ')';
+                ctx.lineWidth = Math.max(1, (1 - delayed) * 5);
+                ctx.beginPath();
+                ctx.arc(originX, originY, ringRadius, 0, Math.PI * 2);
+                ctx.stroke();
+              }
+            }
+
+            const particleFade = Math.max(0, 1 - Math.pow(bbProgress, 1.6));
+            for (let i = 0; i < particles.length; i++) {
+              const p = particles[i];
+              p.x += p.vx * dt;
+              p.y += p.vy * dt;
+              p.vx *= p.drag;
+              p.vy *= p.drag;
+
+              const speedMag = Math.hypot(p.vx, p.vy) || 1;
+              const ux = p.vx / speedMag;
+              const uy = p.vy / speedMag;
+
+              ctx.save();
+              ctx.globalAlpha = particleFade;
+              ctx.strokeStyle = p.color;
+              ctx.lineWidth = p.size;
+              ctx.beginPath();
+              ctx.moveTo(p.x - ux * p.trail * (1 - bbProgress * 0.5), p.y - uy * p.trail * (1 - bbProgress * 0.5));
+              ctx.lineTo(p.x, p.y);
+              ctx.stroke();
+              ctx.restore();
+            }
+          }
+        }
+
+        if (timestamp >= nextShootingStarAt && shootingStars.length < 3) {
+          spawnShootingStar(timestamp);
+          nextShootingStarAt = timestamp + 2200 + Math.random() * 2800;
+        }
+
+        for (let i = shootingStars.length - 1; i >= 0; i--) {
+          const m = shootingStars[i];
+          const age = timestamp - m.born;
+          const progress = age / m.life;
+
+          if (progress >= 1) {
+            shootingStars.splice(i, 1);
+            continue;
+          }
+
+          m.x += m.vx * dt;
+          m.y += m.vy * dt;
+
+          const fade = Math.sin(progress * Math.PI);
+          const speedMag = Math.hypot(m.vx, m.vy) || 1;
+          const dirX = m.vx / speedMag;
+          const dirY = m.vy / speedMag;
+          const tailX = m.x - dirX * m.length;
+          const tailY = m.y - dirY * m.length;
+
+          const meteorGrad = ctx.createLinearGradient(tailX, tailY, m.x, m.y);
+          meteorGrad.addColorStop(0, 'rgba(0, 240, 255, 0)');
+          meteorGrad.addColorStop(0.65, `rgba(0, 240, 255, ${0.42 * fade})`);
+          meteorGrad.addColorStop(1, `rgba(255, 255, 255, ${0.95 * fade})`);
+
+          ctx.strokeStyle = meteorGrad;
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.moveTo(tailX, tailY);
+          ctx.lineTo(m.x, m.y);
+          ctx.stroke();
+
+          ctx.fillStyle = `rgba(255, 255, 255, ${fade})`;
+          ctx.beginPath();
+          ctx.arc(m.x, m.y, 2.1, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        if (!alienUfo && timestamp >= nextAlienUfoAt) {
+          spawnAlienUfo(timestamp);
+        }
+
+        if (alienUfo) {
+          const stateElapsed = timestamp - alienUfo.stateStarted;
+
+          if (alienUfo.state === 'entering') {
+            const p = Math.min(1, stateElapsed / alienUfo.enterDuration);
+            const easeOut = 1 - Math.pow(1 - p, 3);
+            alienUfo.x = alienUfo.startX + (alienUfo.hoverX - alienUfo.startX) * easeOut;
+            alienUfo.y = alienUfo.startY + (alienUfo.hoverY - alienUfo.startY) * easeOut + Math.sin(p * Math.PI * 2) * 8;
+            const diagAngle = Math.atan2(alienUfo.hoverY - alienUfo.startY, Math.abs(alienUfo.hoverX - alienUfo.startX));
+            alienUfo.tilt = diagAngle * 0.45 * (alienUfo.fromLeft ? 1 : -1) * (1 - easeOut);
+
+            if (p >= 1) {
+              alienUfo.state = 'hovering';
+              alienUfo.stateStarted = timestamp;
+            }
+          } else if (alienUfo.state === 'hovering') {
+            alienUfo.y = alienUfo.hoverY + Math.sin(timeSec * 3.2) * 5;
+            alienUfo.tilt = Math.sin(timeSec * 2.1) * 0.05;
+
+            if (stateElapsed >= alienUfo.hoverDuration) {
+              alienUfo.state = 'exiting';
+              alienUfo.stateStarted = timestamp;
+            }
+          } else if (alienUfo.state === 'exiting') {
+            const p = Math.min(1, stateElapsed / alienUfo.exitDuration);
+            const easeIn = Math.pow(p, 2.3);
+            alienUfo.x = alienUfo.hoverX + (alienUfo.exitX - alienUfo.hoverX) * easeIn;
+            alienUfo.y = alienUfo.hoverY + (alienUfo.exitY - alienUfo.hoverY) * easeIn;
+            const diagAngle = Math.atan2(alienUfo.exitY - alienUfo.hoverY, Math.abs(alienUfo.exitX - alienUfo.hoverX));
+            alienUfo.tilt = diagAngle * 0.5 * (alienUfo.fromLeft ? 1 : -1) * easeIn;
+
+            if (p >= 1) {
+              alienUfo = null;
+              nextAlienUfoAt = timestamp + 9000 + Math.random() * 11000;
+            }
+          }
+        }
+
+        if (alienUfo) {
+          ctx.save();
+          ctx.translate(alienUfo.x, alienUfo.y);
+
+          if (alienUfo.state === 'hovering') {
+            const hoverAge = timestamp - alienUfo.stateStarted;
+            const sign1Alpha = Math.min(1, hoverAge / 280) * Math.min(1, (alienUfo.hoverDuration - hoverAge) / 300);
+
+            if (sign1Alpha > 0) {
+              drawRoundedBubble(
+                0,
+                -44,
+                'What you doing here?',
+                'rgba(0, 255, 136, 0.85)',
+                'rgba(9, 14, 28, 0.92)',
+                sign1Alpha
+              );
+            }
+
+            if (hoverAge >= 1000) {
+              const sign2Age = hoverAge - 1000;
+              const sign2Alpha = Math.min(1, sign2Age / 280) * Math.min(1, (alienUfo.hoverDuration - hoverAge) / 300);
+              if (sign2Alpha > 0) {
+                drawRoundedBubble(
+                  0,
+                  -78,
+                  'Do you want to speak with Binotto?',
+                  'rgba(0, 240, 255, 0.9)',
+                  'rgba(9, 14, 28, 0.94)',
+                  sign2Alpha
+                );
+              }
+            }
+          }
+
+          ctx.rotate(alienUfo.tilt);
+
+          const beamPulse = 0.14 + 0.08 * Math.sin(timeSec * 6);
+          const beamGrad = ctx.createLinearGradient(0, 6, 0, 34);
+          beamGrad.addColorStop(0, `rgba(0, 255, 136, ${beamPulse})`);
+          beamGrad.addColorStop(1, 'rgba(0, 255, 136, 0)');
+          ctx.fillStyle = beamGrad;
+          ctx.beginPath();
+          ctx.moveTo(-10, 6);
+          ctx.lineTo(10, 6);
+          ctx.lineTo(22, 34);
+          ctx.lineTo(-22, 34);
+          ctx.closePath();
+          ctx.fill();
+
+          ctx.fillStyle = 'rgba(0, 240, 255, 0.24)';
+          ctx.strokeStyle = 'rgba(186, 230, 253, 0.78)';
+          ctx.lineWidth = 1.2;
+          ctx.beginPath();
+          ctx.arc(0, -4, 13, Math.PI, 0, false);
+          ctx.fill();
+          ctx.stroke();
+
+          ctx.fillStyle = '#4ade80';
+          ctx.beginPath();
+          ctx.ellipse(0, -6.5, 4.4, 5.2, 0, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.strokeStyle = '#4ade80';
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.moveTo(-2, -11);
+          ctx.lineTo(-4.2, -14.5);
+          ctx.moveTo(2, -11);
+          ctx.lineTo(4.2, -14.5);
+          ctx.stroke();
+
+          ctx.fillStyle = '#050811';
+          ctx.beginPath();
+          ctx.ellipse(-1.8, -6.5, 1.1, 1.6, -0.25, 0, Math.PI * 2);
+          ctx.ellipse(1.8, -6.5, 1.1, 1.6, 0.25, 0, Math.PI * 2);
+          ctx.fill();
+
+          const hullGrad = ctx.createLinearGradient(-26, -3, 26, 7);
+          hullGrad.addColorStop(0, '#64748b');
+          hullGrad.addColorStop(0.5, '#e2e8f0');
+          hullGrad.addColorStop(1, '#475569');
+          ctx.fillStyle = hullGrad;
+          ctx.beginPath();
+          ctx.ellipse(0, 1, 25, 6.5, 0, 0, Math.PI * 2);
+          ctx.fill();
+
+          const navColors = ['#00f0ff', '#00ff88', '#ff007f', '#ffd166', '#00f0ff'];
+          for (let li = -2; li <= 2; li++) {
+            const lx = li * 8.5;
+            const ly = 1.5 + (1 - Math.abs(li) / 3) * 1.4;
+            const pulse = 0.55 + 0.45 * Math.sin(timeSec * 10 + li * 1.4);
+            ctx.globalAlpha = pulse;
+            ctx.fillStyle = navColors[li + 2];
+            ctx.beginPath();
+            ctx.arc(lx, ly, 1.8, 0, Math.PI * 2);
+            ctx.fill();
+          }
+          ctx.globalAlpha = 1;
+
+          ctx.restore();
+        }
+
+        const { isDesktop, circleCenterX, circleCenterY, radius } = getLayoutMetrics();
+        const cosVal = Math.cos(theta);
+        const sinVal = Math.sin(theta);
+        const tanVal = Math.tan(theta);
+
+        const px = circleCenterX + radius * cosVal;
+        const py = circleCenterY - radius * sinVal;
+
+        const jupiterRadius = Math.max(25, radius * 0.38);
+        let jupiterScale = 1;
+        let isJupiterShattered = false;
+
+        if (planetExplosion) {
+          const peElapsed = timestamp - planetExplosion.started;
+          const peProgress = peElapsed / planetExplosion.duration;
+
+          if (peProgress >= 1) {
+            planetExplosion = null;
+          } else {
+            if (peProgress < 0.68) {
+              isJupiterShattered = true;
+            } else {
+              const reformT = (peProgress - 0.68) / 0.32;
+              jupiterScale = 1 - Math.pow(1 - reformT, 3);
+            }
+
+            if (peProgress < 0.35) {
+              const coreFade = 1 - peProgress / 0.35;
+              const blastR = jupiterRadius * (0.8 + (peProgress / 0.35) * 3.8);
+              const coreGrad = ctx.createRadialGradient(
+                circleCenterX, circleCenterY, 0,
+                circleCenterX, circleCenterY, blastR
+              );
+              coreGrad.addColorStop(0, `rgba(255, 251, 235, ${0.95 * coreFade})`);
+              coreGrad.addColorStop(0.35, `rgba(245, 158, 11, ${0.78 * coreFade})`);
+              coreGrad.addColorStop(0.7, `rgba(194, 65, 12, ${0.38 * coreFade})`);
+              coreGrad.addColorStop(1, 'rgba(0, 0, 0, 0)');
+              ctx.fillStyle = coreGrad;
+              ctx.beginPath();
+              ctx.arc(circleCenterX, circleCenterY, blastR, 0, Math.PI * 2);
+              ctx.fill();
+            }
+
+            const debrisFade = Math.max(0, 1 - Math.pow(peProgress, 1.35));
+            for (let ci = 0; ci < planetExplosion.chunks.length; ci++) {
+              const ch = planetExplosion.chunks[ci];
+              ch.x += ch.vx * dt;
+              ch.y += ch.vy * dt;
+              ch.vx *= 0.985;
+              ch.vy *= 0.985;
+              ch.rot += ch.vRot * dt;
+
+              ctx.save();
+              ctx.globalAlpha = debrisFade;
+              ctx.translate(ch.x, ch.y);
+              ctx.rotate(ch.rot);
+              ctx.shadowColor = ch.glow;
+              ctx.shadowBlur = 10;
+              ctx.fillStyle = ch.color;
+              ctx.strokeStyle = '#fde68a';
+              ctx.lineWidth = 1;
+              ctx.beginPath();
+              for (let v = 0; v < ch.vertices.length; v++) {
+                const pt = ch.vertices[v];
+                if (v === 0) ctx.moveTo(pt.x, pt.y);
+                else ctx.lineTo(pt.x, pt.y);
+              }
+              ctx.closePath();
+              ctx.fill();
+              ctx.stroke();
+              ctx.restore();
+            }
+
+            for (let ei = 0; ei < planetExplosion.embers.length; ei++) {
+              const em = planetExplosion.embers[ei];
+              em.x += em.vx * dt;
+              em.y += em.vy * dt;
+              em.vx *= 0.975;
+              em.vy *= 0.975;
+
+              ctx.save();
+              ctx.globalAlpha = debrisFade;
+              ctx.fillStyle = em.color;
+              ctx.beginPath();
+              ctx.arc(em.x, em.y, em.size, 0, Math.PI * 2);
+              ctx.fill();
+              ctx.restore();
+            }
+          }
+        }
+
+        if (!isJupiterShattered && jupiterScale > 0.01) {
+          const currentJupiterR = jupiterRadius * jupiterScale;
+          ctx.save();
+
+          const atmoGlow = ctx.createRadialGradient(
+            circleCenterX, circleCenterY, currentJupiterR * 0.85,
+            circleCenterX, circleCenterY, currentJupiterR * 1.48
+          );
+          atmoGlow.addColorStop(0, 'rgba(245, 158, 11, 0.34)');
+          atmoGlow.addColorStop(0.55, 'rgba(217, 119, 6, 0.13)');
+          atmoGlow.addColorStop(1, 'rgba(217, 119, 6, 0)');
+          ctx.fillStyle = atmoGlow;
+          ctx.beginPath();
+          ctx.arc(circleCenterX, circleCenterY, currentJupiterR * 1.48, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.translate(circleCenterX, circleCenterY);
+          ctx.rotate(-0.06);
+          ctx.beginPath();
+          ctx.arc(0, 0, currentJupiterR, 0, Math.PI * 2);
+          ctx.clip();
+
+          const bands = [
+            { y: -1.0, h: 0.24, color: '#78350f' },
+            { y: -0.76, h: 0.16, color: '#d6a874' },
+            { y: -0.60, h: 0.16, color: '#9a3412' },
+            { y: -0.44, h: 0.18, color: '#f3e5d0' },
+            { y: -0.26, h: 0.20, color: '#b45309' },
+            { y: -0.06, h: 0.22, color: '#fde68a' },
+            { y: 0.16, h: 0.22, color: '#9a3412' },
+            { y: 0.38, h: 0.18, color: '#f5ebe0' },
+            { y: 0.56, h: 0.16, color: '#a16207' },
+            { y: 0.72, h: 0.28, color: '#7c2d12' }
+          ];
+
+          for (let bi = 0; bi < bands.length; bi++) {
+            const b = bands[bi];
+            ctx.fillStyle = b.color;
+            ctx.fillRect(
+              -currentJupiterR * 1.1,
+              b.y * currentJupiterR,
+              currentJupiterR * 2.2,
+              b.h * currentJupiterR + 1
+            );
+          }
+
+          const swirlShift = ((timeSec * 0.18) % 1) * currentJupiterR * 2.4;
+          ctx.fillStyle = 'rgba(254, 243, 199, 0.22)';
+          for (let wrap = -1; wrap <= 1; wrap++) {
+            ctx.beginPath();
+            ctx.ellipse(
+              -currentJupiterR * 0.35 + swirlShift + wrap * currentJupiterR * 2.4,
+              -currentJupiterR * 0.16,
+              currentJupiterR * 0.36,
+              currentJupiterR * 0.045,
+              0,
+              0,
+              Math.PI * 2
+            );
+            ctx.ellipse(
+              currentJupiterR * 0.25 + swirlShift + wrap * currentJupiterR * 2.4,
+              currentJupiterR * 0.06,
+              currentJupiterR * 0.42,
+              currentJupiterR * 0.04,
+              0,
+              0,
+              Math.PI * 2
+            );
+            ctx.fill();
+          }
+
+          const grsCycle = ((timeSec * 0.16) % 1) * currentJupiterR * 2.6;
+          for (let wrap = -1; wrap <= 1; wrap++) {
+            const grsX = -currentJupiterR * 0.25 + grsCycle + wrap * currentJupiterR * 2.6;
+            const grsY = currentJupiterR * 0.30;
+
+            ctx.fillStyle = 'rgba(254, 243, 199, 0.78)';
+            ctx.beginPath();
+            ctx.ellipse(grsX, grsY, currentJupiterR * 0.30, currentJupiterR * 0.17, 0, 0, Math.PI * 2);
+            ctx.fill();
+
+            ctx.fillStyle = '#c2410c';
+            ctx.beginPath();
+            ctx.ellipse(grsX, grsY, currentJupiterR * 0.25, currentJupiterR * 0.135, 0, 0, Math.PI * 2);
+            ctx.fill();
+
+            ctx.fillStyle = '#ea580c';
+            ctx.beginPath();
+            ctx.ellipse(grsX, grsY, currentJupiterR * 0.15, currentJupiterR * 0.08, 0, 0, Math.PI * 2);
+            ctx.fill();
+          }
+
+          const shadowGrad = ctx.createRadialGradient(
+            -currentJupiterR * 0.42,
+            -currentJupiterR * 0.42,
+            currentJupiterR * 0.22,
+            0,
+            0,
+            currentJupiterR
+          );
+          shadowGrad.addColorStop(0, 'rgba(255, 251, 235, 0.16)');
+          shadowGrad.addColorStop(0.62, 'rgba(15, 10, 5, 0.18)');
+          shadowGrad.addColorStop(1, 'rgba(2, 6, 23, 0.82)');
+          ctx.fillStyle = shadowGrad;
+          ctx.fillRect(-currentJupiterR, -currentJupiterR, currentJupiterR * 2, currentJupiterR * 2);
+
+          ctx.restore();
+
+          ctx.strokeStyle = 'rgba(251, 191, 36, 0.52)';
+          ctx.lineWidth = 1.2;
+          ctx.beginPath();
+          ctx.arc(circleCenterX, circleCenterY, currentJupiterR, 0, Math.PI * 2);
+          ctx.stroke();
+        }
+
+        ctx.strokeStyle = 'rgba(148, 163, 184, 0.08)';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(circleCenterX - radius * 1.48, circleCenterY);
+        ctx.lineTo(circleCenterX + radius * 1.48, circleCenterY);
+        ctx.moveTo(circleCenterX, circleCenterY - radius * 1.48);
+        ctx.lineTo(circleCenterX, circleCenterY + radius * 1.48);
+        ctx.stroke();
+
+        ctx.save();
+        ctx.translate(circleCenterX, circleCenterY);
+
+        const outerRingR = radius * 1.18;
+        ctx.strokeStyle = 'rgba(0, 240, 255, 0.14)';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.arc(0, 0, outerRingR, 0, Math.PI * 2);
+        ctx.stroke();
+
+        for (let ti = 0; ti < 24; ti++) {
+          const tickA = (ti / 24) * Math.PI * 2;
+          const innerT = ti % 2 === 0 ? radius * 1.12 : radius * 1.15;
+          ctx.strokeStyle = ti % 6 === 0 ? 'rgba(255, 209, 102, 0.34)' : 'rgba(148, 163, 184, 0.16)';
+          ctx.beginPath();
+          ctx.moveTo(Math.cos(tickA) * innerT, Math.sin(tickA) * innerT);
+          ctx.lineTo(Math.cos(tickA) * outerRingR, Math.sin(tickA) * outerRingR);
+          ctx.stroke();
+        }
+
+        ctx.save();
+        ctx.rotate(-theta * 0.25);
+        ctx.strokeStyle = 'rgba(168, 85, 247, 0.16)';
+        ctx.lineWidth = 1;
+        for (let tri = 0; tri < 2; tri++) {
+          ctx.beginPath();
+          for (let v = 0; v < 3; v++) {
+            const va = (v / 3) * Math.PI * 2 + tri * (Math.PI / 3);
+            const vx = Math.cos(va) * radius;
+            const vy = Math.sin(va) * radius;
+            if (v === 0) ctx.moveTo(vx, vy);
+            else ctx.lineTo(vx, vy);
+          }
+          ctx.closePath();
+          ctx.stroke();
+        }
+        ctx.restore();
+
+        ctx.save();
+        ctx.rotate(theta * 0.15);
+        ctx.strokeStyle = 'rgba(0, 255, 136, 0.14)';
+        ctx.lineWidth = 0.95;
+        ctx.beginPath();
+        for (let di = 0; di <= 12; di++) {
+          const da = ((di * 5) % 12) * ((Math.PI * 2) / 12);
+          const dx = Math.cos(da) * radius;
+          const dy = Math.sin(da) * radius;
+          if (di === 0) ctx.moveTo(dx, dy);
+          else ctx.lineTo(dx, dy);
+        }
+        ctx.stroke();
+        ctx.restore();
+
+        ctx.strokeStyle = 'rgba(255, 0, 127, 0.18)';
+        ctx.lineWidth = 1.05;
+        ctx.beginPath();
+        const spiroSteps = 220;
+        const R_spiro = radius * 0.62;
+        const r_spiro = radius * 0.22;
+        const d_spiro = radius * 0.34;
+        for (let si = 0; si <= spiroSteps; si++) {
+          const tSpiro = (si / spiroSteps) * Math.PI * 6;
+          const sx = (R_spiro - r_spiro) * Math.cos(tSpiro + theta * 0.5) + d_spiro * Math.cos(((R_spiro - r_spiro) / r_spiro) * tSpiro - theta);
+          const sy = (R_spiro - r_spiro) * Math.sin(tSpiro + theta * 0.5) - d_spiro * Math.sin(((R_spiro - r_spiro) / r_spiro) * tSpiro - theta);
+          if (si === 0) ctx.moveTo(sx, sy);
+          else ctx.lineTo(sx, sy);
+        }
+        ctx.stroke();
+
+        ctx.strokeStyle = 'rgba(0, 240, 255, 0.2)';
+        ctx.lineWidth = 1.15;
+        ctx.beginPath();
+        const roseSteps = 180;
+        for (let ri = 0; ri <= roseSteps; ri++) {
+          const phi = (ri / roseSteps) * Math.PI * 2;
+          const rHarmonic = radius * (0.68 + 0.32 * Math.cos(4 * phi - theta * 2));
+          const rx = Math.cos(phi) * rHarmonic;
+          const ry = -Math.sin(phi) * rHarmonic;
+          if (ri === 0) ctx.moveTo(rx, ry);
+          else ctx.lineTo(rx, ry);
+        }
+        ctx.closePath();
+        ctx.stroke();
+
+        ctx.strokeStyle = 'rgba(255, 209, 102, 0.16)';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        for (let li = 0; li <= 140; li++) {
+          const lt = (li / 140) * Math.PI * 2;
+          const lx = Math.sin(3 * lt + theta) * radius * 0.88;
+          const ly = Math.sin(2 * lt) * radius * 0.88;
+          if (li === 0) ctx.moveTo(lx, ly);
+          else ctx.lineTo(lx, ly);
+        }
+        ctx.stroke();
+
+        ctx.restore();
+
+        ctx.strokeStyle = 'rgba(148, 163, 184, 0.36)';
+        ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        ctx.arc(circleCenterX, circleCenterY, radius, 0, Math.PI * 2);
+        ctx.stroke();
+
+        ctx.strokeStyle = 'rgba(255, 209, 102, 0.72)';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.arc(circleCenterX, circleCenterY, Math.min(34, radius * 0.24), 0, -theta, true);
+        ctx.stroke();
+
+        ctx.strokeStyle = '#00ff88';
+        ctx.lineWidth = 2.6;
+        ctx.beginPath();
+        ctx.moveTo(circleCenterX, circleCenterY);
+        ctx.lineTo(px, circleCenterY);
+        ctx.stroke();
+
+        ctx.strokeStyle = 'rgba(255, 209, 102, 0.65)';
+        ctx.lineWidth = 1.8;
+        ctx.beginPath();
+        ctx.moveTo(px, circleCenterY);
+        ctx.lineTo(circleCenterX + radius, circleCenterY);
+        ctx.stroke();
+
+        ctx.strokeStyle = '#00f0ff';
+        ctx.lineWidth = 2.6;
+        ctx.beginPath();
+        ctx.moveTo(px, circleCenterY);
+        ctx.lineTo(px, py);
+        ctx.stroke();
+
+        const sqSize = Math.min(9, radius * 0.08);
+        const dirXSign = cosVal >= 0 ? -1 : 1;
+        const dirYSign = sinVal >= 0 ? -1 : 1;
+        if (Math.abs(cosVal) > 0.12 && Math.abs(sinVal) > 0.12) {
+          ctx.strokeStyle = 'rgba(248, 250, 252, 0.45)';
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.moveTo(px + dirXSign * sqSize, circleCenterY);
+          ctx.lineTo(px + dirXSign * sqSize, circleCenterY + dirYSign * sqSize);
+          ctx.lineTo(px, circleCenterY + dirYSign * sqSize);
+          ctx.stroke();
+        }
+
+        ctx.strokeStyle = 'rgba(248, 250, 252, 0.22)';
+        ctx.setLineDash([2, 3]);
+        ctx.lineWidth = 1.1;
+        ctx.beginPath();
+        ctx.moveTo(circleCenterX + radius, circleCenterY);
+        ctx.lineTo(px, py);
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        const cotY = circleCenterY - radius;
+        ctx.strokeStyle = 'rgba(168, 85, 247, 0.2)';
+        ctx.setLineDash([4, 4]);
+        ctx.lineWidth = 1.1;
+        ctx.beginPath();
+        ctx.moveTo(circleCenterX - radius * 1.45, cotY);
+        ctx.lineTo(circleCenterX + radius * 1.45, cotY);
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        if (Math.abs(sinVal) > 0.08) {
+          const cotVal = cosVal / sinVal;
+          const clampedCot = Math.max(-1.6, Math.min(1.6, cotVal));
+          const cotX = circleCenterX + radius * clampedCot;
+
+          ctx.strokeStyle = 'rgba(168, 85, 247, 0.34)';
+          ctx.setLineDash([3, 3]);
+          ctx.lineWidth = 1.1;
+          ctx.beginPath();
+          ctx.moveTo(circleCenterX, circleCenterY);
+          ctx.lineTo(cotX, cotY);
+          ctx.stroke();
+          ctx.setLineDash([]);
+
+          ctx.strokeStyle = '#a855f7';
+          ctx.lineWidth = 2.2;
+          ctx.beginPath();
+          ctx.moveTo(circleCenterX, cotY);
+          ctx.lineTo(cotX, cotY);
+          ctx.stroke();
+
+          ctx.fillStyle = '#a855f7';
+          ctx.beginPath();
+          ctx.arc(cotX, cotY, 3.5, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        const tanX = circleCenterX + radius;
+        ctx.strokeStyle = 'rgba(255, 0, 127, 0.22)';
+        ctx.setLineDash([4, 4]);
+        ctx.lineWidth = 1.2;
+        ctx.beginPath();
+        ctx.moveTo(tanX, circleCenterY - radius * 1.45);
+        ctx.lineTo(tanX, circleCenterY + radius * 1.45);
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        if (Math.abs(cosVal) > 0.08) {
+          const clampedTan = Math.max(-1.6, Math.min(1.6, tanVal));
+          const tanY = circleCenterY - radius * clampedTan;
+
+          ctx.strokeStyle = 'rgba(255, 0, 127, 0.38)';
+          ctx.setLineDash([3, 3]);
+          ctx.lineWidth = 1.2;
+          ctx.beginPath();
+          ctx.moveTo(circleCenterX, circleCenterY);
+          ctx.lineTo(tanX, tanY);
+          ctx.stroke();
+          ctx.setLineDash([]);
+
+          ctx.strokeStyle = '#ff007f';
+          ctx.lineWidth = 2.6;
+          ctx.beginPath();
+          ctx.moveTo(tanX, circleCenterY);
+          ctx.lineTo(tanX, tanY);
+          ctx.stroke();
+
+          ctx.fillStyle = '#ff007f';
+          ctx.beginPath();
+          ctx.arc(tanX, tanY, 4, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        ctx.strokeStyle = 'rgba(248, 250, 252, 0.72)';
+        ctx.lineWidth = 1.8;
+        ctx.beginPath();
+        ctx.moveTo(circleCenterX, circleCenterY);
+        ctx.lineTo(px, py);
+        ctx.stroke();
+
+        const orbitHeading = -theta - Math.PI / 2;
+        drawSpacecraft(px, py, orbitHeading, '#00f0ff', 'rgba(0, 240, 255, 0.9)', 1.05, timeSec);
+
+        const waveStartX = isDesktop ? Math.max(36, width * 0.05) : Math.max(24, width * 0.08);
+        const waveEndX = isDesktop ? Math.min(circleCenterX - radius - 54, width * 0.48) : width - waveStartX;
+        const waveWidth = waveEndX - waveStartX;
+
+        if (waveWidth > 110) {
+          const waveCenterY = isDesktop ? circleCenterY : Math.max(150, height * 0.25);
+          const waveAmp = isDesktop ? radius * 0.68 : Math.min(54, radius * 0.56);
+          const cycles = 2;
+
+          ctx.strokeStyle = 'rgba(148, 163, 184, 0.14)';
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.moveTo(waveStartX, waveCenterY);
+          ctx.lineTo(waveEndX, waveCenterY);
+          ctx.stroke();
+
+          ctx.strokeStyle = 'rgba(0, 255, 136, 0.65)';
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          for (let i = 0; i <= 120; i++) {
+            const t = i / 120;
+            const wx = waveStartX + t * waveWidth;
+            const phase = theta - (1 - t) * Math.PI * 2 * cycles;
+            const wy = waveCenterY - Math.cos(phase) * waveAmp;
+            if (i === 0) ctx.moveTo(wx, wy);
+            else ctx.lineTo(wx, wy);
+          }
+          ctx.stroke();
+
+          ctx.strokeStyle = 'rgba(168, 85, 247, 0.45)';
+          ctx.lineWidth = 1.45;
+          ctx.beginPath();
+          for (let i = 0; i <= 160; i++) {
+            const t = i / 160;
+            const wx = waveStartX + t * waveWidth;
+            const phase = theta - (1 - t) * Math.PI * 2 * cycles;
+            let fourierSum = 0;
+            for (let n = 1; n <= 7; n += 2) {
+              fourierSum += (4 / (n * Math.PI)) * Math.sin(n * phase);
+            }
+            const wy = waveCenterY - fourierSum * waveAmp * 0.82;
+            if (i === 0) ctx.moveTo(wx, wy);
+            else ctx.lineTo(wx, wy);
+          }
+          ctx.stroke();
+
+          ctx.strokeStyle = 'rgba(0, 240, 255, 0.85)';
+          ctx.lineWidth = 2.2;
+          ctx.beginPath();
+          for (let i = 0; i <= 120; i++) {
+            const t = i / 120;
+            const wx = waveStartX + t * waveWidth;
+            const phase = theta - (1 - t) * Math.PI * 2 * cycles;
+            const wy = waveCenterY - Math.sin(phase) * waveAmp;
+            if (i === 0) ctx.moveTo(wx, wy);
+            else ctx.lineTo(wx, wy);
+          }
+          ctx.stroke();
+
+          const sinWaveY = waveCenterY - sinVal * waveAmp;
+          const cosWaveY = waveCenterY - cosVal * waveAmp;
+          const dPhaseDx = (Math.PI * 2 * cycles) / waveWidth;
+          const sinSlope = Math.atan2(-cosVal * waveAmp * dPhaseDx, 1);
+          const cosSlope = Math.atan2(sinVal * waveAmp * dPhaseDx, 1);
+
+          let epiX = waveEndX;
+          let epiY = waveCenterY;
+          for (let n = 1; n <= 7; n += 2) {
+            const epiR = (4 / (n * Math.PI)) * waveAmp * 0.82;
+            ctx.strokeStyle = 'rgba(168, 85, 247, 0.28)';
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            ctx.arc(epiX, epiY, epiR, 0, Math.PI * 2);
+            ctx.stroke();
+
+            const nextEpiX = epiX + epiR * Math.cos(n * theta);
+            const nextEpiY = epiY - epiR * Math.sin(n * theta);
+            ctx.strokeStyle = 'rgba(216, 180, 254, 0.55)';
+            ctx.beginPath();
+            ctx.moveTo(epiX, epiY);
+            ctx.lineTo(nextEpiX, nextEpiY);
+            ctx.stroke();
+
+            epiX = nextEpiX;
+            epiY = nextEpiY;
+          }
+          ctx.fillStyle = '#c084fc';
+          ctx.beginPath();
+          ctx.arc(epiX, epiY, 3, 0, Math.PI * 2);
+          ctx.fill();
+
+          if (isDesktop) {
+            ctx.strokeStyle = 'rgba(0, 240, 255, 0.24)';
+            ctx.setLineDash([4, 4]);
+            ctx.lineWidth = 1.1;
+            ctx.beginPath();
+            ctx.moveTo(waveEndX, sinWaveY);
+            ctx.lineTo(px, py);
+            ctx.stroke();
+            ctx.setLineDash([]);
+          }
+
+          drawSpacecraft(waveEndX, cosWaveY, cosSlope, '#00ff88', 'rgba(0, 255, 136, 0.9)', 0.86, timeSec + 1.1);
+          drawSpacecraft(waveEndX, sinWaveY, sinSlope, '#00f0ff', 'rgba(0, 240, 255, 0.9)', 0.86, timeSec);
+        }
+
+        const deg = Math.round(((theta * 180) / Math.PI + 360) % 360);
+        const cotVal = Math.abs(sinVal) < 0.03 ? null : cosVal / sinVal;
+        const secVal = Math.abs(cosVal) < 0.03 ? null : 1 / cosVal;
+        const cscVal = Math.abs(sinVal) < 0.03 ? null : 1 / sinVal;
+        const versinVal = 1 - cosVal;
+        const exsecVal = secVal === null ? null : secVal - 1;
+
+        const fmtTrig = (label, val) => {
+          if (val === null) return `${label}:∞`;
+          const clamped = Math.max(-99, Math.min(99, val));
+          return `${label}:${clamped >= 0 ? '+' : ''}${clamped.toFixed(2)}`;
+        };
+
+        dockDeg.textContent = `θ=${deg}°`;
+        dockSin.textContent = `sin:${sinVal >= 0 ? '+' : ''}${sinVal.toFixed(2)}`;
+        dockCos.textContent = `cos:${cosVal >= 0 ? '+' : ''}${cosVal.toFixed(2)}`;
+        dockTan.textContent = fmtTrig('tan', Math.abs(cosVal) < 0.03 ? null : tanVal);
+        if (dockCot) dockCot.textContent = fmtTrig('cot', cotVal);
+        if (dockSec) dockSec.textContent = fmtTrig('sec', secVal);
+        if (dockCsc) dockCsc.textContent = fmtTrig('csc', cscVal);
+        if (dockVersin) dockVersin.textContent = `versin:+${versinVal.toFixed(2)}`;
+        if (dockExsec) dockExsec.textContent = fmtTrig('exsec', exsecVal);
+
+        requestAnimationFrame(renderScene);
+      }
+
+      // =====================================================================
+      // 5. POINTER / TOUCH INTERACTION & PARALLAX LISTENERS
+      // =====================================================================
+      function updateAngleFromPointer(clientX, clientY) {
+        const { circleCenterX, circleCenterY } = getLayoutMetrics();
+        const dx = clientX - circleCenterX;
+        const dy = circleCenterY - clientY;
+        theta = (Math.atan2(dy, dx) + Math.PI * 2) % (Math.PI * 2);
+      }
+
+      function isPointerOverAlienUfo(clientX, clientY) {
+        if (!alienUfo) return false;
+        const dx = Math.abs(clientX - alienUfo.x);
+        const dy = clientY - alienUfo.y;
+        const onSaucer = dx <= 38 && dy >= -24 && dy <= 24;
+        const onBubbles = alienUfo.state === 'hovering' && dx <= 125 && dy >= -96 && dy <= -22;
+        return onSaucer || onBubbles;
+      }
+
+      canvas.addEventListener('pointerdown', (e) => {
+        if (isPointerOverAlienUfo(e.clientX, e.clientY)) {
+          switchView('contact');
+          showToast(translations[currentLang].toastAlien);
+          return;
+        }
+
+        const { circleCenterX, circleCenterY, radius } = getLayoutMetrics();
+        const jupiterRadius = Math.max(25, radius * 0.38);
+        const distToJupiter = Math.hypot(e.clientX - circleCenterX, e.clientY - circleCenterY);
+
+        if (distToJupiter <= jupiterRadius * 1.15 && !planetExplosion) {
+          triggerPlanetExplosion(performance.now(), circleCenterX, circleCenterY, jupiterRadius);
+          document.body.classList.remove('big-bang-shake');
+          void document.body.offsetWidth;
+          document.body.classList.add('big-bang-shake');
+          showToast(translations[currentLang].toastJupiter);
+          return;
+        }
+
+        isDragging = true;
+        canvas.setPointerCapture(e.pointerId);
+        updateAngleFromPointer(e.clientX, e.clientY);
+      });
+
+      window.addEventListener('pointermove', (e) => {
+        if (width > 0 && height > 0) {
+          targetParallaxX = (e.clientX / width - 0.5) * 2;
+          targetParallaxY = (e.clientY / height - 0.5) * 2;
+        }
+        if (isDragging) {
+          updateAngleFromPointer(e.clientX, e.clientY);
+        } else {
+          const { circleCenterX, circleCenterY, radius } = getLayoutMetrics();
+          const jupiterRadius = Math.max(25, radius * 0.38);
+          const overJupiter = Math.hypot(e.clientX - circleCenterX, e.clientY - circleCenterY) <= jupiterRadius * 1.15;
+          canvas.style.cursor = (isPointerOverAlienUfo(e.clientX, e.clientY) || overJupiter) ? 'pointer' : 'grab';
+        }
+      });
+
+      window.addEventListener('pointerup', () => {
+        isDragging = false;
+      });
+
+      window.addEventListener('resize', resizeCanvas);
+
+      resizeCanvas();
+      requestAnimationFrame(renderScene);
+    })();
+  </script>
+</body>
+</html>
