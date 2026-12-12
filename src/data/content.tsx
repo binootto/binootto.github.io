@@ -1,0 +1,2690 @@
+import React from 'react';
+import type { Language, LocaleContent, ViewId } from '../types/resume';
+
+export const SPEED_STEPS = [0.3, 0.6, 1.0, 1.5, 2.0, 3.0, 4.5, 6.0, 8.0, 10.0, 12.5, 15.0, 17.5, 20.0, 22.5, 25.0];
+
+export const AVAILABLE_COMMANDS = [
+  'help',
+  'whoami',
+  'experience',
+  'stack',
+  'education',
+  'microprojects',
+  'playground',
+  'contact',
+  'goto home',
+  'goto experience',
+  'goto stack',
+  'goto microprojects',
+  'goto playground',
+  'goto contact',
+  'clear',
+  'exit',
+  'sudo hire-me',
+  'coffee',
+  'matrix',
+  'python',
+  'sudo rm -rf /',
+  'destroy',
+];
+
+export const SECTION_ALIASES: Record<string, ViewId> = {
+  home: 'home',
+  inicio: 'home',
+  início: 'home',
+  experience: 'experience',
+  experiencia: 'experience',
+  experiência: 'experience',
+  stack: 'stack',
+  education: 'stack',
+  educacao: 'stack',
+  educação: 'stack',
+  formacao: 'stack',
+  formação: 'stack',
+  microprojects: 'microprojects',
+  'micro-projects': 'microprojects',
+  microprojetos: 'microprojects',
+  'micro-projetos': 'microprojects',
+  projects: 'microprojects',
+  playground: 'playground',
+  jogos: 'playground',
+  topo3d: 'topo3d',
+  topografia: 'topo3d',
+  'modelos-3d': 'topo3d',
+  contact: 'contact',
+  contato: 'contact',
+};
+
+export const CONTENT: Record<Language, LocaleContent> = {
+  en: {
+    resumePill: 'Interactive Resume',
+    navHome: 'Home',
+    navExperience: 'Experience',
+    navStack: 'Stack & Education',
+    navPlayground: 'Playground',
+    navContact: 'Contact',
+    heroLocation: 'Luiz Matheus Binotto • Ponta Grossa, PR, Brazil',
+    heroLine1: 'You are now,',
+    heroLine2: 'curious.',
+    heroLine3: 'feel free to continue',
+    btnExploreText: 'Explore Experience',
+    btnStackText: 'Stack & Education',
+    btnCliText: 'Terminal',
+    expTag: '01 // Career Timeline',
+    experienceHeading: 'Professional Experience',
+    expSubtitle:
+      'Complete trajectory spanning connected cloud healthcare ecosystems (Medcloud), B2B financial & insurance brokerage platforms (Quiver / Dimensa TOTVS), As-Is/To-Be business process analysis, full-stack web development, and industrial IT operations.',
+    stackTag: '02 // Capabilities & Credentials',
+    stackHeading: 'Stack & Education',
+    stackSubtitle:
+      'Multidisciplinary academic background in Software Development, Management Processes, and Computer Networks paired with data, governance, and full-stack capabilities.',
+    microTag: '02b // Compact Builds & Utilities',
+    microHeading: 'Micro-Projects',
+    microSubtitle:
+      'Focused tools, Desktop Apps, interactive 3D/2D viewers, and lightweight browser apps built for rapid iteration and clear utility.',
+    playgroundTag: '03 // Interactive Experiments & Games',
+    playgroundHeading: 'Playground',
+    playgroundSubtitle:
+      'Browser mini-games, 3D WebGL terrain & arcane labs, and interactive signal analyzers hosted on GitHub Pages.',
+    contactTag: '04 // Direct Channels',
+    contactHeading: 'Contact & Connect',
+    contactSubtitle:
+      'Based in Ponta Grossa, PR, Brazil — Dual Citizenship (German / European & Brazilian). Open to opportunities in Systems Analysis, Process Optimization, IT Governance, and Creative Visual Production.',
+    pauseLabel: 'Pause',
+    playLabel: 'Play',
+    focusLabel: 'BG Focus',
+    toastPhone: 'Phone copied to clipboard: ',
+    toastWhatsapp: 'Opening WhatsApp Web (+55 42 99909-5468)...',
+    toastVcf: 'Downloaded Luiz_Matheus_Binotto.vcf',
+    toastFocus: 'BG Focus active — drag the unit circle point directly',
+    toastAlien: '🛸 Beam activated — opening Contact!',
+    toastJupiter: '🪐💥 JUPITER SHATTERED!',
+    toastBigBang: '💥 25.0x SINGULARITY REACHED — BIG BANG!',
+    experiences: [
+{
+        title: 'Support Analyst II',
+        period: 'Aug 2020 — May 2026',
+        company: 'Dimensa / TOTVS • Remote (São Paulo, SP)',
+        accent: 'var(--accent-cos)',
+        highlight: true,
+        periodStyle: {
+          color: 'var(--accent-cos)',
+          background: 'rgba(0, 255, 136, 0.12)',
+          borderColor: 'rgba(0, 255, 136, 0.3)',
+        },
+        bullets: [
+          <>Delivered specialized technical and consultative support for mission-critical B2B financial and insurance platforms across N1/N2 tiers, with deep functional and technical ownership of the <strong>Quiver Plus</strong>, <strong>Quiver MAX</strong>, <strong>Quiver IN</strong>, and <strong>Quiver Virtual</strong> ecosystems.</>,
+          <>Diagnosed and stabilized end-to-end brokerage workflows across <strong>Quiver Plus / MAX / IN / Virtual</strong>—covering policy and proposal lifecycles, automated carrier file ingestion (<em>baixa automática</em>), commission reconciliation and splits, claims management, CRM, broker portals, and multi-insurer quoting (<em>Multicálculo</em>) integrations—reducing operational rework.</>,
+          <>Led <strong>As-Is / To-Be</strong> process mapping, functional requirements scoping, and bottleneck elimination to align system behavior with brokerage operations.</>,
+          <>Authored complex <strong>SQL</strong> queries to isolate production root causes, audit commission and policy rules, generate operational reports, and execute safe data remediation.</>,
+          <>Coordinated system rollout milestones and assisted <em>Go-Live</em> transitions, safeguarding post-cutover stability and training system users and key users on daily workflows.</>,
+          <>Structured technical playbooks, data dictionaries, and knowledge base articles under <strong>ITSM / ITIL</strong> governance to accelerate ticket resolution and SLA compliance.</>,
+        ],
+        tags: [
+          'Quiver Plus / MAX / IN / Virtual',
+          'Insurance Brokerage & Multicálculo',
+          'As-Is / To-Be Process Mapping',
+          'SQL Production Diagnostics',
+          'ERP Go-Live & User Training',
+          'ITSM / ITIL Governance',
+        ],
+      },
+{
+        title: 'Junior Systems Developer',
+        period: 'Jul 2019 — Oct 2019',
+        company: 'Minhas Audiências • Ponta Grossa, PR',
+        accent: 'var(--accent-sin)',
+        highlight: false,
+        periodStyle: {},
+        bullets: [
+          <>Engineered full-stack features and resolved production defects on a legal SaaS web platform using <strong>Node.js</strong> on the back-end and <strong>AngularJS</strong> on the front-end.</>,
+          <>Modeled document schemas, optimized queries, and safeguarded data consistency across <strong>MongoDB</strong> (NoSQL) collections.</>,
+          <>Built, integrated, and maintained <strong>RESTful APIs</strong>, managing end-to-end delivery and diagnostics across staging and production environments.</>,
+        ],
+        tags: ['Node.js', 'AngularJS', 'MongoDB', 'REST APIs'],
+      },
+{
+        title: 'Junior Technical Support Analyst',
+        period: 'Sep 2018 — Apr 2019',
+        company: 'Medcloud • Ponta Grossa, PR',
+        accent: 'var(--accent-tan)',
+        highlight: false,
+        periodStyle: {
+          color: 'var(--accent-tan)',
+          background: 'rgba(255, 0, 127, 0.1)',
+          borderColor: 'rgba(255, 0, 127, 0.25)',
+        },
+        bullets: [
+          <>Supported <strong>PACS deployments</strong> and structured/troubleshot <strong>DICOM workflows on local networks (LAN)</strong>, including <em>AE Title</em>, IP/port configuration, communication checks between imaging modalities and PACS nodes, and reducing image transfer bottlenecks.</>,
+          <>Delivered frontline cloud SaaS technical support and <strong>N1/N2 incident triage</strong> for healthcare clinics and hospitals operating in high-availability environments.</>,
+          <>Investigated network connectivity issues, patient/exam registration inconsistencies, and web integration monitoring to prevent clinical and operational workflow disruptions.</>,
+          <>Led onboarding and hands-on training for clinical and administrative system users, improving platform adoption and reducing recurring support tickets.</>,
+        ],
+        tags: ['PACS Deployment', 'DICOM & LAN Workflows', 'Cloud SaaS & N1/N2 Triage', 'User Training'],
+      },
+{
+        title: 'Junior IT Support',
+        period: 'Apr 2018 — Sep 2018',
+        company: 'Grupo Marista • Ponta Grossa, PR',
+        accent: 'var(--accent-gold)',
+        highlight: false,
+        periodStyle: {
+          color: 'var(--accent-gold)',
+          background: 'rgba(255, 209, 102, 0.1)',
+          borderColor: 'rgba(255, 209, 102, 0.26)',
+        },
+        bullets: [
+          <>Executed preventive and corrective maintenance across IT infrastructure, local and wide area networks (<strong>LAN/WAN</strong>), servers, and switching equipment to ensure institutional uptime.</>,
+          <>Administered user accounts, directory permissions, and network access controls in alignment with information security and governance policies.</>,
+          <>Delivered N1/N2 workstation, hardware, and enterprise software support across academic and administrative units, standardizing equipment readiness and asset tracking.</>,
+          <>Provided cross-functional <strong>operational, logistical, and IT support for large-scale institutional and student events</strong>, coordinating infrastructure readiness, audiovisual/network setup, and on-site execution.</>,
+        ],
+        tags: ['LAN / WAN Networks', 'Access Management', 'IT Asset Lifecycle', 'Event Operations & IT'],
+      },
+{
+        title: 'IT Support Assistant (Intern)',
+        period: 'Feb 2016 — Dec 2017',
+        company: 'Continental • Ponta Grossa, PR',
+        accent: 'var(--accent-sin)',
+        highlight: false,
+        periodStyle: {},
+        bullets: [
+          <>Provided frontline N1/N2 technical support for manufacturing plant operations and corporate offices, covering desktops, notebooks, industrial data collectors, and OS deployment.</>,
+          <>Assisted with shop-floor network monitoring, structured cabling, and terminal connectivity under strict global IT governance, security, and audit compliance.</>,
+          <>Created and structured <strong>social impact projects for computer donation</strong>, managing hardware refurbishment, secure data sanitization, OS imaging, and asset readiness for local community institutions.</>,
+        ],
+        tags: ['Industrial & Corporate Support', 'Network & Cabling', 'Global Compliance & Audit', 'Social Tech Inclusion'],
+      },
+{
+        title: 'IT Support Assistant (Intern)',
+        period: 'Jan 2015 — Dec 2015',
+        company: 'Prefeitura Municipal de Carambeí • Carambeí, PR',
+        accent: 'var(--accent-cos)',
+        highlight: false,
+        periodStyle: {
+          color: 'var(--accent-cos)',
+          background: 'rgba(0, 255, 136, 0.1)',
+          borderColor: 'rgba(0, 255, 136, 0.25)',
+        },
+        bullets: [
+          <>Supported integrated public management systems, local network infrastructure (routers, switches, and structured cabling), access permissions, and daily backup routines to protect municipal data continuity.</>,
+          <>Delivered frontline N1/N2 hardware, operating system, and office software support for civil servants across administrative departments.</>,
+        ],
+        tags: ['Public Systems Support', 'Routers & Switches', 'Backup & Access Routines'],
+      }
+    ],
+    stackSection: {
+      skillsTitle: 'Technical Stack & Skills',
+      skillsBadge: 'Core Competencies',
+      skillGroups: [
+        {
+          label: 'Data, Databases & Business Intelligence',
+          chips: ['SQL', 'PostgreSQL', 'NoSQL', 'MongoDB', 'Power BI', 'Advanced Excel'],
+        },
+        {
+          label: 'Business Process Management (BPM), Governance & ERP',
+          chips: ['As-Is / To-Be Process Modeling', 'Process Optimization', 'ITSM / ITIL', 'SLA / KPI Management', 'SAP MM'],
+        },
+        {
+          label: 'Infrastructure, Networks & Web Development',
+          chips: [
+            'Windows & Linux Network Administration',
+            'Server Virtualization',
+            'Network Security',
+            'Internet of Things (IoT)',
+            'TCP/IP & Cloud Infrastructure',
+            'JavaScript',
+            'Python',
+            'Node.js',
+            'Angular',
+            'React',
+            'REST APIs',
+          ],
+        },
+      ],
+      eduTitle: 'Academic Education',
+      eduBadge: 'Degrees',
+      degrees: [
+        {
+          degree: 'B.Tech in Management Processes',
+          period: '2022 – Present',
+          status: 'In Progress',
+          ongoing: true,
+          focusLabel: 'Academic Focus:',
+          focusText: 'Business Analytical Intelligence, Process Modeling & Optimization, Governance, and Compliance.',
+          highlightLabel: 'Highlight:',
+          highlightText: 'Practical application of Data Analysis for decision-making and operational performance improvement.',
+        },
+        {
+          degree: 'Postgraduate Specialization in Computer Networks',
+          period: '2022 – 2024',
+          status: 'Completed',
+          ongoing: false,
+          focusLabel: 'Academic Focus:',
+          focusText: 'Corporate Network Architecture, Network Security, Communication Protocols, and IT Infrastructure Management.',
+          highlightLabel: 'Highlight:',
+          highlightText: 'Advanced connectivity diagnostics, network fault mitigation, and system availability assurance in high-criticality environments.',
+        },
+        {
+          degree: 'B.Tech in Systems Analysis & Development',
+          period: '2015 – 2017',
+          status: 'Completed',
+          ongoing: false,
+          focusLabel: 'Academic Focus:',
+          focusText: 'Software Engineering, Web Systems Architecture, Databases (SQL), and Information Security.',
+          highlightLabel: 'Highlight:',
+          highlightText: 'Troubleshooting complex systems, application integration, and programming logic tailored for cloud and web environments.',
+        },
+      ],
+      addTitle: 'Additional Education',
+      addBadge: 'Certifications',
+      additional: [
+        {
+          title: 'English Language Studies',
+          meta: 'CCAA • Paraná, Brazil',
+          status: 'In Progress',
+          ongoing: true,
+        },
+        {
+          title: 'Excellence in Customer Service Certification',
+          meta: '02/2021 • V2 Consulting',
+          status: 'Certified',
+          ongoing: false,
+        },
+      ],
+    },
+    microProjects: [
+      {
+        title: 'DICOM Gateway Simulation Architecture',
+        badge: 'DICOM / PACS / DOCKER',
+        summary: 'Containerized medical imaging gateway simulation in Linux/WSL2 using Docker, Docker Compose, Python (pydicom), DCMTK (storescu/storescp), and Orthanc PACS.',
+        stack: ['Docker', 'Python / pydicom', 'DCMTK & Orthanc', 'WSL2'],
+        url: 'https://github.com/binootto/DICOM-GATEWAY-SIMULATION-ARCHITECTURE-WSL2',
+        cta: 'View Repository',
+        siteUrl: 'https://binootto.github.io/DICOM-GATEWAY-SIMULATION-ARCHITECTURE/',
+        siteCta: 'Open Site',
+        variant: '',
+      },
+      {
+        title: 'GLB Asset Inspector',
+        badge: 'THREE.JS / GLTF',
+        summary: 'Browser 3D viewer for loading, orbiting, and lighting GLTF/GLB models with Three.js and WebGL, hosted on GitHub Pages.',
+        stack: ['Three.js', 'WebGL / GLB', 'TypeScript', 'GitHub Pages'],
+        url: 'https://github.com/binootto/glbviewer3d',
+        cta: 'View Repository',
+        siteUrl: 'https://binootto.github.io/glbviewer3d/',
+        siteCta: 'Open Demo',
+        variant: 'green',
+      },
+      {
+        title: 'Interactive CLI Portfolio',
+        badge: 'TERMINAL / SHELL',
+        summary: 'macOS-style dark terminal built with React, TypeScript, HTML5, and CSS3, featuring arrow/Tab/Esc shortcuts, section navigation, and a mini Python evaluator.',
+        stack: ['React', 'TypeScript', 'HTML5 / CSS3', 'Mini-Python'],
+        url: 'https://github.com/binootto/binootto.github.io',
+        cta: 'View Repository',
+        siteUrl: 'https://binootto.github.io/',
+        siteCta: 'Launch App',
+        variant: 'magenta',
+      },
+      {
+        title: 'Ibitiraquire 3D Terrain & Trail Lab',
+        badge: '3D / STL / WEB',
+        summary: 'Interactive 3D viewer of Pico Paraná and Serra do Ibitiraquire STL terrain meshes and trail stages built with React, TypeScript, Three.js, and WebGL on GitHub Pages.',
+        stack: ['React & TypeScript', 'Three.js / STL', '3D Terrain', 'GitHub Pages'],
+        url: 'https://binootto.github.io/ibitiraquire-3d-viewer/',
+        cta: 'Open Demo',
+        siteUrl: 'https://raw.githubusercontent.com/binootto/ibitiraquire3d/main/ibitiraquire.stl',
+        siteCta: 'Download STL',
+        variant: '',
+      },
+      {
+        title: 'MacCleanOrganizer',
+        badge: 'PYTHON / DESKTOP UI',
+        summary: 'Dark macOS Terminal-inspired desktop file organizer built with Python and CustomTkinter that scans root folders, sorts by extension, prevents overwrites, and supports safe undo.',
+        stack: ['Python', 'CustomTkinter', 'File System', 'Undo Stack'],
+        url: 'https://github.com/binootto/MacCleanOrganizer',
+        cta: 'View Repository',
+        siteUrl: 'https://binootto.github.io/MacCleanOrganizer/',
+        siteCta: 'Open Site',
+        variant: 'green',
+      },
+      {
+        title: 'Web Scraper Binotto',
+        badge: 'PYTHON / FASTAPI / PLAYWRIGHT',
+        summary: 'Web scraper and local app (e.g. 127.0.0.1:8000 in WSL2) built with Python (.venv, pip), FastAPI, Uvicorn, Pydantic, async httpx, Playwright (headless Chromium with optional media blocking), BeautifulSoup4 with lxml, CSV (UTF-8 BOM)/XLSX (openpyxl)/raw HTML exports, HTML5, CSS3, JavaScript, Jinja2, and public URL validation.',
+        stack: ['Python / FastAPI', 'Playwright & httpx', 'BeautifulSoup4 / lxml', 'CSV / XLSX / Jinja2'],
+        url: 'https://github.com/binootto/webscrapperbinotto',
+        cta: 'View Repository',
+        siteUrl: 'https://binootto.github.io/webscrapperbinotto/',
+        siteCta: 'Open Site',
+        variant: 'magenta',
+      },
+      {
+        title: 'Real-Time Chat App',
+        badge: 'NODE.JS / WEBSOCKETS / FRONTEND',
+        summary: 'Real-time chat app (commits May 13 to June 1, 2019; chat-app-master.zip, 20 entries, ~133 KB) with backend in src/index.js, src/utils/users.js, and src/utils/messages.js, and static frontend in public/ (index.html, chat.html, css/styles.css, css/styles.min.css, img/chat.png, js/chat.js) covering rooms, user lists, timestamps, geolocation sharing, form/button states, auto-scroll, and a visual index.html study guide.',
+        stack: ['Node.js / WebSockets', 'JavaScript (src & public)', 'HTML5 / CSS3', 'GitHub Pages'],
+        url: 'https://github.com/Binotto/chat-app',
+        cta: 'View Repository',
+        siteUrl: 'https://binootto.github.io/chat-app/',
+        siteCta: 'Open Site',
+        variant: '',
+      },
+      {
+        title: 'Task Manager API',
+        badge: 'NODE.JS / EXPRESS / REST API',
+        summary: 'Multi-user task manager backend API (first commit Apr 27, 2019; main activity through May 2019; README updates in 2019 and 2021) separating app.js and index.js with db, emails, middleware, models, and routers folders, tests, fixtures, and SendGrid mock; useful for backend CRUD fundamentals and updated with an index.html and README.md architecture context.',
+        stack: ['Node.js / Express', 'REST API & Tests', 'db / models / routers', 'GitHub Pages'],
+        url: 'https://github.com/Binotto/task-manager-api',
+        cta: 'View Repository',
+        siteUrl: 'https://binootto.github.io/taskmngapi/',
+        siteCta: 'Open Site',
+        variant: 'green',
+      },
+      {
+        title: 'Choices App',
+        badge: 'REACT / WEBPACK / EXPRESS',
+        summary: 'Legacy study decision/indecision app (May 16–31, 2019; 128 commits) with modular React components (Header, Action, Options, Option, AddOption, Footer), react-modal, persistence, SCSS/normalize.css, Babel/Webpack (mini-css-extract-plugin), Node/Express server, Heroku deploy history, ES6+/React study prototypes, and modernization plan.',
+        stack: ['React & react-modal', 'SCSS & Webpack / Babel', 'Node.js / Express', 'GitHub Pages'],
+        url: 'https://github.com/Binotto/choices-app',
+        cta: 'View Repository',
+        siteUrl: 'https://binootto.github.io/choicesapp/',
+        siteCta: 'Open Site',
+        variant: '',
+      },
+      {
+        title: 'Sustainment Pre-Analysis Document',
+        badge: 'CASE STUDY / SUSTAINMENT / DOCS',
+        summary: 'Pre-analysis document template and workflow used in the sustainment department to structure ticket triage, root-cause investigation, impact scope, and resolution handover.',
+        stack: ['Sustainment', 'Pre-Analysis', 'Support Operations', 'Documentation'],
+        url: 'https://github.com/binootto/DocPreAnalise',
+        cta: 'Download Document',
+        variant: 'green',
+      },
+      {
+        title: 'Steam Deals Monitor Bot — Interactive HUD',
+        badge: 'AUTOMATION / STEAM DEALS / HUD',
+        summary: 'Interactive HUD and monitoring interface for tracking Steam game deals, discounts, and alerts with a telemetry-style dashboard.',
+        stack: ['Steam Deals', 'Monitoring Bot', 'Interactive HUD', 'GitHub Pages'],
+        url: 'https://github.com/binootto/SteamDealsMonitorBotInteractiveHUD',
+        cta: 'View Repository',
+        siteUrl: 'https://binootto.github.io/SteamDealsMonitorBotInteractiveHUD/',
+        siteCta: 'Open Site',
+        variant: 'magenta',
+      },
+    ],
+    playgroundItems: [
+      {
+        title: '3D Magic Assistant',
+        badge: 'WEBGL / THREE.JS',
+        desc: 'Interactive 3D wizard assistant with bloom, GSAP, physics, procedural audio, and an embedded terminal.',
+        url: 'https://binootto.github.io/bruxoarcano/',
+        cta: 'Open Game',
+        variant: '',
+      },
+      {
+        title: 'Ibitiraquire 3D Viewer',
+        badge: '3D TERRAIN / STL',
+        desc: 'Interactive 3D topographic terrain viewer and trail/camping route simulator for Serra do Ibitiraquire.',
+        url: 'https://binootto.github.io/ibitiraquire-3d-viewer/',
+        cta: 'Open Viewer',
+        variant: 'green',
+      },
+      {
+        title: 'Araucaria Guardian',
+        badge: 'THREE.JS / GAME',
+        desc: 'Low-poly 3D reforestation game where you guide a Gralha-Azul to plant and water Araucaria trees.',
+        url: 'https://binootto.github.io/gralhaazul/',
+        cta: 'Open Game',
+        variant: 'magenta',
+      },
+      {
+        title: 'Frequency Radar',
+        badge: 'CANVAS / AUDIO',
+        desc: 'Interactive HTML5 Canvas and Web Audio API mini-game built as a custom creative experiment.',
+        url: 'https://binootto.github.io/thauane/',
+        cta: 'Open Game',
+        variant: '',
+      },
+      {
+        title: 'Masmorra',
+        badge: 'PUZZLE / GAME',
+        desc: 'Dungeon logic puzzle game built for the browser.',
+        url: 'https://binootto.github.io/masmorra/',
+        cta: 'Open Game',
+        variant: 'green',
+      },
+      {
+        title: 'Pico Paraná',
+        badge: 'EXPEDITION / CANVAS',
+        desc: 'Hiking expedition game climbing the highest peak in Southern Brazil.',
+        url: 'https://binootto.github.io/picoparana/',
+        cta: 'Open Game',
+        variant: 'magenta',
+      },
+    ],
+    contactCards: {
+      phoneTitle: 'Phone & WhatsApp',
+      phoneSub: <>Direct mobile contact for interviews, technical discussions, and project inquiries: <strong>+55 (42) 99909-5468</strong>.</>,
+      whatsappCta: 'Message on WhatsApp Web',
+      copyPhoneCta: 'Copy Phone Number',
+      linkedinTitle: 'LinkedIn Profile',
+      linkedinSub: 'Connect on LinkedIn to view recommendations, career milestones, and professional updates.',
+      linkedinCta: 'Open LinkedIn',
+      githubTitle: 'GitHub & Code',
+      githubSub: 'Explore repositories, web experiments, automation scripts, and interactive UI prototypes.',
+      githubCta: 'Open GitHub',
+      photoTitle: 'Professional Photographer',
+      photoSub: <>Visual storytelling and multimedia production across conventional photography, action capture with <strong>GoPro</strong>, and certified aerial cinematography with <strong>DJI Air 3</strong> — including color grading, framing, and post-processing.</>,
+      photoCta: 'Instagram @shotsbybinotto',
+      ytTitle: 'YouTube Gaming Channel',
+      ytSub: <>Digital gaming sessions, walkthroughs, and gameplay highlights from the games I play — recorded, edited, and shared on <strong>@binottera</strong>.</>,
+      ytCta: 'YouTube @binottera',
+      vcfTitle: 'Digital Contact Card',
+      vcfSub: <>Download a ready-to-import <strong>.vcf (vCard)</strong> file with phone, location, LinkedIn, and role summary.</>,
+      vcfCta: 'Download vCard (.vcf)',
+    },
+    cliWelcome: `Welcome! Type <span class="c-cos">help</span> and press <span class="c-gold">Enter</span> to explore <span class="c-sin">Luiz Matheus Binotto</span>'s interactive resume.<br><span class="c-muted">Tips: <span class="c-gold">Tab</span> to autocomplete • <span class="c-gold">↑/↓</span> for history • <span class="c-gold">ESC</span> to close.</span>`,
+    cliHelp: `
+      <div><span class="c-gold">Core Commands:</span></div>
+      <div>• <span class="c-cos">help</span>             — List available commands</div>
+      <div>• <span class="c-cos">whoami</span>           — Executive summary &amp; profile overview</div>
+      <div>• <span class="c-cos">experience</span>       — Career timeline ( Dimensa/TOTVS, etc.)</div>
+      <div>• <span class="c-cos">stack</span>            — Technical stack, databases, BPM, networks &amp; dev</div>
+      <div>• <span class="c-cos">education</span>        — Academic degrees &amp; certifications</div>
+      <div>• <span class="c-cos">microprojects</span>    — Compact tools, 3D viewers &amp; utilities (DICOM, Ibitiraquire, MacCleanOrganizer)</div>
+      <div>• <span class="c-cos">playground</span>       — Browser games &amp; 3D labs (Masmorra, Pico Paraná, etc.)</div>
+      <div>• <span class="c-cos">contact</span>          — WhatsApp, LinkedIn, GitHub, Instagram &amp; vCard</div>
+      <div>• <span class="c-cos">goto &lt;section&gt;</span>   — Close terminal &amp; jump to <span class="c-sin">home</span>, <span class="c-sin">experience</span>, <span class="c-sin">stack</span>, <span class="c-sin">microprojects</span>, <span class="c-sin">playground</span>, or <span class="c-sin">contact</span></div>
+      <div>• <span class="c-cos">clear</span>            — Clear terminal screen</div>
+      <div>• <span class="c-cos">exit</span>             — Close terminal modal</div>
+      <div style="margin-top:6px;"><span class="c-muted">💡 Psst... curious minds might also find a few hidden commands (try <span class="c-tan">coffee</span>, <span class="c-tan">matrix</span>, <span class="c-tan">python</span>, or <span class="c-tan">sudo hire-me</span>).</span></div>
+    `,
+    cliWhoami: `
+      <div><span class="c-sin">Luiz Matheus Binotto</span> <span class="c-muted">| Application Analyst I &amp; Systems/Process Analyst</span></div>
+      <div>Location: <span class="c-gold">Ponta Grossa, PR, Brazil</span> • Dual Citizenship (<span class="c-cos">German / European &amp; Brazilian</span>)</div>
+      <div style="margin-top:4px;">Specialist in cloud healthcare SaaS ecosystems (EHR, RIS, PACS, TISS/TUSS), B2B financial &amp; insurance brokerage platforms (Quiver / Dimensa TOTVS), As-Is/To-Be process optimization, complex SQL diagnostics, ITSM/ITIL governance, and full-stack web development. Also active as a certified aerial cinematographer (DJI Air 3) &amp; photographer (<span class="c-tan">@shotsbybinotto</span>).</div>
+    `,
+    cliExperience: `
+      <div class="cli-item-block"><span class="c-cos">[Aug 2020 — May 2026]</span> <strong>Support Analyst II</strong> @ <span class="c-cos">Dimensa / TOTVS</span><br><span class="c-muted">Mission-critical B2B insurance brokerage platforms (Quiver Plus, MAX, IN, Virtual), Multicálculo, SQL production diagnostics, ERP Go-Live &amp; ITSM/ITIL governance.</span></div>
+      <div class="cli-item-block"><span class="c-sin">[Jul 2019 — Oct 2019]</span> <strong>Junior Systems Developer</strong> @ <span class="c-cos">Minhas Audiências</span><br><span class="c-muted">Full-stack legal SaaS development with Node.js, AngularJS, MongoDB, and RESTful APIs.</span></div>
+      <div class="cli-item-block"><span class="c-tan">[Sep 2018 — Apr 2019]</span> <strong>Junior Technical Support Analyst</strong> @ <span class="c-cos">Medcloud</span><br><span class="c-muted">PACS deployment support, DICOM &amp; LAN workflow troubleshooting, N1/N2 cloud SaaS triage, and user onboarding.</span></div>
+      <div class="cli-item-block"><span class="c-gold">[Apr 2018 — Sep 2018]</span> <strong>Junior IT Support</strong> @ <span class="c-cos">Grupo Marista</span><br><span class="c-muted">LAN/WAN infrastructure, access policies, and enterprise workstation support.</span></div>
+      <div class="cli-item-block"><span class="c-sin">[Feb 2016 — Dec 2017]</span> <strong>IT Support Assistant (Intern)</strong> @ <span class="c-cos">Continental</span><br><span class="c-muted">Manufacturing plant &amp; corporate IT support, industrial data collectors, global compliance, and social computer donation initiatives.</span></div>
+      <div class="cli-item-block"><span class="c-cos">[Jan 2015 — Dec 2015]</span> <strong>IT Support Assistant (Intern)</strong> @ <span class="c-cos">Prefeitura Municipal de Carambeí</span><br><span class="c-muted">Public management systems, routers/switches, and backup routines.</span></div>
+    `,
+    cliStack: `
+      <div><span class="c-sin">Data &amp; BI:</span> SQL, PostgreSQL, NoSQL, MongoDB, Power BI, Advanced Excel</div>
+      <div><span class="c-cos">BPM, Governance &amp; ERP:</span> As-Is / To-Be Process Modeling, Process Optimization, ITSM / ITIL, SLA / KPI Management, SAP MM</div>
+      <div><span class="c-gold">Infrastructure &amp; Networks:</span> Windows &amp; Linux Administration, Server Virtualization, Network Security, IoT, TCP/IP &amp; Cloud</div>
+      <div><span class="c-tan">Web &amp; Programming:</span> JavaScript, Python, Node.js, Angular, React, REST APIs</div>
+    `,
+    cliEducation: `
+      <div class="cli-item-block"><span class="c-cos">[2022 – Present | In Progress]</span> <strong>B.Tech in Management Processes</strong><br><span class="c-muted">Focus: Business Analytical Intelligence, Process Modeling &amp; Optimization, Governance &amp; Compliance.</span></div>
+      <div class="cli-item-block"><span class="c-sin">[2022 – 2024 | Completed]</span> <strong>Postgraduate Specialization in Computer Networks</strong><br><span class="c-muted">Focus: Corporate Network Architecture, Security, Protocols &amp; High-Availability IT Infrastructure.</span></div>
+      <div class="cli-item-block"><span class="c-sin">[2015 – 2017 | Completed]</span> <strong>B.Tech in Systems Analysis &amp; Development</strong><br><span class="c-muted">Focus: Software Engineering, Web Systems Architecture, SQL Databases &amp; Information Security.</span></div>
+      <div class="cli-item-block"><span class="c-gold">[Certifications &amp; Languages]</span> English Language Studies (CCAA — In Progress) • Excellence in Customer Service (V2 Consulting, 02/2021)</div>
+    `,
+    cliMicroProjects: `
+      <div class="cli-item-block"><span class="c-cos">1. DICOM Gateway Simulation Architecture</span> — Containerized medical imaging gateway with pydicom, DCMTK storescu/storescp, and Orthanc PACS.<br>Repo: <a href="https://github.com/binootto/DICOM-GATEWAY-SIMULATION-ARCHITECTURE-WSL2" target="_blank" rel="noopener noreferrer">https://github.com/binootto/DICOM-GATEWAY-SIMULATION-ARCHITECTURE-WSL2</a></div>
+      <div class="cli-item-block"><span class="c-sin">2. GLB Asset Inspector</span> — Lightweight browser viewer for 3D GLB models.<br>Repo: <a href="https://github.com/binootto/glbviewer3d" target="_blank" rel="noopener noreferrer">https://github.com/binootto/glbviewer3d</a> • Demo: <a href="https://binootto.github.io/glbviewer3d/" target="_blank" rel="noopener noreferrer">https://binootto.github.io/glbviewer3d/</a></div>
+      <div class="cli-item-block"><span class="c-cos">3. Interactive CLI Portfolio</span> — Terminal mode with navigation, history, and mini Python prompt.<br>Repo: <a href="https://github.com/binootto/binootto.github.io" target="_blank" rel="noopener noreferrer">https://github.com/binootto/binootto.github.io</a> • App: <a href="https://binootto.github.io/" target="_blank" rel="noopener noreferrer">https://binootto.github.io/</a></div>
+      <div class="cli-item-block"><span class="c-tan">4. Ibitiraquire 3D Terrain &amp; Trail Lab</span> — Interactive 3D terrain and trail stages viewer.<br>Demo: <a href="https://binootto.github.io/ibitiraquire-3d-viewer/" target="_blank" rel="noopener noreferrer">https://binootto.github.io/ibitiraquire-3d-viewer/</a></div>
+      <div class="cli-item-block"><span class="c-sin">5. MacCleanOrganizer</span> — Python desktop file organizer with a dark macOS Terminal-inspired UI (CustomTkinter), root-only scan, extension sorting, overwrite protection, and safe undo.<br>Repo: <a href="https://github.com/binootto/MacCleanOrganizer" target="_blank" rel="noopener noreferrer">https://github.com/binootto/MacCleanOrganizer</a> • Site: <a href="https://binootto.github.io/MacCleanOrganizer/" target="_blank" rel="noopener noreferrer">https://binootto.github.io/MacCleanOrganizer/</a></div>
+      <div class="cli-item-block"><span class="c-cos">6. Web Scraper Binotto</span> — Scraper and local app (e.g. 127.0.0.1:8000 in WSL2) with Python (.venv, pip), FastAPI, Uvicorn, Pydantic, async httpx, Playwright, BeautifulSoup4 with lxml, CSV/XLSX/HTML exports, and Jinja2.<br>Repo: <a href="https://github.com/binootto/webscrapperbinotto" target="_blank" rel="noopener noreferrer">https://github.com/binootto/webscrapperbinotto</a> • Site: <a href="https://binootto.github.io/webscrapperbinotto/" target="_blank" rel="noopener noreferrer">https://binootto.github.io/webscrapperbinotto/</a></div>
+    `,
+    cliPlayground: `
+      <div class="cli-item-block"><span class="c-cos">1. Masmorra (Puzzle)</span> — Dungeon logic puzzle built for the browser.<br>Launch: <a href="https://binootto.github.io/masmorra/" target="_blank" rel="noopener noreferrer">https://binootto.github.io/masmorra/</a></div>
+      <div class="cli-item-block"><span class="c-sin">2. Pico Paraná (Adventure)</span> — Climb the highest peak in Southern Brazil.<br>Launch: <a href="https://binootto.github.io/ibitiraquire-3d-viewer/" target="_blank" rel="noopener noreferrer">https://binootto.github.io/ibitiraquire-3d-viewer/</a></div>
+      <div class="cli-item-block"><span class="c-cos">3. Guardiã das Araucárias (Ecological Game)</span> — Adventure in Paraná's araucaria pine forests.<br>Launch: <a href="https://binootto.github.io/guardia-das-araucarias/" target="_blank" rel="noopener noreferrer">https://binootto.github.io/guardia-das-araucarias/</a></div>
+      <div class="cli-item-block"><span class="c-tan">4. Assistente Mágico 3D (WebGL)</span> — Interactive 3D arcane grimoire &amp; assistant.<br>Launch: <a href="https://binootto.github.io/assistente-magico-3d/" target="_blank" rel="noopener noreferrer">https://binootto.github.io/assistente-magico-3d/</a></div>
+      <div class="cli-item-block"><span class="c-sin">5. Ibitiraquire 3D Viewer (WebGL)</span> — 3D mountain terrain elevation explorer.<br>Launch: <a href="https://binootto.github.io/ibitiraquire-3d/" target="_blank" rel="noopener noreferrer">https://binootto.github.io/ibitiraquire-3d/</a></div>
+      <div class="cli-item-block"><span class="c-gold">6. Radar de Frequência (Signal Lab)</span> — Real-time harmonic waveform &amp; audio analyzer.<br>Launch: <a href="https://binootto.github.io/radar-frequencia/" target="_blank" rel="noopener noreferrer">https://binootto.github.io/radar-frequencia/</a></div>
+    `,
+    cliContact: `
+      <div>• <span class="c-cos">Phone / WhatsApp:</span> <a href="https://web.whatsapp.com/send?phone=5542999095468" target="_blank" rel="noopener noreferrer">+55 (42) 99909-5468</a></div>
+      <div>• <span class="c-sin">LinkedIn:</span> <a href="https://www.linkedin.com/in/matheus-binotto-b944622ba/" target="_blank" rel="noopener noreferrer">linkedin.com/in/matheus-binotto-b944622ba</a></div>
+      <div>• <span class="c-sin">GitHub:</span> <a href="https://github.com/Binotto" target="_blank" rel="noopener noreferrer">github.com/Binotto</a></div>
+      <div>• <span class="c-tan">Gaming &amp; Gameplays (YouTube):</span> <a href="https://www.youtube.com/@binottera" target="_blank" rel="noopener noreferrer">youtube.com/@binottera</a></div>
+      <div>• <span class="c-tan">Photography &amp; Drone:</span> <a href="https://www.instagram.com/shotsbybinotto/" target="_blank" rel="noopener noreferrer">@shotsbybinotto</a></div>
+    `,
+    cliSudoHire: `
+      <div><span class="c-cos">[sudo] password for recruiter: ********</span></div>
+      <div><span class="c-sin">✔ Permission granted!</span> Initializing hiring protocol for <span class="c-gold">Luiz Matheus Binotto</span>...</div>
+      <div style="margin-top:4px;">• Analytical mindset + 10+ years across Healthcare SaaS, B2B FinTech/Insurance &amp; IT Infrastructure: <span class="c-cos">VERIFIED</span></div>
+      <div>• Ready to optimize processes, query complex SQL, and ship resilient solutions: <span class="c-cos">CONFIRMED</span></div>
+      <div style="margin-top:6px;">Direct channels unlocked → <a href="https://web.whatsapp.com/send?phone=5542999095468" target="_blank" rel="noopener noreferrer">WhatsApp Web (+55 42 99909-5468)</a> • <a href="https://www.linkedin.com/in/matheus-binotto-b944622ba/" target="_blank" rel="noopener noreferrer">LinkedIn Profile</a> • <a href="https://github.com/Binotto" target="_blank" rel="noopener noreferrer">GitHub</a></div>
+    `,
+    cliCoffee: `
+      <div class="cli-ascii">      (  )   (   )  )
+       ) (   )  (  (
+       ( )  (    ) )
+       _____________
+      &lt;_____________&gt; ___
+      |             |/ _ \\
+      |   COFFEE    | | | |
+      |    200 OK   |_| |_|
+      |             |\\___/
+      \\_____________/</div>
+      <div><span class="c-gold">System Status:</span> Turning caffeine into clean SQL queries, As-Is/To-Be workflows, and resilient web apps since 2015. ☕⚡</div>
+    `,
+    cliMatrixOn: `<span class="c-cos">Wake up, Neo...</span> Matrix theme enabled. Type <span class="c-cos">matrix</span> again to restore standard theme.`,
+    cliMatrixOff: `<span class="c-sin">Disconnected from the Matrix.</span> Standard cyberpunk glass theme restored.`,
+    cliPythonBanner: `<span class="c-gold">Python 3.12.0 (Browser Sandbox REPL)</span> — Try math expressions like <span class="c-cos">2 + 2</span>, <span class="c-cos">8 * (4 + 3)</span>, or <span class="c-cos">print("Hello!")</span>. Type <span class="c-tan">exit()</span> to return.`,
+    cliPythonExit: `<span class="c-muted">Exited Python interactive console.</span>`,
+    cliRmRfAlert: `<span class="c-tan">⚠️ CRITICAL ALERT: Deleting system files...</span>`,
+    cliRmRfJoke: `Oops... Just kidding! 😉 Rebuilding structure...`,
+    cliRmRfRestored: `<span class="c-cos">[✔] System 100% restored!</span>`,
+    cliGotoUsage: `Usage: <span class="c-cos">goto &lt;section&gt;</span> — Available sections: <span class="c-sin">home</span>, <span class="c-sin">experience</span>, <span class="c-sin">stack</span>, <span class="c-sin">playground</span>, <span class="c-sin">contact</span>.`,
+    cliGotoSuccess: (sec: string) => `Navigating to <span class="c-cos">${sec}</span>...`,
+    cliNotFound: (cmd: string) => `Command not found: <span class="c-tan">${cmd}</span>. Type <span class="c-cos">help</span> to see available commands.`,
+  },
+  pt: {
+    resumePill: 'Currículo Interativo',
+    navHome: 'Início',
+    navExperience: 'Experiência',
+    navStack: 'Stack & Formação',
+    navPlayground: 'Jogos',
+    navContact: 'Contato',
+    heroLocation: 'Luiz Matheus Binotto • Ponta Grossa, PR, Brasil',
+    heroLine1: 'Você agora está,',
+    heroLine2: 'curioso.',
+    heroLine3: 'sinta-se à vontade para continuar',
+    btnExploreText: 'Explorar Experiência',
+    btnStackText: 'Stack & Formação',
+    btnCliText: 'Terminal',
+    expTag: '01 // Linha do Tempo Profissional',
+    experienceHeading: 'Experiência Profissional',
+    expSubtitle:
+      'Trajetória completa abrangendo ecossistemas conectados de saúde em nuvem (Medcloud), plataformas financeiras e de corretagem de seguros B2B (Quiver / Dimensa TOTVS), mapeamento de processos As-Is/To-Be, desenvolvimento web full-stack e operações de TI industrial.',
+    stackTag: '02 // Competências & Formação',
+    stackHeading: 'Stack & Educação',
+    stackSubtitle:
+      'Formação acadêmica multidisciplinar em Análise e Desenvolvimento de Sistemas, Processos Gerenciais e Redes de Computadores aliada a dados, governança e desenvolvimento.',
+    microTag: '02b // Entregas Rápidas & Utilitários',
+    microHeading: 'Projetos & Estudos de Caso',
+    microSubtitle:
+      'Ferramentas enxutas, Desktop Apps, visualizadores 3D/2D e aplicações leves no navegador focadas em prototipagem ágil e utilidade prática.',
+    playgroundTag: '03 // Experimentos & Jogos Interativos',
+    playgroundHeading: 'Jogos & Experimentos',
+    playgroundSubtitle:
+      'Minijogos de navegador, experiências 3D em WebGL, puzzles e analisadores interativos hospedados no GitHub Pages.',
+    contactTag: '04 // Canais Diretos',
+    contactHeading: 'Contato & Conexões',
+    contactSubtitle:
+      'Residente em Ponta Grossa, PR, Brasil — Dupla Cidadania (Alemã / Europeia e Brasileira). Aberto a oportunidades em Análise de Sistemas, Otimização de Processos, Governança de TI e Produção Visual Criativa.',
+    pauseLabel: 'Pausar',
+    playLabel: 'Iniciar',
+    focusLabel: 'Foco Fundo',
+    toastPhone: 'Telefone copiado para a área de transferência: ',
+    toastWhatsapp: 'Abrindo WhatsApp Web (+55 42 99909-5468)...',
+    toastVcf: 'Arquivo Luiz_Matheus_Binotto.vcf baixado',
+    toastFocus: 'Modo Foco ativo — arraste o ponto no círculo trigonométrico',
+    toastAlien: '🛸 Feixe ativado — abrindo Contato!',
+    toastJupiter: '🪐💥 JÚPITER ESTILHAÇADO!',
+    toastBigBang: '💥 SINGULARIDADE 25.0x ATINGIDA — BIG BANG!',
+    experiences: [
+{
+        title: 'Analista de Suporte Técnico Pleno',
+        period: 'Ago 2020 — Mai 2026',
+        company: 'Dimensa / TOTVS • Remoto (São Paulo, SP)',
+        accent: 'var(--accent-cos)',
+        highlight: true,
+        periodStyle: {
+          color: 'var(--accent-cos)',
+          background: 'rgba(0, 255, 136, 0.12)',
+          borderColor: 'rgba(0, 255, 136, 0.3)',
+        },
+        bullets: [
+          <>Suporte técnico e consultivo especializado para plataformas B2B financeiras e de seguros de missão crítica (N1/N2), com domínio funcional e técnico nos ecossistemas <strong>Quiver Plus</strong>, <strong>Quiver MAX</strong>, <strong>Quiver IN</strong> e <strong>Quiver Virtual</strong>.</>,
+          <>Diagnóstico e estabilização dos fluxos operacionais de corretagem — ciclo de apólices e propostas, processamento automatizado de arquivos de seguradoras (<em>baixa automática</em>), conciliação e repasse de comissões, sinistros, CRM, portais digitais e integrações de <em>Multicálculo</em> — reduzindo retrabalho operacional.</>,
+          <>Condução de mapeamento de processos <strong>As-Is / To-Be</strong>, levantamento de requisitos e eliminação de gargalos para alinhar regras do sistema à operação das corretoras.</>,
+          <>Desenvolvimento de queries complexas em <strong>SQL</strong> para isolar falhas em produção, auditar regras de negócio e comissionamento, gerar relatórios operacionais e executar saneamento seguro de dados.</>,
+          <>Condução de marcos de implantação e operação assistida em <em>Go-Live</em>, assegurando estabilidade pós-virada e capacitando usuários dos sistemas e usuários-chave nas rotinas diárias.</>,
+          <>Estruturação de documentação técnica, playbooks, dicionários de dados e base de conhecimento sob governança <strong>ITSM / ITIL</strong> para agilizar diagnósticos e cumprimento de SLAs.</>,
+        ],
+        tags: [
+          'Quiver Plus / MAX / IN / Virtual',
+          'Corretagem de Seguros & Multicálculo',
+          'Mapeamento As-Is / To-Be',
+          'Diagnóstico SQL em Produção',
+          'Go-Live ERP & Treinamento',
+          'Governança ITSM / ITIL',
+        ],
+      },
+{
+        title: 'Desenvolvedor de Sistemas Júnior',
+        period: 'Jul 2019 — Out 2019',
+        company: 'Minhas Audiências • Ponta Grossa, PR',
+        accent: 'var(--accent-sin)',
+        highlight: false,
+        periodStyle: {},
+        bullets: [
+          <>Desenvolvimento full-stack de novas funcionalidades e correção de incidentes em plataforma web SaaS jurídica utilizando <strong>Node.js</strong> no back-end e <strong>AngularJS</strong> no front-end.</>,
+          <>Modelagem de documentos, otimização de consultas e manutenção da integridade e consistência de dados em coleções <strong>MongoDB</strong> (NoSQL).</>,
+          <>Construção, integração e manutenção de <strong>APIs RESTful</strong>, conduzindo entregas e diagnósticos ponta a ponta entre os ambientes de homologação e produção.</>,
+        ],
+        tags: ['Node.js', 'AngularJS', 'MongoDB', 'APIs REST'],
+      },
+{
+        title: 'Analista de Suporte Técnico Júnior',
+        period: 'Set 2018 — Abr 2019',
+        company: 'Medcloud • Ponta Grossa, PR',
+        accent: 'var(--accent-tan)',
+        highlight: false,
+        periodStyle: {
+          color: 'var(--accent-tan)',
+          background: 'rgba(255, 0, 127, 0.1)',
+          borderColor: 'rgba(255, 0, 127, 0.25)',
+        },
+        bullets: [
+          <>Apoio à <strong>implantação de sistemas PACS</strong> e à estruturação/diagnóstico de <strong>fluxos DICOM em redes locais (LAN)</strong>, incluindo configuração de <em>AE Title</em>, portas/IP, testes de comunicação entre modalidades diagnósticas e servidores PACS e redução de falhas no envio de imagens.</>,
+          <>Suporte técnico SaaS em nuvem e <strong>triagem de incidentes N1/N2</strong> para clínicas e hospitais em ambientes de alta disponibilidade.</>,
+          <>Investigação de falhas de conectividade, inconsistências cadastrais e monitoramento de integrações web para evitar interrupções no fluxo clínico e operacional.</>,
+          <>Condução de onboarding e treinamentos práticos para usuários dos sistemas, promovendo adoção fluida e redução de chamados recorrentes.</>,
+        ],
+        tags: ['Implantação PACS', 'Fluxos DICOM & Rede Local', 'SaaS Cloud & Triagem N1/N2', 'Treinamento de Usuários'],
+      },
+{
+        title: 'Suporte de TI Júnior',
+        period: 'Abr 2018 — Set 2018',
+        company: 'Grupo Marista • Ponta Grossa, PR',
+        accent: 'var(--accent-gold)',
+        highlight: false,
+        periodStyle: {
+          color: 'var(--accent-gold)',
+          background: 'rgba(255, 209, 102, 0.1)',
+          borderColor: 'rgba(255, 209, 102, 0.26)',
+        },
+        bullets: [
+          <>Manutenção preventiva e corretiva em infraestrutura de TI, redes locais e remotas (<strong>LAN/WAN</strong>), servidores e ativos de rede para garantir continuidade operacional.</>,
+          <>Administração de contas de usuários, permissões de diretório e políticas de controle de acesso em conformidade com normas institucionais de segurança da informação.</>,
+          <>Atendimento técnico N1/N2 de hardware, estações de trabalho e softwares corporativos nos setores acadêmicos e administrativos, com padronização de máquinas e controle de ativos.</>,
+          <>Apoio <strong>administrativo, logístico e técnico na organização de eventos e festividades estudantis</strong>, atuando na preparação de infraestrutura, conectividade, recursos audiovisuais e suporte operacional presencial.</>,
+        ],
+        tags: ['Redes LAN / WAN', 'Gestão de Acessos', 'Ciclo de Vida de Ativos', 'Operações & Eventos Institucionais'],
+      },
+{
+        title: 'Assistente de Suporte de TI (Estágio)',
+        period: 'Fev 2016 — Dez 2017',
+        company: 'Continental • Ponta Grossa, PR',
+        accent: 'var(--accent-sin)',
+        highlight: false,
+        periodStyle: {},
+        bullets: [
+          <>Suporte técnico N1/N2 para operações industriais de fábrica e escritórios corporativos, abrangendo desktops, notebooks, coletores de dados industriais e imagens de SO.</>,
+          <>Apoio no monitoramento de rede de chão de fábrica, cabeamento estruturado e conectividade de terminais sob rigorosa governança global e auditoria de TI.</>,
+          <>Criação e estruturação de <strong>projetos sociais para doação de computadores</strong>, conduzindo triagem de hardware, sanitização segura de dados, preparação de imagens de SO e destinação de equipamentos a instituições da comunidade.</>,
+        ],
+        tags: ['Suporte Industrial & Corporativo', 'Redes & Cabeamento', 'Compliance & Auditoria Global', 'Projetos Sociais & Inclusão Digital'],
+      },
+{
+        title: 'Assistente de Suporte de TI (Estágio)',
+        period: 'Jan 2015 — Dez 2015',
+        company: 'Prefeitura Municipal de Carambeí • Carambeí, PR',
+        accent: 'var(--accent-cos)',
+        highlight: false,
+        periodStyle: {
+          color: 'var(--accent-cos)',
+          background: 'rgba(0, 255, 136, 0.1)',
+          borderColor: 'rgba(0, 255, 136, 0.25)',
+        },
+        bullets: [
+          <>Suporte a sistemas integrados de gestão pública, infraestrutura de rede local (roteadores, switches e cabeamento estruturado), controle de permissões e rotinas diárias de backup para garantir continuidade e integridade dos dados.</>,
+          <>Atendimento técnico N1/N2 de hardware, sistemas operacionais e ferramentas de produtividade para servidores públicos de diversas secretarias.</>,
+        ],
+        tags: ['Sistemas de Gestão Pública', 'Roteadores & Switches', 'Rotinas de Backup & Acesso'],
+      }
+    ],
+    stackSection: {
+      skillsTitle: 'Stack Técnica & Habilidades',
+      skillsBadge: 'Competências',
+      skillGroups: [
+        {
+          label: 'Dados, Bancos de Dados & Business Intelligence',
+          chips: ['SQL', 'PostgreSQL', 'NoSQL', 'MongoDB', 'Power BI', 'Excel Avançado'],
+        },
+        {
+          label: 'Gestão de Processos (BPM), Governança & ERP',
+          chips: ['Modelagem As-Is / To-Be', 'Otimização de Processos', 'ITSM / ITIL', 'Gestão de SLA / KPI', 'SAP MM'],
+        },
+        {
+          label: 'Infraestrutura, Redes & Desenvolvimento Web',
+          chips: [
+            'Administração de Redes Windows & Linux',
+            'Virtualização de Servidores',
+            'Segurança em Redes',
+            'Internet das Coisas (IoT)',
+            'TCP/IP & Infraestrutura Cloud',
+            'JavaScript',
+            'Python',
+            'Node.js',
+            'Angular',
+            'React',
+            'APIs REST',
+          ],
+        },
+      ],
+      eduTitle: 'Formação Acadêmica',
+      eduBadge: 'Graduações & Pós',
+      degrees: [
+        {
+          degree: 'Graduação em Processos Gerenciais',
+          period: '2022 – Presente',
+          status: 'Em Andamento',
+          ongoing: true,
+          focusLabel: 'Foco Acadêmico:',
+          focusText: 'Inteligência Analítica em Negócios, Modelagem e Otimização de Processos, Governança e Compliance.',
+          highlightLabel: 'Destaque:',
+          highlightText: 'Aplicação prática em Análise de Dados para tomada de decisão e melhoria de performance operacional.',
+        },
+        {
+          degree: 'Especialização em Redes de Computadores',
+          period: '2022 – 2024',
+          status: 'Concluído',
+          ongoing: false,
+          focusLabel: 'Foco Acadêmico:',
+          focusText: 'Arquitetura de Redes Corporativas, Segurança de Redes, Protocolos de Comunicação e Gerenciamento de Infraestrutura de TI.',
+          highlightLabel: 'Destaque:',
+          highlightText: 'Diagnóstico profundo de conectividade, análise de protocolos, mitigação de falhas de rede e garantia de disponibilidade de sistemas em ambientes de alta criticidade.',
+        },
+        {
+          degree: 'Graduação em Análise e Desenvolvimento de Sistemas',
+          period: '2015 – 2017',
+          status: 'Concluído',
+          ongoing: false,
+          focusLabel: 'Foco Acadêmico:',
+          focusText: 'Engenharia de Software, Arquitetura de Sistemas Web, Banco de Dados (SQL) e Segurança da Informação.',
+          highlightLabel: 'Destaque:',
+          highlightText: 'Diagnóstico de falhas em sistemas complexos, integração de aplicações e lógica de programação voltada para ambientes em nuvem e internet.',
+        },
+      ],
+      addTitle: 'Educação Adicional',
+      addBadge: 'Certificações',
+      additional: [
+        {
+          title: 'Estudante de Inglês',
+          meta: 'CCAA • Paraná, Brasil',
+          status: 'Em Andamento',
+          ongoing: true,
+        },
+        {
+          title: 'Certificado — Excelência no Atendimento ao Cliente',
+          meta: '02/2021 • V2 Consulting',
+          status: 'Certificado',
+          ongoing: false,
+        },
+      ],
+    },
+    microProjects: [
+      {
+        title: 'Arquitetura de Simulação de Gateway DICOM',
+        badge: 'DICOM / PACS / DOCKER',
+        summary: 'Simulação conteinerizada de gateway de imagem médica no Linux/WSL2 com Docker, Docker Compose, Python (pydicom), DCMTK (storescu/storescp) e Orthanc PACS.',
+        stack: ['Docker', 'Python / pydicom', 'DCMTK & Orthanc', 'WSL2'],
+        url: 'https://github.com/binootto/DICOM-GATEWAY-SIMULATION-ARCHITECTURE-WSL2',
+        cta: 'Ver Repositório',
+        siteUrl: 'https://binootto.github.io/DICOM-GATEWAY-SIMULATION-ARCHITECTURE/',
+        siteCta: 'Abrir Site',
+        variant: '',
+      },
+      {
+        title: 'Inspetor de Modelos GLB',
+        badge: 'THREE.JS / GLTF',
+        summary: 'Visualizador 3D no navegador para carregar, orbitar e iluminar modelos GLTF/GLB com Three.js e WebGL, publicado no GitHub Pages.',
+        stack: ['Three.js', 'WebGL / GLB', 'TypeScript', 'GitHub Pages'],
+        url: 'https://github.com/binootto/glbviewer3d',
+        cta: 'Ver Repositório',
+        siteUrl: 'https://binootto.github.io/glbviewer3d/',
+        siteCta: 'Abrir Projeto',
+        variant: 'green',
+      },
+      {
+        title: 'Portfólio em Terminal Interativo',
+        badge: 'TERMINAL / CLI',
+        summary: 'Terminal escuro estilo macOS feito com React, TypeScript, HTML5 e CSS3, com atalhos (setas, Tab, Esc), navegação de seções e mini-interpretador Python.',
+        stack: ['React', 'TypeScript', 'HTML5 / CSS3', 'Mini-Python'],
+        url: 'https://github.com/binootto/binootto.github.io',
+        cta: 'Ver Repositório',
+        siteUrl: 'https://binootto.github.io/',
+        siteCta: 'Abrir App',
+        variant: 'magenta',
+      },
+      {
+        title: 'Terreno 3D & Trilhas de Ibitiraquire',
+        badge: '3D / STL / WEB',
+        summary: 'Visualizador 3D das malhas STL e etapas do Pico Paraná e da Serra do Ibitiraquire com React, TypeScript, Three.js e WebGL no GitHub Pages.',
+        stack: ['React & TypeScript', 'Three.js / STL', 'Topografia 3D', 'GitHub Pages'],
+        url: 'https://binootto.github.io/ibitiraquire-3d-viewer/',
+        cta: 'Abrir Projeto',
+        siteUrl: 'https://raw.githubusercontent.com/binootto/ibitiraquire3d/main/ibitiraquire.stl',
+        siteCta: 'Baixar STL',
+        variant: '',
+      },
+      {
+        title: 'MacCleanOrganizer',
+        badge: 'PYTHON / DESKTOP UI',
+        summary: 'Organizador desktop escuro estilo Terminal do macOS em Python e CustomTkinter que varre a raiz, separa por extensão, evita sobrescrita e permite desfazer (undo).',
+        stack: ['Python', 'CustomTkinter', 'Sistema de Arquivos', 'Undo Seguro'],
+        url: 'https://github.com/binootto/MacCleanOrganizer',
+        cta: 'Ver Repositório',
+        siteUrl: 'https://binootto.github.io/MacCleanOrganizer/',
+        siteCta: 'Abrir Site',
+        variant: 'green',
+      },
+      {
+        title: 'Web Scraper Binotto',
+        badge: 'PYTHON / FASTAPI / PLAYWRIGHT',
+        summary: 'Coletor e app local (ex.: 127.0.0.1:8000 no WSL2) com Python (.venv, pip), FastAPI, Uvicorn, Pydantic, httpx assíncrono, Playwright (Chromium headless com bloqueio opcional de mídia), BeautifulSoup4 com lxml, exportação em CSV (UTF-8 com BOM), XLSX (openpyxl) e HTML bruto, HTML5, CSS3, JavaScript, Jinja2 e validação de URLs públicas.',
+        stack: ['Python / FastAPI', 'Playwright & httpx', 'BeautifulSoup4 / lxml', 'CSV / XLSX / Jinja2'],
+        url: 'https://github.com/binootto/webscrapperbinotto',
+        cta: 'Ver Repositório',
+        siteUrl: 'https://binootto.github.io/webscrapperbinotto/',
+        siteCta: 'Abrir Site',
+        variant: 'magenta',
+      },
+      {
+        title: 'Aplicação de Chat em Tempo Real',
+        badge: 'NODE.JS / WEBSOCKETS / FRONTEND',
+        summary: 'Chat em tempo real (commits de 13/05 a 01/06/2019; chat-app-master.zip, 20 entradas, ~133 KB) com backend em src/index.js, src/utils/users.js e src/utils/messages.js e frontend estático em public/ (index.html, chat.html, css/styles.css, css/styles.min.css, img/chat.png e js/chat.js) para salas, lista de usuários, timestamps, localização, estados de formulário/botão, rolagem automática e página index.html de documentação visual.',
+        stack: ['Node.js / WebSockets', 'JavaScript (src e public)', 'HTML5 / CSS3', 'GitHub Pages'],
+        url: 'https://github.com/Binotto/chat-app',
+        cta: 'Ver Repositório',
+        siteUrl: 'https://binootto.github.io/chat-app/',
+        siteCta: 'Abrir Site',
+        variant: '',
+      },
+      {
+        title: 'Task Manager API',
+        badge: 'NODE.JS / EXPRESS / REST API',
+        summary: 'API e app backend de tarefas multiusuário (primeiro commit em 27/04/2019; concentração até maio de 2019; ajustes no README.md em 2019 e 2021) separando app.js e index.js com pastas db, emails, middleware, models e routers, testes, fixtures e mock do SendGrid; ideal para fundamentos de CRUD backend e documentada no index.html e README.md.',
+        stack: ['Node.js / Express', 'REST API & Testes', 'db / models / routers', 'GitHub Pages'],
+        url: 'https://github.com/Binotto/task-manager-api',
+        cta: 'Ver Repositório',
+        siteUrl: 'https://binootto.github.io/taskmngapi/',
+        siteCta: 'Abrir Site',
+        variant: 'green',
+      },
+      {
+        title: 'Choices App',
+        badge: 'REACT / WEBPACK / EXPRESS',
+        summary: 'App legado de escolhas/decisões para estudo (16 a 31 de maio de 2019; 128 commits) com componentes React (Header, Action, Options, Option, AddOption, Footer), react-modal, persistência, SCSS/normalize.css, Babel/Webpack (mini-css-extract-plugin), servidor Node/Express, histórico no Heroku, protótipos ES6+/React e plano de modernização.',
+        stack: ['React & react-modal', 'SCSS & Webpack / Babel', 'Node.js / Express', 'GitHub Pages'],
+        url: 'https://github.com/Binotto/choices-app',
+        cta: 'Ver Repositório',
+        siteUrl: 'https://binootto.github.io/choicesapp/',
+        siteCta: 'Abrir Site',
+        variant: '',
+      },
+      {
+        title: 'Documento de Pré-Análise (Sustentação)',
+        badge: 'ESTUDO DE CASO / SUSTENTAÇÃO / DOCS',
+        summary: 'Documento de pré-análise utilizado no departamento de sustentação para estruturar triagem de chamados, investigação de causa raiz, escopo de impacto e passagem de bastão na resolução.',
+        stack: ['Sustentação', 'Pré-Análise', 'Operação de Suporte', 'Documentação'],
+        url: 'https://github.com/binootto/DocPreAnalise',
+        cta: 'Baixar Documento',
+        variant: 'green',
+      },
+      {
+        title: 'Steam Deals Monitor Bot — Interactive HUD',
+        badge: 'AUTOMAÇÃO / STEAM DEALS / HUD',
+        summary: 'Interface HUD interativa e painel de monitoramento para acompanhar promoções, descontos e alertas de jogos da Steam em estilo telemetria.',
+        stack: ['Steam Deals', 'Bot de Monitoramento', 'HUD Interativo', 'GitHub Pages'],
+        url: 'https://github.com/binootto/SteamDealsMonitorBotInteractiveHUD',
+        cta: 'Ver Repositório',
+        siteUrl: 'https://binootto.github.io/SteamDealsMonitorBotInteractiveHUD/',
+        siteCta: 'Abrir Site',
+        variant: 'magenta',
+      },
+    ],
+    playgroundItems: [
+      {
+        title: 'Assistente Magico 3d',
+        badge: 'WEBGL / THREE.JS',
+        desc: 'Assistente mágico 3D interativo com bloom, GSAP, física, áudio procedural e terminal integrado.',
+        url: 'https://binootto.github.io/bruxoarcano/',
+        cta: 'Abrir Jogo',
+        variant: '',
+      },
+      {
+        title: 'Ibitiraquire 3D Viewer',
+        badge: 'TERRENO 3D / STL',
+        desc: 'Visualizador topográfico 3D interativo e simulador de rotas e acampamento na Serra do Ibitiraquire.',
+        url: 'https://binootto.github.io/ibitiraquire-3d-viewer/',
+        cta: 'Abrir Visualizador',
+        variant: 'green',
+      },
+      {
+        title: 'Guardiã das araucárias',
+        badge: 'THREE.JS / JOGO',
+        desc: 'Jogo 3D low-poly de reflorestamento controlando uma Gralha-Azul para plantar e regar araucárias.',
+        url: 'https://binootto.github.io/gralhaazul/',
+        cta: 'Abrir Jogo',
+        variant: 'magenta',
+      },
+      {
+        title: 'Radar de Frequência',
+        badge: 'CANVAS / ÁUDIO',
+        desc: 'Mini-jogo interativo em HTML5 Canvas e Web Audio API desenvolvido como experimento criativo.',
+        url: 'https://binootto.github.io/thauane/',
+        cta: 'Abrir Jogo',
+        variant: '',
+      },
+      {
+        title: 'Masmorra',
+        badge: 'PUZZLE / JOGO',
+        desc: 'Jogo de puzzle de lógica em masmorra feito para navegador.',
+        url: 'https://binootto.github.io/masmorra/',
+        cta: 'Abrir Jogo',
+        variant: 'green',
+      },
+      {
+        title: 'Pico Paraná',
+        badge: 'EXPEDIÇÃO / CANVAS',
+        desc: 'Jogo de expedição escalando o ponto mais alto do Sul do Brasil.',
+        url: 'https://binootto.github.io/picoparana/',
+        cta: 'Abrir Jogo',
+        variant: 'magenta',
+      },
+    ],
+    contactCards: {
+      phoneTitle: 'Telefone & WhatsApp',
+      phoneSub: <>Contato direto para entrevistas, conversas técnicas e projetos: <strong>+55 (42) 99909-5468</strong>.</>,
+      whatsappCta: 'Conversar no WhatsApp Web',
+      copyPhoneCta: 'Copiar Telefone',
+      linkedinTitle: 'Perfil no LinkedIn',
+      linkedinSub: 'Conecte-se no LinkedIn para acompanhar recomendações, marcos de carreira e atualizações profissionais.',
+      linkedinCta: 'Abrir LinkedIn',
+      githubTitle: 'GitHub & Código',
+      githubSub: 'Explore repositórios, experimentos web, scripts de automação e protótipos interativos de interface.',
+      githubCta: 'Abrir GitHub',
+      photoTitle: 'Fotógrafo Profissional',
+      photoSub: <>Narrativa visual e produção multimídia abrangendo fotografia convencional, captura de ação com <strong>GoPro</strong> e cinematografia aérea certificada com <strong>DJI Air 3</strong> — incluindo color grading, enquadramento e pós-processamento.</>,
+      photoCta: 'Instagram @shotsbybinotto',
+      ytTitle: 'Canal de Gameplays no YouTube',
+      ytSub: <>Gameplays, partidas completas e melhores momentos dos jogos digitais que eu jogo — gravados, editados e compartilhados no canal <strong>@binottera</strong>.</>,
+      ytCta: 'YouTube @binottera',
+      vcfTitle: 'Cartão de Contato Digital',
+      vcfSub: <>Baixe um arquivo <strong>.vcf (vCard)</strong> pronto para importar com telefone, localização, LinkedIn e resumo profissional.</>,
+      vcfCta: 'Baixar vCard (.vcf)',
+    },
+    cliWelcome: `Bem-vindo! Digite <span class="c-cos">help</span> e pressione <span class="c-gold">Enter</span> para explorar o currículo interativo de <span class="c-sin">Luiz Matheus Binotto</span>.<br><span class="c-muted">Dicas: <span class="c-gold">Tab</span> para autocompletar • <span class="c-gold">↑/↓</span> para histórico • <span class="c-gold">ESC</span> para fechar.</span>`,
+    cliHelp: `
+      <div><span class="c-gold">Comandos Principais:</span></div>
+      <div>• <span class="c-cos">help</span>             — Lista os comandos disponíveis</div>
+      <div>• <span class="c-cos">whoami</span>           — Resumo executivo e perfil profissional</div>
+      <div>• <span class="c-cos">experience</span>       — Trajetória profissional ( Dimensa/TOTVS, etc.)</div>
+      <div>• <span class="c-cos">stack</span>            — Stack técnica, bancos de dados, BPM, redes e dev</div>
+      <div>• <span class="c-cos">education</span>        — Formação acadêmica e certificações</div>
+      <div>• <span class="c-cos">microprojects</span>    — Ferramentas, visualizadores 3D e utilitários (DICOM, Ibitiraquire, MacCleanOrganizer)</div>
+      <div>• <span class="c-cos">playground</span>       — Jogos interativos e laboratórios 3D no navegador</div>
+      <div>• <span class="c-cos">contact</span>          — WhatsApp, LinkedIn, GitHub, Instagram e vCard</div>
+      <div>• <span class="c-cos">goto &lt;secao&gt;</span>     — Fecha o terminal e navega para <span class="c-sin">home</span>, <span class="c-sin">experience</span>, <span class="c-sin">stack</span>, <span class="c-sin">microprojects</span>, <span class="c-sin">playground</span> ou <span class="c-sin">contact</span></div>
+      <div>• <span class="c-cos">clear</span>            — Limpa o histórico visual do terminal</div>
+      <div>• <span class="c-cos">exit</span>             — Fecha a janela do terminal</div>
+      <div style="margin-top:6px;"><span class="c-muted">💡 Psst... mentes curiosas também encontram comandos secretos (experimente <span class="c-tan">coffee</span>, <span class="c-tan">matrix</span>, <span class="c-tan">python</span> ou <span class="c-tan">sudo hire-me</span>).</span></div>
+    `,
+    cliWhoami: `
+      <div><span class="c-sin">Luiz Matheus Binotto</span> <span class="c-muted">| Analista de Aplicações I &amp; Analista de Sistemas/Processos</span></div>
+      <div>Localização: <span class="c-gold">Ponta Grossa, PR, Brasil</span> • Dupla Cidadania (<span class="c-cos">Alemã / Europeia e Brasileira</span>)</div>
+      <div style="margin-top:4px;">Especialista em ecossistemas SaaS de saúde em nuvem (PEP/EHR, RIS, PACS, TISS/TUSS), plataformas B2B financeiras e de seguros (Quiver / Dimensa TOTVS), mapeamento e otimização de processos As-Is/To-Be, diagnósticos complexos em SQL, governança ITSM/ITIL e desenvolvimento web full-stack. Também atua como fotógrafo e cinegrafista aéreo certificado com DJI Air 3 (<span class="c-tan">@shotsbybinotto</span>).</div>
+    `,
+    cliExperience: `
+      <div class="cli-item-block"><span class="c-cos">[Ago 2020 — Mai 2026]</span> <strong>Analista de Suporte Técnico Pleno</strong> @ <span class="c-cos">Dimensa / TOTVS</span><br><span class="c-muted">Plataformas B2B de corretagem de seguros (Quiver Plus, MAX, IN, Virtual), Multicálculo, diagnósticos SQL em produção, Go-Live ERP e governança ITSM/ITIL.</span></div>
+      <div class="cli-item-block"><span class="c-sin">[Jul 2019 — Out 2019]</span> <strong>Desenvolvedor de Sistemas Júnior</strong> @ <span class="c-cos">Minhas Audiências</span><br><span class="c-muted">Desenvolvimento web full-stack em plataforma jurídica SaaS com Node.js, AngularJS, MongoDB e APIs REST.</span></div>
+      <div class="cli-item-block"><span class="c-tan">[Set 2018 — Abr 2019]</span> <strong>Analista de Suporte Técnico Júnior</strong> @ <span class="c-cos">Medcloud</span><br><span class="c-muted">Apoio à implantação PACS, fluxos DICOM em rede local (LAN), triagem SaaS cloud N1/N2 e treinamento de usuários.</span></div>
+      <div class="cli-item-block"><span class="c-gold">[Abr 2018 — Set 2018]</span> <strong>Suporte de TI Júnior</strong> @ <span class="c-cos">Grupo Marista</span><br><span class="c-muted">Infraestrutura LAN/WAN, políticas de acesso e suporte corporativo/acadêmico.</span></div>
+      <div class="cli-item-block"><span class="c-sin">[Fev 2016 — Dez 2017]</span> <strong>Assistente de Suporte de TI (Estágio)</strong> @ <span class="c-cos">Continental</span><br><span class="c-muted">Suporte industrial de fábrica e escritórios, coletores de dados, auditoria global de TI e projetos sociais de doação de computadores.</span></div>
+      <div class="cli-item-block"><span class="c-cos">[Jan 2015 — Dez 2015]</span> <strong>Assistente de Suporte de TI (Estágio)</strong> @ <span class="c-cos">Prefeitura Municipal de Carambeí</span><br><span class="c-muted">Sistemas de gestão pública, roteadores/switches e rotinas de backup.</span></div>
+    `,
+    cliStack: `
+      <div><span class="c-sin">Dados &amp; BI:</span> SQL, PostgreSQL, NoSQL, MongoDB, Power BI, Excel Avançado</div>
+      <div><span class="c-cos">BPM, Governança &amp; ERP:</span> Modelagem As-Is / To-Be, Otimização de Processos, ITSM / ITIL, Gestão de SLA / KPI, SAP MM</div>
+      <div><span class="c-gold">Infraestrutura &amp; Redes:</span> Administração Windows &amp; Linux, Virtualização, Segurança de Redes, IoT, TCP/IP &amp; Cloud</div>
+      <div><span class="c-tan">Web &amp; Programação:</span> JavaScript, Python, Node.js, Angular, React, APIs REST</div>
+    `,
+    cliEducation: `
+      <div class="cli-item-block"><span class="c-cos">[2022 – Presente | Em Andamento]</span> <strong>Graduação em Processos Gerenciais</strong><br><span class="c-muted">Foco: Inteligência Analítica em Negócios, Modelagem e Otimização de Processos, Governança e Compliance.</span></div>
+      <div class="cli-item-block"><span class="c-sin">[2022 – 2024 | Concluído]</span> <strong>Especialização em Redes de Computadores</strong><br><span class="c-muted">Foco: Arquitetura de Redes Corporativas, Segurança, Protocolos e Alta Disponibilidade.</span></div>
+      <div class="cli-item-block"><span class="c-sin">[2015 – 2017 | Concluído]</span> <strong>Graduação em Análise e Desenvolvimento de Sistemas</strong><br><span class="c-muted">Foco: Engenharia de Software, Arquitetura Web, Bancos de Dados SQL e Segurança da Informação.</span></div>
+      <div class="cli-item-block"><span class="c-gold">[Certificações &amp; Idiomas]</span> Inglês (CCAA — Em Andamento) • Excelência no Atendimento ao Cliente (V2 Consulting, 02/2021)</div>
+    `,
+    cliMicroProjects: `
+      <div class="cli-item-block"><span class="c-cos">1. Arquitetura de Simulação de Gateway DICOM</span> — Gateway de imagem médica conteinerizado com pydicom, DCMTK storescu/storescp e Orthanc PACS.<br>Repo: <a href="https://github.com/binootto/DICOM-GATEWAY-SIMULATION-ARCHITECTURE-WSL2" target="_blank" rel="noopener noreferrer">https://github.com/binootto/DICOM-GATEWAY-SIMULATION-ARCHITECTURE-WSL2</a></div>
+      <div class="cli-item-block"><span class="c-sin">2. Inspetor de Modelos GLB</span> — Visualizador web leve para modelos 3D em formato GLB.<br>Repo: <a href="https://github.com/binootto/glbviewer3d" target="_blank" rel="noopener noreferrer">https://github.com/binootto/glbviewer3d</a> • Abrir: <a href="https://binootto.github.io/glbviewer3d/" target="_blank" rel="noopener noreferrer">https://binootto.github.io/glbviewer3d/</a></div>
+      <div class="cli-item-block"><span class="c-cos">3. Portfólio em Terminal Interativo</span> — Modo CLI com navegação, histórico e mini-interpretador Python.<br>Repo: <a href="https://github.com/binootto/binootto.github.io" target="_blank" rel="noopener noreferrer">https://github.com/binootto/binootto.github.io</a> • Abrir: <a href="https://binootto.github.io/" target="_blank" rel="noopener noreferrer">https://binootto.github.io/</a></div>
+      <div class="cli-item-block"><span class="c-tan">4. Terreno 3D &amp; Trilhas de Ibitiraquire</span> — Visualizador interativo do relevo e trilhas de Ibitiraquire.<br>Abrir: <a href="https://binootto.github.io/ibitiraquire-3d-viewer/" target="_blank" rel="noopener noreferrer">https://binootto.github.io/ibitiraquire-3d-viewer/</a></div>
+      <div class="cli-item-block"><span class="c-sin">5. MacCleanOrganizer</span> — Organizador de arquivos desktop em Python com interface escura inspirada no Terminal do macOS (CustomTkinter), varredura da raiz, ordenação por extensão, prevenção de sobrescrita e desfazer (undo).<br>Repo: <a href="https://github.com/binootto/MacCleanOrganizer" target="_blank" rel="noopener noreferrer">https://github.com/binootto/MacCleanOrganizer</a> • Site: <a href="https://binootto.github.io/MacCleanOrganizer/" target="_blank" rel="noopener noreferrer">https://binootto.github.io/MacCleanOrganizer/</a></div>
+      <div class="cli-item-block"><span class="c-cos">6. Web Scraper Binotto</span> — Coletor e app local (ex.: 127.0.0.1:8000 no WSL2) com Python (.venv, pip), FastAPI, Uvicorn, Pydantic, httpx assíncrono, Playwright, BeautifulSoup4 com lxml, exportação CSV/XLSX/HTML e Jinja2.<br>Repo: <a href="https://github.com/binootto/webscrapperbinotto" target="_blank" rel="noopener noreferrer">https://github.com/binootto/webscrapperbinotto</a> • Site: <a href="https://binootto.github.io/webscrapperbinotto/" target="_blank" rel="noopener noreferrer">https://binootto.github.io/webscrapperbinotto/</a></div>
+    `,
+    cliPlayground: `
+      <div class="cli-item-block"><span class="c-cos">1. Masmorra (Puzzle)</span> — Puzzle de lógica em masmorra feito para navegador.<br>Jogar: <a href="https://binootto.github.io/masmorra/" target="_blank" rel="noopener noreferrer">https://binootto.github.io/masmorra/</a></div>
+      <div class="cli-item-block"><span class="c-sin">2. Pico Paraná (Aventura)</span> — Escale o ponto mais alto do Sul do Brasil.<br>Jogar: <a href="https://binootto.github.io/ibitiraquire-3d-viewer/" target="_blank" rel="noopener noreferrer">https://binootto.github.io/ibitiraquire-3d-viewer/</a></div>
+      <div class="cli-item-block"><span class="c-cos">3. Guardiã das Araucárias (Jogo Ecológico)</span> — Aventura ambiental nas florestas de araucárias do Paraná.<br>Jogar: <a href="https://binootto.github.io/guardia-das-araucarias/" target="_blank" rel="noopener noreferrer">https://binootto.github.io/guardia-das-araucarias/</a></div>
+      <div class="cli-item-block"><span class="c-tan">4. Assistente Mágico 3D (WebGL)</span> — Grimório arcano 3D interativo e assistente mágico.<br>Abrir: <a href="https://binootto.github.io/assistente-magico-3d/" target="_blank" rel="noopener noreferrer">https://binootto.github.io/assistente-magico-3d/</a></div>
+      <div class="cli-item-block"><span class="c-sin">5. Ibitiraquire 3D Viewer (WebGL)</span> — Explorador topográfico 3D da Serra do Ibitiraquire.<br>Abrir: <a href="https://binootto.github.io/ibitiraquire-3d/" target="_blank" rel="noopener noreferrer">https://binootto.github.io/ibitiraquire-3d/</a></div>
+      <div class="cli-item-block"><span class="c-gold">6. Radar de Frequência (Lab de Sinais)</span> — Analisador de ondas harmônicas e áudio em tempo real.<br>Abrir: <a href="https://binootto.github.io/radar-frequencia/" target="_blank" rel="noopener noreferrer">https://binootto.github.io/radar-frequencia/</a></div>
+    `,
+    cliContact: `
+      <div>• <span class="c-cos">Telefone / WhatsApp:</span> <a href="https://web.whatsapp.com/send?phone=5542999095468" target="_blank" rel="noopener noreferrer">+55 (42) 99909-5468</a></div>
+      <div>• <span class="c-sin">LinkedIn:</span> <a href="https://www.linkedin.com/in/matheus-binotto-b944622ba/" target="_blank" rel="noopener noreferrer">linkedin.com/in/matheus-binotto-b944622ba</a></div>
+      <div>• <span class="c-sin">GitHub:</span> <a href="https://github.com/Binotto" target="_blank" rel="noopener noreferrer">github.com/Binotto</a></div>
+      <div>• <span class="c-tan">Canal de Gameplays (YouTube):</span> <a href="https://www.youtube.com/@binottera" target="_blank" rel="noopener noreferrer">youtube.com/@binottera</a></div>
+      <div>• <span class="c-tan">Fotografia &amp; Drone:</span> <a href="https://www.instagram.com/shotsbybinotto/" target="_blank" rel="noopener noreferrer">@shotsbybinotto</a></div>
+    `,
+    cliSudoHire: `
+      <div><span class="c-cos">[sudo] senha para recrutador: ********</span></div>
+      <div><span class="c-sin">✔ Permissão concedida!</span> Iniciando protocolo de contratação para <span class="c-gold">Luiz Matheus Binotto</span>...</div>
+      <div style="margin-top:4px;">• Perfil analítico + 10+ anos em SaaS Saúde, FinTech/Seguros B2B e Infraestrutura de TI: <span class="c-cos">VERIFICADO</span></div>
+      <div>• Pronto para otimizar processos, investigar SQL complexo e entregar soluções robustas: <span class="c-cos">CONFIRMADO</span></div>
+      <div style="margin-top:6px;">Canais diretos liberados → <a href="https://web.whatsapp.com/send?phone=5542999095468" target="_blank" rel="noopener noreferrer">WhatsApp Web (+55 42 99909-5468)</a> • <a href="https://www.linkedin.com/in/matheus-binotto-b944622ba/" target="_blank" rel="noopener noreferrer">Perfil LinkedIn</a> • <a href="https://github.com/Binotto" target="_blank" rel="noopener noreferrer">GitHub</a></div>
+    `,
+    cliCoffee: `
+      <div class="cli-ascii">      (  )   (   )  )
+       ) (   )  (  (
+       ( )  (    ) )
+       _____________
+      &lt;_____________&gt; ___
+      |             |/ _ \\
+      |   COFFEE    | | | |
+      |    200 OK   |_| |_|
+      |             |\\___/
+      \\_____________/</div>
+      <div><span class="c-gold">Status do Sistema:</span> Transformando cafeína em queries SQL otimizadas, fluxos As-Is/To-Be e aplicações web desde 2015. ☕⚡</div>
+    `,
+    cliMatrixOn: `<span class="c-cos">Acorde, Neo...</span> Tema Matrix ativado. Digite <span class="c-cos">matrix</span> novamente para restaurar o visual padrão.`,
+    cliMatrixOff: `<span class="c-sin">Desconectado da Matrix.</span> Tema glassmorphism padrão restaurado.`,
+    cliPythonBanner: `<span class="c-gold">Python 3.12.0 (Console Interativo)</span> — Teste cálculos matemáticos como <span class="c-cos">2 + 2</span>, <span class="c-cos">8 * (4 + 3)</span> ou <span class="c-cos">print("Olá!")</span>. Digite <span class="c-tan">exit()</span> para sair.`,
+    cliPythonExit: `<span class="c-muted">Sessão do console Python encerrada.</span>`,
+    cliRmRfAlert: `<span class="c-tan">⚠️ ALERTA CRÍTICO: Excluindo arquivos do sistema...</span>`,
+    cliRmRfJoke: `Ops... Brincadeira! 😉 Reconstruindo estrutura...`,
+    cliRmRfRestored: `<span class="c-cos">[✔] Sistema 100% restaurado!</span>`,
+    cliGotoUsage: `Uso: <span class="c-cos">goto &lt;secao&gt;</span> — Seções disponíveis: <span class="c-sin">home</span>, <span class="c-sin">experience</span>, <span class="c-sin">stack</span>, <span class="c-sin">playground</span>, <span class="c-sin">contact</span>.`,
+    cliGotoSuccess: (sec: string) => `Navegando para <span class="c-cos">${sec}</span>...`,
+    cliNotFound: (cmd: string) => `Comando não encontrado: <span class="c-tan">${cmd}</span>. Digite <span class="c-cos">help</span> para ver os comandos disponíveis.`,
+  },
+  fr: {
+    resumePill: 'CV Interactif',
+    navHome: 'Accueil',
+    navExperience: 'Expérience',
+    navStack: 'Stack & Formation',
+    navPlayground: 'Playground',
+    navContact: 'Contact',
+    heroLocation: 'Luiz Matheus Binotto • Ponta Grossa, PR, Brésil',
+    heroLine1: 'Vous êtes maintenant,',
+    heroLine2: 'curieux.',
+    heroLine3: 'n’hésitez pas à continuer',
+    btnExploreText: 'Explorer l’Expérience',
+    btnStackText: 'Stack & Formation',
+    btnCliText: 'Terminal',
+    expTag: '01 // Parcours Professionnel',
+    experienceHeading: 'Expérience Professionnelle',
+    expSubtitle:
+      'Parcours complet couvrant les écosystèmes cloud de santé connectée (Medcloud), les plateformes B2B financières et de courtage d’assurance (Quiver / Dimensa TOTVS), l’analyse de processus métier As-Is/To-Be, le développement web full-stack et les opérations IT industrielles.',
+    stackTag: '02 // Compétences & Diplômes',
+    stackHeading: 'Stack & Formation',
+    stackSubtitle:
+      'Formation académique multidisciplinaire en Développement de Systèmes, Processus de Gestion et Réseaux Informatiques, alliée aux données, à la gouvernance et au développement full-stack.',
+    microTag: '02b // Builds Compacts & Utilitaires',
+    microHeading: 'Micro-Projets',
+    microSubtitle:
+      'Outils ciblés, Desktop Apps, visionneuses 3D/2D et applications légères sur navigateur conçues pour une itération rapide et concrète.',
+    playgroundTag: '03 // Expériences Interactives & Jeux',
+    playgroundHeading: 'Playground',
+    playgroundSubtitle:
+      'Mini-jeux sur navigateur, terrains 3D WebGL & laboratoires arcaniques et analyseurs de signaux interactifs hébergés sur GitHub Pages.',
+    contactTag: '04 // Canaux Directs',
+    contactHeading: 'Contact & Réseaux',
+    contactSubtitle:
+      'Basé à Ponta Grossa, PR, Brésil — Double Nationalité (Allemande / Européenne & Brésilienne). Ouvert aux opportunités en Analyse de Systèmes, Optimisation de Processus, Gouvernance IT et Production Visuelle Créative.',
+    pauseLabel: 'Pause',
+    playLabel: 'Lecture',
+    focusLabel: 'Focus Fond',
+    toastPhone: 'Téléphone copié dans le presse-papiers : ',
+    toastWhatsapp: 'Ouverture de WhatsApp Web (+55 42 99909-5468)...',
+    toastVcf: 'Luiz_Matheus_Binotto.vcf téléchargé',
+    toastFocus: 'Mode Focus actif — faites glisser le point sur le cercle trigonométrique',
+    toastAlien: '🛸 Rayon activé — ouverture de Contact !',
+    toastJupiter: '🪐💥 JUPITER PULVÉRISÉE !',
+    toastBigBang: '💥 SINGULARITÉ 25.0x ATTEINTE — BIG BANG !',
+    experiences: [
+{
+        title: 'Analyste Support II',
+        period: 'Août 2020 — Mai 2026',
+        company: 'Dimensa / TOTVS • Télétravail (São Paulo, SP)',
+        accent: 'var(--accent-cos)',
+        highlight: true,
+        periodStyle: {
+          color: 'var(--accent-cos)',
+          background: 'rgba(0, 255, 136, 0.12)',
+          borderColor: 'rgba(0, 255, 136, 0.3)',
+        },
+        bullets: [
+          <>Support technique et consultatif spécialisé sur des plateformes B2B critiques de finance et d’assurance aux niveaux N1/N2, avec une maîtrise fonctionnelle et technique des écosystèmes <strong>Quiver Plus</strong>, <strong>Quiver MAX</strong>, <strong>Quiver IN</strong> et <strong>Quiver Virtual</strong>.</>,
+          <>Diagnostic et stabilisation des flux de courtage sur <strong>Quiver Plus / MAX / IN / Virtual</strong> — cycle de vie des polices et propositions, traitement automatisé des fichiers assureurs (<em>baixa automática</em>), rapprochement des commissions, sinistres, CRM, portails courtiers et intégrations <em>Multicálculo</em> — réduisant le retraitement opérationnel.</>,
+          <>Réalisation de cartographies de processus métier <strong>As-Is / To-Be</strong>, recueil des besoins et élimination des goulots d’étranglement pour aligner le système sur les opérations des courtiers.</>,
+          <>Écriture de requêtes <strong>SQL</strong> complexes pour isoler les anomalies en production, auditer les règles métier et de commissions, produire des rapports opérationnels et assainir les données.</>,
+          <>Pilotage des jalons de déploiement et des opérations assistées de <em>Go-Live</em>, garantissant la stabilité après bascule et la formation des utilisateurs des systèmes et référents clés.</>,
+          <>Structuration des playbooks techniques, dictionnaires de données et articles de base de connaissances sous gouvernance <strong>ITSM / ITIL</strong> afin d’accélérer les diagnostics et le respect des SLA.</>,
+        ],
+        tags: [
+          'Quiver Plus / MAX / IN / Virtual',
+          'Courtage d’Assurance & Multicálculo',
+          'Cartographie As-Is / To-Be',
+          'Diagnostics SQL en Production',
+          'Go-Live ERP & Formation Utilisateurs',
+          'Gouvernance ITSM / ITIL',
+        ],
+      },
+{
+        title: 'Développeur Systèmes Junior',
+        period: 'Juil 2019 — Oct 2019',
+        company: 'Minhas Audiências • Ponta Grossa, PR',
+        accent: 'var(--accent-sin)',
+        highlight: false,
+        periodStyle: {},
+        bullets: [
+          <>Développement full-stack de nouvelles fonctionnalités et résolution d’incidents en production sur une plateforme web SaaS juridique avec <strong>Node.js</strong> côté back-end et <strong>AngularJS</strong> côté front-end.</>,
+          <>Modélisation des documents, optimisation des requêtes et maintien de l’intégrité des données au sein des collections <strong>MongoDB</strong> (NoSQL).</>,
+          <>Création, intégration et maintenance d’<strong>API RESTful</strong>, avec suivi complet des livraisons et diagnostics entre préproduction et production.</>,
+        ],
+        tags: ['Node.js', 'AngularJS', 'MongoDB', 'API REST'],
+      },
+{
+        title: 'Analyste Support Technique Junior',
+        period: 'Sep 2018 — Avr 2019',
+        company: 'Medcloud • Ponta Grossa, PR',
+        accent: 'var(--accent-tan)',
+        highlight: false,
+        periodStyle: {
+          color: 'var(--accent-tan)',
+          background: 'rgba(255, 0, 127, 0.1)',
+          borderColor: 'rgba(255, 0, 127, 0.25)',
+        },
+        bullets: [
+          <>Support au <strong>déploiement de systèmes PACS</strong> et structuration/diagnostic des <strong>flux DICOM sur réseaux locaux (LAN)</strong>, incluant <em>AE Title</em>, ports/IP, tests de communication entre modalités d’imagerie et serveurs PACS ainsi que la réduction des échecs de transfert.</>,
+          <>Support technique cloud SaaS et <strong>triage d’incidents N1/N2</strong> pour des cliniques et hôpitaux en environnement haute disponibilité.</>,
+          <>Investigation des problèmes de connectivité, incohérences d’enregistrement et surveillance des intégrations web afin d’éviter toute interruption de flux.</>,
+          <>Conduite de l’onboarding et de formations pratiques pour les utilisateurs afin d’assurer une adoption fluide et de réduire les tickets récurrents.</>,
+        ],
+        tags: ['Déploiement PACS', 'Flux DICOM & Réseau Local', 'Cloud SaaS & Triage N1/N2', 'Formation Utilisateurs'],
+      },
+{
+        title: 'Support IT Junior',
+        period: 'Avr 2018 — Sep 2018',
+        company: 'Grupo Marista • Ponta Grossa, PR',
+        accent: 'var(--accent-gold)',
+        highlight: false,
+        periodStyle: {
+          color: 'var(--accent-gold)',
+          background: 'rgba(255, 209, 102, 0.1)',
+          borderColor: 'rgba(255, 209, 102, 0.26)',
+        },
+        bullets: [
+          <>Maintenance préventive et corrective de l’infrastructure IT, des réseaux locaux et étendus (<strong>LAN/WAN</strong>), des serveurs et équipements réseau pour garantir la continuité de service.</>,
+          <>Administration des comptes utilisateurs, des droits d’accès et des politiques de sécurité conformément aux normes institutionnelles de sécurité de l’information.</>,
+          <>Support N1/N2 matériel, postes de travail et logiciels d’entreprise pour les départements académiques et administratifs, incluant la standardisation et le suivi des actifs.</>,
+          <>Appui <strong>administratif, logistique et technique lors d’événements et festivités étudiantes</strong>, assurant la mise en place des infrastructures réseau, des équipements audiovisuels et le suivi opérationnel sur site.</>,
+        ],
+        tags: ['Réseaux LAN / WAN', 'Gestion des Accès', 'Cycle de Vie des Actifs IT', 'Opérations & Événementiel'],
+      },
+{
+        title: 'Assistant Support IT (Stagiaire)',
+        period: 'Fév 2016 — Déc 2017',
+        company: 'Continental • Ponta Grossa, PR',
+        accent: 'var(--accent-sin)',
+        highlight: false,
+        periodStyle: {},
+        bullets: [
+          <>Support technique N1/N2 de première ligne pour les opérations d’usine et les bureaux corporatifs : postes fixes, ordinateurs portables, terminaux industriels et déploiement d’OS.</>,
+          <>Assistance à la surveillance réseau en atelier, au câblage structuré et à la connectivité des terminaux sous gouvernance IT mondiale, sécurité et conformité d’audit.</>,
+          <>Création et structuration de <strong>projets sociaux de don d’ordinateurs</strong>, incluant le reconditionnement matériel, l’effacement sécurisé des données, le déploiement d’OS et la mise à disposition pour des structures communautaires.</>,
+        ],
+        tags: ['Support Industriel & Corporatif', 'Réseaux & Câblage', 'Conformité & Audit Global', 'Projets Sociaux & Inclusion'],
+      },
+{
+        title: 'Assistant Support IT (Stagiaire)',
+        period: 'Jan 2015 — Déc 2015',
+        company: 'Prefeitura Municipal de Carambeí • Carambeí, PR',
+        accent: 'var(--accent-cos)',
+        highlight: false,
+        periodStyle: {
+          color: 'var(--accent-cos)',
+          background: 'rgba(0, 255, 136, 0.1)',
+          borderColor: 'rgba(0, 255, 136, 0.25)',
+        },
+        bullets: [
+          <>Support aux systèmes intégrés de gestion publique, à l’infrastructure réseau locale (routeurs, switches et câblage structuré), aux droits d’accès et aux routines quotidiennes de sauvegarde pour assurer la continuité des données.</>,
+          <>Assistance N1/N2 matériel, systèmes d’exploitation et outils bureautiques auprès des agents municipaux de différents services.</>,
+        ],
+        tags: ['Systèmes Publics', 'Routeurs & Switches', 'Sauvegardes & Accès'],
+      }
+    ],
+    stackSection: {
+      skillsTitle: 'Stack Technique & Compétences',
+      skillsBadge: 'Compétences Clés',
+      skillGroups: [
+        {
+          label: 'Données, Bases de Données & Business Intelligence',
+          chips: ['SQL', 'PostgreSQL', 'NoSQL', 'MongoDB', 'Power BI', 'Excel Avancé'],
+        },
+        {
+          label: 'Gestion des Processus Métier (BPM), Gouvernance & ERP',
+          chips: ['Modélisation As-Is / To-Be', 'Optimisation de Processus', 'ITSM / ITIL', 'Gestion SLA / KPI', 'SAP MM'],
+        },
+        {
+          label: 'Infrastructure, Réseaux & Développement Web',
+          chips: [
+            'Administration Réseaux Windows & Linux',
+            'Virtualisation de Serveurs',
+            'Sécurité Réseau',
+            'Internet des Objets (IoT)',
+            'TCP/IP & Infrastructure Cloud',
+            'JavaScript',
+            'Python',
+            'Node.js',
+            'Angular',
+            'React',
+            'API REST',
+          ],
+        },
+      ],
+      eduTitle: 'Formation Académique',
+      eduBadge: 'Diplômes',
+      degrees: [
+        {
+          degree: 'Bachelor Technologique en Processus de Gestion',
+          period: '2022 – Présent',
+          status: 'En cours',
+          ongoing: true,
+          focusLabel: 'Axe Académique :',
+          focusText: 'Intelligence Analytique d’Affaires, Modélisation et Optimisation des Processus, Gouvernance et Conformité.',
+          highlightLabel: 'Point Fort :',
+          highlightText: 'Application pratique de l’analyse de données pour la prise de décision et la performance opérationnelle.',
+        },
+        {
+          degree: 'Spécialisation Postgrade en Réseaux Informatiques',
+          period: '2022 – 2024',
+          status: 'Terminé',
+          ongoing: false,
+          focusLabel: 'Axe Académique :',
+          focusText: 'Architecture des Réseaux d’Entreprise, Sécurité Réseau, Protocoles de Communication et Gestion d’Infrastructure IT.',
+          highlightLabel: 'Point Fort :',
+          highlightText: 'Diagnostic avancé de connectivité, atténuation des pannes réseau et garantie de disponibilité en environnements critiques.',
+        },
+        {
+          degree: 'Bachelor Technologique en Analyse et Développement de Systèmes',
+          period: '2015 – 2017',
+          status: 'Terminé',
+          ongoing: false,
+          focusLabel: 'Axe Académique :',
+          focusText: 'Génie Logiciel, Architecture des Systèmes Web, Bases de Données (SQL) et Sécurité de l’Information.',
+          highlightLabel: 'Point Fort :',
+          highlightText: 'Résolution d’incidents complexes, intégration d’applications et logique de programmation pour environnements cloud et web.',
+        },
+      ],
+      addTitle: 'Formation Complémentaire',
+      addBadge: 'Certifications',
+      additional: [
+        {
+          title: 'Études de Langue Anglaise',
+          meta: 'CCAA • Paraná, Brésil',
+          status: 'En cours',
+          ongoing: true,
+        },
+        {
+          title: 'Certification Excellence en Service Client',
+          meta: '02/2021 • V2 Consulting',
+          status: 'Certifié',
+          ongoing: false,
+        },
+      ],
+    },
+    microProjects: [
+      {
+        title: 'Architecture de Simulation de Passerelle DICOM',
+        badge: 'DICOM / PACS / DOCKER',
+        summary: 'Simulation conteneurisée de passerelle d’imagerie médicale sous Linux/WSL2 avec Docker, Docker Compose, Python (pydicom), DCMTK (storescu/storescp) et Orthanc PACS.',
+        stack: ['Docker', 'Python / pydicom', 'DCMTK & Orthanc', 'WSL2'],
+        url: 'https://github.com/binootto/DICOM-GATEWAY-SIMULATION-ARCHITECTURE-WSL2',
+        cta: 'Voir le Dépôt',
+        siteUrl: 'https://binootto.github.io/DICOM-GATEWAY-SIMULATION-ARCHITECTURE/',
+        siteCta: 'Voir le Site',
+        variant: '',
+      },
+      {
+        title: 'Inspecteur de Modèles GLB',
+        badge: 'THREE.JS / GLTF',
+        summary: 'Visionneuse 3D navigateur pour charger, faire pivoter et éclairer des modèles GLTF/GLB avec Three.js et WebGL, hébergée sur GitHub Pages.',
+        stack: ['Three.js', 'WebGL / GLB', 'TypeScript', 'GitHub Pages'],
+        url: 'https://github.com/binootto/glbviewer3d',
+        cta: 'Voir le Dépôt',
+        siteUrl: 'https://binootto.github.io/glbviewer3d/',
+        siteCta: 'Ouvrir la Démo',
+        variant: 'green',
+      },
+      {
+        title: 'Portfolio Terminal Interactif',
+        badge: 'TERMINAL / CLI',
+        summary: 'Terminal sombre style macOS conçu avec React, TypeScript, HTML5 et CSS3, incluant raccourcis (flèches, Tab, Échap), navigation et mini-interpréteur Python.',
+        stack: ['React', 'TypeScript', 'HTML5 / CSS3', 'Mini-Python'],
+        url: 'https://github.com/binootto/binootto.github.io',
+        cta: 'Voir le Dépôt',
+        siteUrl: 'https://binootto.github.io/',
+        siteCta: 'Lancer l’App',
+        variant: 'magenta',
+      },
+      {
+        title: 'Relief 3D & Sentiers d’Ibitiraquire',
+        badge: '3D / STL / WEB',
+        summary: 'Visionneuse 3D des maillages STL et étapes du Pico Paraná et de la Serra do Ibitiraquire avec React, TypeScript, Three.js et WebGL sur GitHub Pages.',
+        stack: ['React & TypeScript', 'Three.js / STL', 'Relief 3D', 'GitHub Pages'],
+        url: 'https://binootto.github.io/ibitiraquire-3d-viewer/',
+        cta: 'Ouvrir la Démo',
+        siteUrl: 'https://raw.githubusercontent.com/binootto/ibitiraquire3d/main/ibitiraquire.stl',
+        siteCta: 'Télécharger STL',
+        variant: '',
+      },
+      {
+        title: 'MacCleanOrganizer',
+        badge: 'PYTHON / DESKTOP UI',
+        summary: 'Organiseur desktop sombre style Terminal macOS en Python et CustomTkinter qui analyse la racine, trie par extension, évite l’écrasement et gère l’annulation (undo).',
+        stack: ['Python', 'CustomTkinter', 'Système de Fichiers', 'Undo Sécurisé'],
+        url: 'https://github.com/binootto/MacCleanOrganizer',
+        cta: 'Voir le Dépôt',
+        siteUrl: 'https://binootto.github.io/MacCleanOrganizer/',
+        siteCta: 'Voir le Site',
+        variant: 'green',
+      },
+      {
+        title: 'Web Scraper Binotto',
+        badge: 'PYTHON / FASTAPI / PLAYWRIGHT',
+        summary: 'Extracteur et app locale (ex. 127.0.0.1:8000 sous WSL2) avec Python (.venv, pip), FastAPI, Uvicorn, Pydantic, httpx asynchrone, Playwright (Chromium headless avec blocage optionnel des médias), BeautifulSoup4 avec lxml, exports CSV (UTF-8 BOM), XLSX (openpyxl) et HTML brut, HTML5, CSS3, JavaScript, Jinja2 et validation d’URL publiques.',
+        stack: ['Python / FastAPI', 'Playwright & httpx', 'BeautifulSoup4 / lxml', 'CSV / XLSX / Jinja2'],
+        url: 'https://github.com/binootto/webscrapperbinotto',
+        cta: 'Voir le Dépôt',
+        siteUrl: 'https://binootto.github.io/webscrapperbinotto/',
+        siteCta: 'Voir le Site',
+        variant: 'magenta',
+      },
+      {
+        title: 'Application de Chat en Temps Réel',
+        badge: 'NODE.JS / WEBSOCKETS / FRONTEND',
+        summary: 'Chat en temps réel (commits du 13 mai au 1er juin 2019 ; chat-app-master.zip, 20 entrées, ~133 Ko) avec backend en src/index.js, src/utils/users.js et src/utils/messages.js et frontend statique dans public/ (index.html, chat.html, css/styles.css, css/styles.min.css, img/chat.png, js/chat.js) couvrant salons, liste d’utilisateurs, horodatage, géolocalisation, états de formulaire/bouton, défilement auto et guide visuel index.html.',
+        stack: ['Node.js / WebSockets', 'JavaScript (src & public)', 'HTML5 / CSS3', 'GitHub Pages'],
+        url: 'https://github.com/Binotto/chat-app',
+        cta: 'Voir le Dépôt',
+        siteUrl: 'https://binootto.github.io/chat-app/',
+        siteCta: 'Voir le Site',
+        variant: '',
+      },
+      {
+        title: 'Task Manager API',
+        badge: 'NODE.JS / EXPRESS / REST API',
+        summary: 'API et app backend de gestion de tâches multi-utilisateurs (premier commit le 27/04/2019 ; activité surtout jusqu’en mai 2019 ; mises à jour du README.md en 2019 et 2021) séparant app.js et index.js avec dossiers db, emails, middleware, models et routers, tests, fixtures et mock SendGrid ; adaptée aux bases CRUD et documentée dans index.html et README.md.',
+        stack: ['Node.js / Express', 'API REST & Tests', 'db / models / routers', 'GitHub Pages'],
+        url: 'https://github.com/Binotto/task-manager-api',
+        cta: 'Voir le Dépôt',
+        siteUrl: 'https://binootto.github.io/taskmngapi/',
+        siteCta: 'Voir le Site',
+        variant: 'green',
+      },
+      {
+        title: 'Choices App',
+        badge: 'REACT / WEBPACK / EXPRESS',
+        summary: 'Application d’étude legacy de choix/décisions (16–31 mai 2019 ; 128 commits) avec composants React (Header, Action, Options, Option, AddOption, Footer), react-modal, persistance, SCSS/normalize.css, Babel/Webpack (mini-css-extract-plugin), serveur Node/Express, historique Heroku, prototypes ES6+/React et plan de modernisation.',
+        stack: ['React & react-modal', 'SCSS & Webpack / Babel', 'Node.js / Express', 'GitHub Pages'],
+        url: 'https://github.com/Binotto/choices-app',
+        cta: 'Voir le Dépôt',
+        siteUrl: 'https://binootto.github.io/choicesapp/',
+        siteCta: 'Voir le Site',
+        variant: '',
+      },
+      {
+        title: 'Document de Pré-Analyse (Soutien)',
+        badge: 'ÉTUDE DE CAS / SOUTIEN / DOCS',
+        summary: 'Document de pré-analyse utilisé au sein du département de soutien pour structurer le triage des tickets, l’analyse des causes racines, le périmètre d’impact et le suivi de résolution.',
+        stack: ['Soutien', 'Pré-Analyse', 'Opérations Support', 'Documentation'],
+        url: 'https://github.com/binootto/DocPreAnalise',
+        cta: 'Télécharger le Document',
+        variant: 'green',
+      },
+      {
+        title: 'Steam Deals Monitor Bot — Interactive HUD',
+        badge: 'AUTOMATISATION / STEAM DEALS / HUD',
+        summary: 'Interface HUD interactive et tableau de suivi pour surveiller les promotions, remises et alertes de jeux Steam façon télémétrie.',
+        stack: ['Steam Deals', 'Bot de Surveillance', 'HUD Interactif', 'GitHub Pages'],
+        url: 'https://github.com/binootto/SteamDealsMonitorBotInteractiveHUD',
+        cta: 'Voir le Dépôt',
+        siteUrl: 'https://binootto.github.io/SteamDealsMonitorBotInteractiveHUD/',
+        siteCta: 'Voir le Site',
+        variant: 'magenta',
+      },
+    ],
+    playgroundItems: [
+      {
+        title: 'Assistant Magique 3D',
+        badge: 'WEBGL / THREE.JS',
+        desc: 'Assistant sorcier 3D interactif avec bloom, GSAP, physique, audio procédural et terminal intégré.',
+        url: 'https://binootto.github.io/bruxoarcano/',
+        cta: 'Ouvrir le Jeu',
+        variant: '',
+      },
+      {
+        title: 'Ibitiraquire 3D Viewer',
+        badge: 'TERRAIN 3D / STL',
+        desc: 'Visualiseur topographique 3D interactif et simulateur de sentiers et campements de la Serra do Ibitiraquire.',
+        url: 'https://binootto.github.io/ibitiraquire-3d-viewer/',
+        cta: 'Ouvrir le Viewer',
+        variant: 'green',
+      },
+      {
+        title: 'Gardienne des Araucarias',
+        badge: 'THREE.JS / JEU',
+        desc: 'Jeu 3D low-poly de reforestation où vous guidez un geai azur (Gralha-Azul) pour planter et arroser des araucarias.',
+        url: 'https://binootto.github.io/gralhaazul/',
+        cta: 'Ouvrir le Jeu',
+        variant: 'magenta',
+      },
+      {
+        title: 'Radar de Fréquence',
+        badge: 'CANVAS / AUDIO',
+        desc: 'Mini-jeu interactif en HTML5 Canvas et Web Audio API conçu comme expérience créative sur mesure.',
+        url: 'https://binootto.github.io/thauane/',
+        cta: 'Ouvrir le Jeu',
+        variant: '',
+      },
+      {
+        title: 'Masmorra',
+        badge: 'PUZZLE / JEU',
+        desc: 'Jeu de réflexion et de logique dans un donjon conçu pour le navigateur.',
+        url: 'https://binootto.github.io/masmorra/',
+        cta: 'Ouvrir le Jeu',
+        variant: 'green',
+      },
+      {
+        title: 'Pico Paraná',
+        badge: 'EXPÉDITION / CANVAS',
+        desc: 'Jeu d’expédition et d’ascension du plus haut sommet du sud du Brésil.',
+        url: 'https://binootto.github.io/picoparana/',
+        cta: 'Ouvrir le Jeu',
+        variant: 'magenta',
+      },
+    ],
+    contactCards: {
+      phoneTitle: 'Téléphone & WhatsApp',
+      phoneSub: <>Contact mobile direct pour entretiens, échanges techniques et opportunités : <strong>+55 (42) 99909-5468</strong>.</>,
+      whatsappCta: 'Écrire sur WhatsApp Web',
+      copyPhoneCta: 'Copier le Numéro',
+      linkedinTitle: 'Profil LinkedIn',
+      linkedinSub: 'Connectez-vous sur LinkedIn pour consulter mes recommandations, étapes de carrière et actualités.',
+      linkedinCta: 'Ouvrir LinkedIn',
+      githubTitle: 'GitHub & Code',
+      githubSub: 'Explorez mes dépôts, expérimentations web, scripts d’automatisation et prototypes d’interfaces interactives.',
+      githubCta: 'Ouvrir GitHub',
+      photoTitle: 'Photographe Professionnel',
+      photoSub: <>Narration visuelle et production multimédia en photographie conventionnelle, capture d’action avec <strong>GoPro</strong> et cinématographie aérienne certifiée avec <strong>DJI Air 3</strong> — étalonnage, cadrage et post-production.</>,
+      photoCta: 'Instagram @shotsbybinotto',
+      ytTitle: 'Chaîne Gaming YouTube',
+      ytSub: <>Sessions de jeu, guides et meilleurs moments des titres auxquels je joue — enregistrés, montés et partagés sur <strong>@binottera</strong>.</>,
+      ytCta: 'YouTube @binottera',
+      vcfTitle: 'Carte de Contact Numérique',
+      vcfSub: <>Téléchargez un fichier <strong>.vcf (vCard)</strong> prêt à importer avec téléphone, localisation, LinkedIn et résumé du profil.</>,
+      vcfCta: 'Télécharger vCard (.vcf)',
+    },
+    cliWelcome: `Bienvenue ! Tapez <span class="c-cos">help</span> et appuyez sur <span class="c-gold">Entrée</span> pour explorer le CV interactif de <span class="c-sin">Luiz Matheus Binotto</span>.<br><span class="c-muted">Astuces : <span class="c-gold">Tab</span> pour compléter • <span class="c-gold">↑/↓</span> pour l’historique • <span class="c-gold">ESC</span> pour fermer.</span>`,
+    cliHelp: `
+      <div><span class="c-gold">Commandes Principales :</span></div>
+      <div>• <span class="c-cos">help</span>             — Lister les commandes disponibles</div>
+      <div>• <span class="c-cos">whoami</span>           — Résumé exécutif &amp; aperçu du profil</div>
+      <div>• <span class="c-cos">experience</span>       — Parcours professionnel ( Dimensa/TOTVS, etc.)</div>
+      <div>• <span class="c-cos">stack</span>            — Stack technique, bases de données, BPM, réseaux &amp; dev</div>
+      <div>• <span class="c-cos">education</span>        — Diplômes universitaires &amp; certifications</div>
+      <div>• <span class="c-cos">microprojects</span>    — Outils compacts, visionneuses 3D &amp; utilitaires (DICOM, Ibitiraquire, MacCleanOrganizer)</div>
+      <div>• <span class="c-cos">playground</span>       — Jeux navigateur &amp; labos 3D (Masmorra, Pico Paraná, etc.)</div>
+      <div>• <span class="c-cos">contact</span>          — WhatsApp, LinkedIn, GitHub, Instagram &amp; vCard</div>
+      <div>• <span class="c-cos">goto &lt;section&gt;</span>   — Fermer le terminal &amp; aller vers <span class="c-sin">home</span>, <span class="c-sin">experience</span>, <span class="c-sin">stack</span>, <span class="c-sin">microprojects</span>, <span class="c-sin">playground</span> ou <span class="c-sin">contact</span></div>
+      <div>• <span class="c-cos">clear</span>            — Effacer l’écran du terminal</div>
+      <div>• <span class="c-cos">exit</span>             — Fermer la fenêtre du terminal</div>
+      <div style="margin-top:6px;"><span class="c-muted">💡 Psst... les plus curieux trouveront aussi quelques commandes cachées (essayez <span class="c-tan">coffee</span>, <span class="c-tan">matrix</span>, <span class="c-tan">python</span> ou <span class="c-tan">sudo hire-me</span>).</span></div>
+    `,
+    cliWhoami: `
+      <div><span class="c-sin">Luiz Matheus Binotto</span> <span class="c-muted">| Analyste d’Applications I &amp; Analyste Systèmes/Processus</span></div>
+      <div>Localisation : <span class="c-gold">Ponta Grossa, PR, Brésil</span> • Double Nationalité (<span class="c-cos">Allemande / Européenne &amp; Brésilienne</span>)</div>
+      <div style="margin-top:4px;">Spécialiste des écosystèmes cloud SaaS de santé (EHR, RIS, PACS, TISS/TUSS), des plateformes B2B financières et d’assurance (Quiver / Dimensa TOTVS), de l’optimisation des processus As-Is/To-Be, du diagnostic SQL complexe, de la gouvernance ITSM/ITIL et du développement web full-stack. Également télépilote certifié (DJI Air 3) &amp; photographe (<span class="c-tan">@shotsbybinotto</span>).</div>
+    `,
+    cliExperience: `
+      <div class="cli-item-block"><span class="c-cos">[Août 2020 — Mai 2026]</span> <strong>Analyste Support II</strong> @ <span class="c-cos">Dimensa / TOTVS</span><br><span class="c-muted">Plateformes B2B critiques de courtage d’assurance (Quiver Plus, MAX, IN, Virtual), Multicálculo, diagnostics SQL, Go-Live ERP &amp; gouvernance ITSM/ITIL.</span></div>
+      <div class="cli-item-block"><span class="c-sin">[Juil 2019 — Oct 2019]</span> <strong>Développeur Systèmes Junior</strong> @ <span class="c-cos">Minhas Audiências</span><br><span class="c-muted">Développement SaaS juridique full-stack avec Node.js, AngularJS, MongoDB et API RESTful.</span></div>
+      <div class="cli-item-block"><span class="c-tan">[Sep 2018 — Avr 2019]</span> <strong>Analyste Support Technique Junior</strong> @ <span class="c-cos">Medcloud</span><br><span class="c-muted">Support au déploiement PACS, flux DICOM sur réseau local (LAN), triage cloud SaaS N1/N2 et formation utilisateurs.</span></div>
+      <div class="cli-item-block"><span class="c-gold">[Avr 2018 — Sep 2018]</span> <strong>Support IT Junior</strong> @ <span class="c-cos">Grupo Marista</span><br><span class="c-muted">Infrastructure LAN/WAN, politiques d’accès et support des postes de travail.</span></div>
+      <div class="cli-item-block"><span class="c-sin">[Fév 2016 — Déc 2017]</span> <strong>Assistant Support IT (Stagiaire)</strong> @ <span class="c-cos">Continental</span><br><span class="c-muted">Support IT industriel et corporatif, collecteurs de données, conformité mondiale et projets sociaux de don d’ordinateurs.</span></div>
+      <div class="cli-item-block"><span class="c-cos">[Jan 2015 — Déc 2015]</span> <strong>Assistant Support IT (Stagiaire)</strong> @ <span class="c-cos">Prefeitura Municipal de Carambeí</span><br><span class="c-muted">Systèmes de gestion publique, routeurs/switches et routines de sauvegarde.</span></div>
+    `,
+    cliStack: `
+      <div><span class="c-sin">Données &amp; BI :</span> SQL, PostgreSQL, NoSQL, MongoDB, Power BI, Excel Avancé</div>
+      <div><span class="c-cos">BPM, Gouvernance &amp; ERP :</span> Modélisation As-Is / To-Be, Optimisation de Processus, ITSM / ITIL, Gestion SLA / KPI, SAP MM</div>
+      <div><span class="c-gold">Infrastructure &amp; Réseaux :</span> Administration Windows &amp; Linux, Virtualisation, Sécurité Réseau, IoT, TCP/IP &amp; Cloud</div>
+      <div><span class="c-tan">Web &amp; Programmation :</span> JavaScript, Python, Node.js, Angular, React, API REST</div>
+    `,
+    cliEducation: `
+      <div class="cli-item-block"><span class="c-cos">[2022 – Présent | En cours]</span> <strong>Bachelor Technologique en Processus de Gestion</strong><br><span class="c-muted">Axe : Intelligence Analytique d’Affaires, Modélisation &amp; Optimisation des Processus, Gouvernance &amp; Conformité.</span></div>
+      <div class="cli-item-block"><span class="c-sin">[2022 – 2024 | Terminé]</span> <strong>Spécialisation Postgrade en Réseaux Informatiques</strong><br><span class="c-muted">Axe : Architecture Réseau d’Entreprise, Sécurité, Protocoles &amp; Infrastructure IT Haute Disponibilité.</span></div>
+      <div class="cli-item-block"><span class="c-sin">[2015 – 2017 | Terminé]</span> <strong>Bachelor Technologique en Analyse et Développement de Systèmes</strong><br><span class="c-muted">Axe : Génie Logiciel, Architecture des Systèmes Web, Bases SQL &amp; Sécurité de l’Information.</span></div>
+      <div class="cli-item-block"><span class="c-gold">[Certifications &amp; Langues]</span> Études de Langue Anglaise (CCAA — En cours) • Excellence en Service Client (V2 Consulting, 02/2021)</div>
+    `,
+    cliMicroProjects: `
+      <div class="cli-item-block"><span class="c-cos">1. Architecture de Simulation de Passerelle DICOM</span> — Passerelle d’imagerie médicale conteneurisée avec pydicom, DCMTK storescu/storescp et Orthanc PACS.<br>Dépôt : <a href="https://github.com/binootto/DICOM-GATEWAY-SIMULATION-ARCHITECTURE-WSL2" target="_blank" rel="noopener noreferrer">https://github.com/binootto/DICOM-GATEWAY-SIMULATION-ARCHITECTURE-WSL2</a></div>
+      <div class="cli-item-block"><span class="c-sin">2. Inspecteur de Modèles GLB</span> — Visionneuse web légère pour modèles 3D GLB.<br>Dépôt : <a href="https://github.com/binootto/glbviewer3d" target="_blank" rel="noopener noreferrer">https://github.com/binootto/glbviewer3d</a> • Démo : <a href="https://binootto.github.io/glbviewer3d/" target="_blank" rel="noopener noreferrer">https://binootto.github.io/glbviewer3d/</a></div>
+      <div class="cli-item-block"><span class="c-cos">3. Portfolio Terminal Interactif</span> — Mode CLI avec navigation, historique et mini-console Python.<br>Dépôt : <a href="https://github.com/binootto/binootto.github.io" target="_blank" rel="noopener noreferrer">https://github.com/binootto/binootto.github.io</a> • App : <a href="https://binootto.github.io/" target="_blank" rel="noopener noreferrer">https://binootto.github.io/</a></div>
+      <div class="cli-item-block"><span class="c-tan">4. Relief 3D &amp; Sentiers d’Ibitiraquire</span> — Visionneuse 3D interactive du relief et des sentiers.<br>Démo : <a href="https://binootto.github.io/ibitiraquire-3d-viewer/" target="_blank" rel="noopener noreferrer">https://binootto.github.io/ibitiraquire-3d-viewer/</a></div>
+      <div class="cli-item-block"><span class="c-sin">5. MacCleanOrganizer</span> — Organiseur de fichiers desktop en Python avec interface sombre inspirée du Terminal macOS (CustomTkinter), scan racine, tri par extension, anti-écrasement et annulation (undo).<br>Dépôt : <a href="https://github.com/binootto/MacCleanOrganizer" target="_blank" rel="noopener noreferrer">https://github.com/binootto/MacCleanOrganizer</a> • Site : <a href="https://binootto.github.io/MacCleanOrganizer/" target="_blank" rel="noopener noreferrer">https://binootto.github.io/MacCleanOrganizer/</a></div>
+      <div class="cli-item-block"><span class="c-cos">6. Web Scraper Binotto</span> — Extracteur et app locale (ex. 127.0.0.1:8000 sous WSL2) avec Python (.venv, pip), FastAPI, Uvicorn, Pydantic, httpx asynchrone, Playwright, BeautifulSoup4 avec lxml, exports CSV/XLSX/HTML et Jinja2.<br>Dépôt : <a href="https://github.com/binootto/webscrapperbinotto" target="_blank" rel="noopener noreferrer">https://github.com/binootto/webscrapperbinotto</a> • Site : <a href="https://binootto.github.io/webscrapperbinotto/" target="_blank" rel="noopener noreferrer">https://binootto.github.io/webscrapperbinotto/</a></div>
+    `,
+    cliPlayground: `
+      <div class="cli-item-block"><span class="c-cos">1. Masmorra (Puzzle)</span> — Jeu de logique en donjon pour navigateur.<br>Lancer : <a href="https://binootto.github.io/masmorra/" target="_blank" rel="noopener noreferrer">https://binootto.github.io/masmorra/</a></div>
+      <div class="cli-item-block"><span class="c-sin">2. Pico Paraná (Aventure)</span> — Gravissez le plus haut sommet du sud du Brésil.<br>Lancer : <a href="https://binootto.github.io/picoparana/" target="_blank" rel="noopener noreferrer">https://binootto.github.io/picoparana/</a></div>
+      <div class="cli-item-block"><span class="c-cos">3. Gardienne des Araucarias (Jeu Écologique)</span> — Reforestation dans les forêts d’araucarias du Paraná.<br>Lancer : <a href="https://binootto.github.io/gralhaazul/" target="_blank" rel="noopener noreferrer">https://binootto.github.io/gralhaazul/</a></div>
+      <div class="cli-item-block"><span class="c-tan">4. Assistant Magique 3D (WebGL)</span> — Grimoire arcanique et assistant 3D interactif.<br>Lancer : <a href="https://binootto.github.io/bruxoarcano/" target="_blank" rel="noopener noreferrer">https://binootto.github.io/bruxoarcano/</a></div>
+      <div class="cli-item-block"><span class="c-sin">5. Ibitiraquire 3D Viewer (WebGL)</span> — Explorateur topographique 3D du massif Ibitiraquire.<br>Lancer : <a href="https://binootto.github.io/ibitiraquire-3d-viewer/" target="_blank" rel="noopener noreferrer">https://binootto.github.io/ibitiraquire-3d-viewer/</a></div>
+      <div class="cli-item-block"><span class="c-gold">6. Radar de Fréquence (Signal Lab)</span> — Expérience audio et harmonique interactive sur Canvas.<br>Lancer : <a href="https://binootto.github.io/thauane/" target="_blank" rel="noopener noreferrer">https://binootto.github.io/thauane/</a></div>
+    `,
+    cliContact: `
+      <div>• <span class="c-cos">Téléphone / WhatsApp :</span> <a href="https://web.whatsapp.com/send?phone=5542999095468" target="_blank" rel="noopener noreferrer">+55 (42) 99909-5468</a></div>
+      <div>• <span class="c-sin">LinkedIn :</span> <a href="https://www.linkedin.com/in/matheus-binotto-b944622ba/" target="_blank" rel="noopener noreferrer">linkedin.com/in/matheus-binotto-b944622ba</a></div>
+      <div>• <span class="c-sin">GitHub :</span> <a href="https://github.com/Binotto" target="_blank" rel="noopener noreferrer">github.com/Binotto</a></div>
+      <div>• <span class="c-tan">Gaming &amp; Gameplays (YouTube) :</span> <a href="https://www.youtube.com/@binottera" target="_blank" rel="noopener noreferrer">youtube.com/@binottera</a></div>
+      <div>• <span class="c-tan">Photographie &amp; Drone :</span> <a href="https://www.instagram.com/shotsbybinotto/" target="_blank" rel="noopener noreferrer">@shotsbybinotto</a></div>
+    `,
+    cliSudoHire: `
+      <div><span class="c-cos">[sudo] mot de passe pour recruteur : ********</span></div>
+      <div><span class="c-sin">✔ Autorisation accordée !</span> Initialisation du protocole de recrutement pour <span class="c-gold">Luiz Matheus Binotto</span>...</div>
+      <div style="margin-top:4px;">• Esprit analytique + plus de 10 ans d’expérience en SaaS Santé, FinTech/Assurance B2B &amp; Infrastructure IT : <span class="c-cos">VÉRIFIÉ</span></div>
+      <div>• Prêt à optimiser les processus, rédiger des requêtes SQL complexes et livrer des solutions résilientes : <span class="c-cos">CONFIRMÉ</span></div>
+      <div style="margin-top:6px;">Canaux directs déverrouillés → <a href="https://web.whatsapp.com/send?phone=5542999095468" target="_blank" rel="noopener noreferrer">WhatsApp Web (+55 42 99909-5468)</a> • <a href="https://www.linkedin.com/in/matheus-binotto-b944622ba/" target="_blank" rel="noopener noreferrer">Profil LinkedIn</a> • <a href="https://github.com/Binotto" target="_blank" rel="noopener noreferrer">GitHub</a></div>
+    `,
+    cliCoffee: `
+      <div class="cli-ascii">      (  )   (   )  )
+       ) (   )  (  (
+       ( )  (    ) )
+       _____________
+      &lt;_____________&gt; ___
+      |             |/ _ \
+      |   CAFÉ      | | | |
+      |   200 OK    |_| |_|
+      |             |\___/
+      \_____________/</div>
+      <div><span class="c-gold">État du Système :</span> Transformation de la caféine en requêtes SQL propres, flux As-Is/To-Be et applications web résilientes depuis 2015. ☕⚡</div>
+    `,
+    cliMatrixOn: `<span class="c-cos">Réveille-toi, Neo...</span> Thème Matrix activé. Tapez <span class="c-cos">matrix</span> à nouveau pour restaurer le thème standard.`,
+    cliMatrixOff: `<span class="c-sin">Déconnecté de la Matrix.</span> Thème glassmorphism cyberpunk standard restauré.`,
+    cliPythonBanner: `<span class="c-gold">Python 3.12.0 (Console Sandbox Navigateur)</span> — Essayez des calculs comme <span class="c-cos">2 + 2</span>, <span class="c-cos">8 * (4 + 3)</span> ou <span class="c-cos">print("Bonjour !")</span>. Tapez <span class="c-tan">exit()</span> pour quitter.`,
+    cliPythonExit: `<span class="c-muted">Console interactive Python fermée.</span>`,
+    cliRmRfAlert: `<span class="c-tan">⚠️ ALERTE CRITIQUE : Suppression des fichiers système...</span>`,
+    cliRmRfJoke: `Oups... Je plaisante ! 😉 Reconstruction de la structure...`,
+    cliRmRfRestored: `<span class="c-cos">[✔] Système restauré à 100 % !</span>`,
+    cliGotoUsage: `Utilisation : <span class="c-cos">goto &lt;section&gt;</span> — Sections disponibles : <span class="c-sin">home</span>, <span class="c-sin">experience</span>, <span class="c-sin">stack</span>, <span class="c-sin">playground</span> ou <span class="c-sin">contact</span>.`,
+    cliGotoSuccess: (sec: string) => `Navigation vers <span class="c-cos">${sec}</span>...`,
+    cliNotFound: (cmd: string) => `Commande introuvable : <span class="c-tan">${cmd}</span>. Tapez <span class="c-cos">help</span> pour voir les commandes disponibles.`,
+  },
+
+  it: {
+    resumePill: 'CV Interattivo',
+    navHome: 'Home',
+    navExperience: 'Esperienza',
+    navStack: 'Stack & Formazione',
+    navPlayground: 'Playground',
+    navContact: 'Contatti',
+    heroLocation: 'Luiz Matheus Binotto • Ponta Grossa, PR, Brasile',
+    heroLine1: 'Ora sei,',
+    heroLine2: 'curioso.',
+    heroLine3: 'sentiti libero di continuare',
+    btnExploreText: 'Esplora Esperienza',
+    btnStackText: 'Stack & Formazione',
+    btnCliText: 'Terminale',
+    expTag: '01 // Percorso Professionale',
+    experienceHeading: 'Esperienza Professionale',
+    expSubtitle:
+      'Percorso completo tra ecosistemi sanitari cloud connessi (Medcloud), piattaforme B2B finanziarie e di brokeraggio assicurativo (Quiver / Dimensa TOTVS), analisi dei processi aziendali As-Is/To-Be, sviluppo web full-stack e operazioni IT industriali.',
+    stackTag: '02 // Competenze & Titoli',
+    stackHeading: 'Stack & Formazione',
+    stackSubtitle:
+      'Formazione accademica multidisciplinare in Sviluppo di Sistemi, Processi Gestionali e Reti Informatiche abbinata a dati, governance e sviluppo full-stack.',
+    microTag: '02b // Progetti Rapidi & Utility',
+    microHeading: 'Micro-Progetti',
+    microSubtitle:
+      'Strumenti mirati, Desktop Apps, visualizzatori 3D/2D e app leggere nel browser pensati per iterazione rapida e utilità pratica.',
+    playgroundTag: '03 // Esperimenti Interattivi & Giochi',
+    playgroundHeading: 'Playground',
+    playgroundSubtitle:
+      'Mini-giochi per browser, terreni 3D WebGL & laboratori arcani e analizzatori di segnali interattivi ospitati su GitHub Pages.',
+    contactTag: '04 // Canali Diretti',
+    contactHeading: 'Contatti & Social',
+    contactSubtitle:
+      'Con base a Ponta Grossa, PR, Brasile — Doppia Cittadinanza (Tedesca / Europea & Brasiliana). Aperto a opportunità in Analisi dei Sistemi, Ottimizzazione dei Processi, Governance IT e Produzione Visiva Creativa.',
+    pauseLabel: 'Pausa',
+    playLabel: 'Avvia',
+    focusLabel: 'Focus Sfondo',
+    toastPhone: 'Telefono copiato negli appunti: ',
+    toastWhatsapp: 'Apertura di WhatsApp Web (+55 42 99909-5468)...',
+    toastVcf: 'Scaricato Luiz_Matheus_Binotto.vcf',
+    toastFocus: 'Modalità Focus attiva — trascina il punto sulla circonferenza goniometrica',
+    toastAlien: '🛸 Raggio attivato — apertura Contatti!',
+    toastJupiter: '🪐💥 GIOVE DISTRUTTO!',
+    toastBigBang: '💥 SINGOLARITÀ 25.0x RAGGIUNTA — BIG BANG!',
+    experiences: [
+{
+        title: 'Analista di Supporto II',
+        period: 'Ago 2020 — Mag 2026',
+        company: 'Dimensa / TOTVS • Remoto (San Paolo, SP)',
+        accent: 'var(--accent-cos)',
+        highlight: true,
+        periodStyle: {
+          color: 'var(--accent-cos)',
+          background: 'rgba(0, 255, 136, 0.12)',
+          borderColor: 'rgba(0, 255, 136, 0.3)',
+        },
+        bullets: [
+          <>Supporto tecnico e consulenziale specializzato per piattaforme B2B mission-critical finanziarie e assicurative sui livelli N1/N2, con padronanza funzionale e tecnica degli ecosistemi <strong>Quiver Plus</strong>, <strong>Quiver MAX</strong>, <strong>Quiver IN</strong> e <strong>Quiver Virtual</strong>.</>,
+          <>Diagnostica e stabilizzazione dei flussi operativi di brokeraggio su <strong>Quiver Plus / MAX / IN / Virtual</strong> — ciclo di vita polizze e proposte, elaborazione automatica dei flussi delle compagnie (<em>baixa automática</em>), riconciliazione provvigioni, sinistri, CRM, portali broker e integrazioni <em>Multicálculo</em> — riducendo il rilavoro operativo.</>,
+          <>Conduzione di mappature dei processi <strong>As-Is / To-Be</strong>, analisi dei requisiti ed eliminazione dei colli di bottiglia per allineare il sistema all’operatività dei broker.</>,
+          <>Sviluppo di query <strong>SQL</strong> complesse per isolare anomalie in produzione, verificare regole di business e provvigioni, generare report operativi ed eseguire bonifiche dati in sicurezza.</>,
+          <>Coordinamento delle milestone di implementazione e delle operazioni assistite di <em>Go-Live</em>, assicurando stabilità post-avvio e formazione degli utenti dei sistemi e key user nelle attività quotidiane.</>,
+          <>Strutturazione di playbook tecnici, dizionari dati e articoli della knowledge base sotto governance <strong>ITSM / ITIL</strong> per velocizzare le diagnosi e il rispetto degli SLA.</>,
+        ],
+        tags: [
+          'Quiver Plus / MAX / IN / Virtual',
+          'Brokeraggio Assicurativo & Multicálculo',
+          'Mappatura Processi As-Is / To-Be',
+          'Diagnostica SQL in Produzione',
+          'Go-Live ERP & Formazione Utenti',
+          'Governance ITSM / ITIL',
+        ],
+      },
+{
+        title: 'Sviluppatore di Sistemi Junior',
+        period: 'Lug 2019 — Ott 2019',
+        company: 'Minhas Audiências • Ponta Grossa, PR',
+        accent: 'var(--accent-sin)',
+        highlight: false,
+        periodStyle: {},
+        bullets: [
+          <>Sviluppo full-stack di nuove funzionalità e risoluzione di anomalie in produzione su una piattaforma web SaaS legale utilizzando <strong>Node.js</strong> sul back-end e <strong>AngularJS</strong> sul front-end.</>,
+          <>Modellazione dei documenti, ottimizzazione delle query e tutela dell’integrità dei dati nelle collezioni <strong>MongoDB</strong> (NoSQL).</>,
+          <>Realizzazione, integrazione e manutenzione di <strong>API RESTful</strong>, gestendo rilasci e diagnostica end-to-end tra ambienti di staging e produzione.</>,
+        ],
+        tags: ['Node.js', 'AngularJS', 'MongoDB', 'API REST'],
+      },
+{
+        title: 'Analista di Supporto Tecnico Junior',
+        period: 'Set 2018 — Apr 2019',
+        company: 'Medcloud • Ponta Grossa, PR',
+        accent: 'var(--accent-tan)',
+        highlight: false,
+        periodStyle: {
+          color: 'var(--accent-tan)',
+          background: 'rgba(255, 0, 127, 0.1)',
+          borderColor: 'rgba(255, 0, 127, 0.25)',
+        },
+        bullets: [
+          <>Supporto all’<strong>implementazione di sistemi PACS</strong> e configurazione/diagnostica di <strong>flussi DICOM su reti locali (LAN)</strong>, inclusi parametri <em>AE Title</em>, porte/IP, test di comunicazione tra modalità diagnostiche e nodi PACS e riduzione degli errori di trasferimento immagini.</>,
+          <>Supporto tecnico cloud SaaS e <strong>triage incidenti N1/N2</strong> per cliniche e ospedali in ambienti ad alta disponibilità.</>,
+          <>Analisi di problemi di connettività, incongruenze anagrafiche e monitoraggio delle integrazioni web per prevenire interruzioni dei flussi operativi.</>,
+          <>Conduzione di onboarding e formazione pratica per gli utenti dei sistemi per favorire un’adozione fluida e ridurre i ticket ricorrenti.</>,
+        ],
+        tags: ['Implementazione PACS', 'Flussi DICOM & Rete Locale', 'Cloud SaaS & Triage N1/N2', 'Formazione Utenti'],
+      },
+{
+        title: 'Supporto IT Junior',
+        period: 'Apr 2018 — Set 2018',
+        company: 'Grupo Marista • Ponta Grossa, PR',
+        accent: 'var(--accent-gold)',
+        highlight: false,
+        periodStyle: {
+          color: 'var(--accent-gold)',
+          background: 'rgba(255, 209, 102, 0.1)',
+          borderColor: 'rgba(255, 209, 102, 0.26)',
+        },
+        bullets: [
+          <>Manutenzione preventiva e correttiva su infrastruttura IT, reti locali e geografiche (<strong>LAN/WAN</strong>), server e apparati di rete per garantire la continuità operativa.</>,
+          <>Amministrazione degli account utente, dei permessi di directory e delle policy di accesso in conformità agli standard istituzionali di sicurezza delle informazioni.</>,
+          <>Supporto N1/N2 su hardware, postazioni di lavoro e software aziendali per i dipartimenti accademici e amministrativi, con standardizzazione delle macchine e tracciamento degli asset.</>,
+          <>Supporto <strong>amministrativo, logistico e tecnico per eventi istituzionali e festività studentesche</strong>, curando l’allestimento dell’infrastruttura di rete, i sistemi audiovisivi e l’assistenza operativa in loco.</>,
+        ],
+        tags: ['Reti LAN / WAN', 'Gestione Accessi', 'Ciclo di Vita Asset IT', 'Operazioni & Eventi'],
+      },
+{
+        title: 'Assistente Supporto IT (Tirocinante)',
+        period: 'Feb 2016 — Dic 2017',
+        company: 'Continental • Ponta Grossa, PR',
+        accent: 'var(--accent-sin)',
+        highlight: false,
+        periodStyle: {},
+        bullets: [
+          <>Supporto tecnico N1/N2 di prima linea per le operazioni di stabilimento produttivo e uffici aziendali: desktop, notebook, terminali industriali di raccolta dati e deployment OS.</>,
+          <>Assistenza nel monitoraggio della rete di fabbrica, cablaggio strutturato e connettività dei terminali secondo rigorose norme globali di governance IT, sicurezza e audit.</>,
+          <>Ideazione e strutturazione di <strong>progetti sociali per la donazione di computer</strong>, gestendo ricondizionamento hardware, cancellazione sicura dei dati, configurazione OS e consegna a enti della comunità locale.</>,
+        ],
+        tags: ['Supporto Industriale & Aziendale', 'Reti & Cablaggio', 'Conformità & Audit Globale', 'Progetti Sociali & Inclusione'],
+      },
+{
+        title: 'Assistente Supporto IT (Tirocinante)',
+        period: 'Gen 2015 — Dic 2015',
+        company: 'Prefeitura Municipal de Carambeí • Carambeí, PR',
+        accent: 'var(--accent-cos)',
+        highlight: false,
+        periodStyle: {
+          color: 'var(--accent-cos)',
+          background: 'rgba(0, 255, 136, 0.1)',
+          borderColor: 'rgba(0, 255, 136, 0.25)',
+        },
+        bullets: [
+          <>Supporto ai sistemi integrati di gestione pubblica, infrastruttura di rete locale (router, switch e cablaggio strutturato), controllo permessi e routine quotidiane di backup per garantire continuità e integrità dei dati.</>,
+          <>Assistenza N1/N2 su hardware, sistemi operativi e strumenti di produttività per il personale amministrativo di diversi uffici comunali.</>,
+        ],
+        tags: ['Sistemi Pubblici', 'Router & Switch', 'Routine Backup & Accessi'],
+      }
+    ],
+    stackSection: {
+      skillsTitle: 'Stack Tecnico & Competenze',
+      skillsBadge: 'Competenze Chiave',
+      skillGroups: [
+        {
+          label: 'Dati, Database & Business Intelligence',
+          chips: ['SQL', 'PostgreSQL', 'NoSQL', 'MongoDB', 'Power BI', 'Excel Avanzato'],
+        },
+        {
+          label: 'Business Process Management (BPM), Governance & ERP',
+          chips: ['Modellazione Processi As-Is / To-Be', 'Ottimizzazione Processi', 'ITSM / ITIL', 'Gestione SLA / KPI', 'SAP MM'],
+        },
+        {
+          label: 'Infrastruttura, Reti & Sviluppo Web',
+          chips: [
+            'Amministrazione Reti Windows & Linux',
+            'Virtualizzazione Server',
+            'Sicurezza di Rete',
+            'Internet of Things (IoT)',
+            'TCP/IP & Infrastruttura Cloud',
+            'JavaScript',
+            'Python',
+            'Node.js',
+            'Angular',
+            'React',
+            'API REST',
+          ],
+        },
+      ],
+      eduTitle: 'Formazione Accademica',
+      eduBadge: 'Lauree & Titoli',
+      degrees: [
+        {
+          degree: 'Laurea Tecnologica in Processi Gestionali',
+          period: '2022 – Presente',
+          status: 'In corso',
+          ongoing: true,
+          focusLabel: 'Focus Accademico:',
+          focusText: 'Business Analytical Intelligence, Modellazione e Ottimizzazione dei Processi, Governance e Compliance.',
+          highlightLabel: 'Punto di Forza:',
+          highlightText: 'Applicazione pratica dell’analisi dei dati per il processo decisionale e il miglioramento delle prestazioni operative.',
+        },
+        {
+          degree: 'Specializzazione Post-Laurea in Reti Informatiche',
+          period: '2022 – 2024',
+          status: 'Completato',
+          ongoing: false,
+          focusLabel: 'Focus Accademico:',
+          focusText: 'Architettura delle Reti Aziendali, Sicurezza di Rete, Protocolli di Comunicazione e Gestione Infrastrutture IT.',
+          highlightLabel: 'Punto di Forza:',
+          highlightText: 'Diagnostica avanzata della connettività, mitigazione dei guasti di rete e continuità operativa in ambienti critici.',
+        },
+        {
+          degree: 'Laurea Tecnologica in Analisi e Sviluppo di Sistemi',
+          period: '2015 – 2017',
+          status: 'Completato',
+          ongoing: false,
+          focusLabel: 'Focus Accademico:',
+          focusText: 'Ingegneria del Software, Architettura dei Sistemi Web, Database (SQL) e Sicurezza delle Informazioni.',
+          highlightLabel: 'Punto di Forza:',
+          highlightText: 'Risoluzione di sistemi complessi, integrazione applicativa e logica di programmazione per ambienti cloud e web.',
+        },
+      ],
+      addTitle: 'Formazione Aggiuntiva',
+      addBadge: 'Certificazioni',
+      additional: [
+        {
+          title: 'Studi di Lingua Inglese',
+          meta: 'CCAA • Paraná, Brasile',
+          status: 'In corso',
+          ongoing: true,
+        },
+        {
+          title: 'Certificazione Eccellenza nel Servizio Clienti',
+          meta: '02/2021 • V2 Consulting',
+          status: 'Certificato',
+          ongoing: false,
+        },
+      ],
+    },
+    microProjects: [
+      {
+        title: 'Architettura di Simulazione Gateway DICOM',
+        badge: 'DICOM / PACS / DOCKER',
+        summary: 'Simulazione containerizzata di gateway di imaging medico in Linux/WSL2 con Docker, Docker Compose, Python (pydicom), DCMTK (storescu/storescp) e Orthanc PACS.',
+        stack: ['Docker', 'Python / pydicom', 'DCMTK & Orthanc', 'WSL2'],
+        url: 'https://github.com/binootto/DICOM-GATEWAY-SIMULATION-ARCHITECTURE-WSL2',
+        cta: 'Vedi Repository',
+        siteUrl: 'https://binootto.github.io/DICOM-GATEWAY-SIMULATION-ARCHITECTURE/',
+        siteCta: 'Apri Sito',
+        variant: '',
+      },
+      {
+        title: 'Ispettore Modelli GLB',
+        badge: 'THREE.JS / GLTF',
+        summary: 'Visualizzatore 3D nel browser per caricare, ruotare e illuminare modelli GLTF/GLB con Three.js e WebGL, ospitato su GitHub Pages.',
+        stack: ['Three.js', 'WebGL / GLB', 'TypeScript', 'GitHub Pages'],
+        url: 'https://github.com/binootto/glbviewer3d',
+        cta: 'Vedi Repository',
+        siteUrl: 'https://binootto.github.io/glbviewer3d/',
+        siteCta: 'Apri Demo',
+        variant: 'green',
+      },
+      {
+        title: 'Portfolio Terminale Interattivo',
+        badge: 'TERMINALE / CLI',
+        summary: 'Terminale scuro in stile macOS realizzato con React, TypeScript, HTML5 e CSS3, con scorciatoie (frecce, Tab, Esc), navigazione e mini-interprete Python.',
+        stack: ['React', 'TypeScript', 'HTML5 / CSS3', 'Mini-Python'],
+        url: 'https://github.com/binootto/binootto.github.io',
+        cta: 'Vedi Repository',
+        siteUrl: 'https://binootto.github.io/',
+        siteCta: 'Avvia App',
+        variant: 'magenta',
+      },
+      {
+        title: 'Rilievo 3D & Sentieri Ibitiraquire',
+        badge: '3D / STL / WEB',
+        summary: 'Visualizzatore 3D di mesh STL e tappe del Pico Paraná e della Serra do Ibitiraquire con React, TypeScript, Three.js e WebGL su GitHub Pages.',
+        stack: ['React & TypeScript', 'Three.js / STL', 'Rilievo 3D', 'GitHub Pages'],
+        url: 'https://binootto.github.io/ibitiraquire-3d-viewer/',
+        cta: 'Apri Demo',
+        siteUrl: 'https://raw.githubusercontent.com/binootto/ibitiraquire3d/main/ibitiraquire.stl',
+        siteCta: 'Scarica STL',
+        variant: '',
+      },
+      {
+        title: 'MacCleanOrganizer',
+        badge: 'PYTHON / DESKTOP UI',
+        summary: 'Organizzatore desktop scuro stile Terminale macOS in Python e CustomTkinter che scansiona la radice, ordina per estensione, evita sovrascritture e supporta undo.',
+        stack: ['Python', 'CustomTkinter', 'File System', 'Undo Sicuro'],
+        url: 'https://github.com/binootto/MacCleanOrganizer',
+        cta: 'Vedi Repository',
+        siteUrl: 'https://binootto.github.io/MacCleanOrganizer/',
+        siteCta: 'Apri Sito',
+        variant: 'green',
+      },
+      {
+        title: 'Web Scraper Binotto',
+        badge: 'PYTHON / FASTAPI / PLAYWRIGHT',
+        summary: 'Scraper e app locale (es. 127.0.0.1:8000 in WSL2) con Python (.venv, pip), FastAPI, Uvicorn, Pydantic, httpx asincrono, Playwright (Chromium headless con blocco media opzionale), BeautifulSoup4 con lxml, export CSV (UTF-8 BOM), XLSX (openpyxl) e HTML grezzo, HTML5, CSS3, JavaScript, Jinja2 e validazione URL pubblici.',
+        stack: ['Python / FastAPI', 'Playwright & httpx', 'BeautifulSoup4 / lxml', 'CSV / XLSX / Jinja2'],
+        url: 'https://github.com/binootto/webscrapperbinotto',
+        cta: 'Vedi Repository',
+        siteUrl: 'https://binootto.github.io/webscrapperbinotto/',
+        siteCta: 'Apri Sito',
+        variant: 'magenta',
+      },
+      {
+        title: 'Applicazione di Chat in Tempo Reale',
+        badge: 'NODE.JS / WEBSOCKETS / FRONTEND',
+        summary: 'Chat in tempo reale (commit dal 13 maggio al 1º giugno 2019; chat-app-master.zip, 20 voci, ~133 KB) con backend in src/index.js, src/utils/users.js e src/utils/messages.js e frontend statico in public/ (index.html, chat.html, css/styles.css, css/styles.min.css, img/chat.png, js/chat.js) per stanze, lista utenti, timestamp, posizione, stati form/pulsanti, auto-scroll e guida visiva index.html.',
+        stack: ['Node.js / WebSockets', 'JavaScript (src & public)', 'HTML5 / CSS3', 'GitHub Pages'],
+        url: 'https://github.com/Binotto/chat-app',
+        cta: 'Vedi Repository',
+        siteUrl: 'https://binootto.github.io/chat-app/',
+        siteCta: 'Apri Sito',
+        variant: '',
+      },
+      {
+        title: 'Task Manager API',
+        badge: 'NODE.JS / EXPRESS / REST API',
+        summary: 'API e app backend per la gestione attività multiutente (primo commit il 27/04/2019; attività principale fino a maggio 2019; aggiornamenti README.md nel 2019 e 2021) che separa app.js e index.js con cartelle db, emails, middleware, models e routers, test, fixture e mock SendGrid; utile per basi CRUD e documentata in index.html e README.md.',
+        stack: ['Node.js / Express', 'REST API & Test', 'db / models / routers', 'GitHub Pages'],
+        url: 'https://github.com/Binotto/task-manager-api',
+        cta: 'Vedi Repository',
+        siteUrl: 'https://binootto.github.io/taskmngapi/',
+        siteCta: 'Apri Sito',
+        variant: 'green',
+      },
+      {
+        title: 'Choices App',
+        badge: 'REACT / WEBPACK / EXPRESS',
+        summary: 'App legacy di studio per scelte/decisioni (16–31 maggio 2019; 128 commit) con componenti React (Header, Action, Options, Option, AddOption, Footer), react-modal, persistenza, SCSS/normalize.css, Babel/Webpack (mini-css-extract-plugin), server Node/Express, storico Heroku, prototipi ES6+/React e piano di modernizzazione.',
+        stack: ['React & react-modal', 'SCSS & Webpack / Babel', 'Node.js / Express', 'GitHub Pages'],
+        url: 'https://github.com/Binotto/choices-app',
+        cta: 'Vedi Repository',
+        siteUrl: 'https://binootto.github.io/choicesapp/',
+        siteCta: 'Apri Sito',
+        variant: '',
+      },
+      {
+        title: 'Documento di Pre-Analisi (Supporto)',
+        badge: 'CASE STUDY / SUPPORTO / DOCS',
+        summary: 'Documento di pre-analisi utilizzato nel reparto di supporto/sustainment per strutturare triage dei ticket, analisi causa radice, perimetro di impatto e passaggio operativo di risoluzione.',
+        stack: ['Supporto', 'Pre-Analisi', 'Operazioni Supporto', 'Documentazione'],
+        url: 'https://github.com/binootto/DocPreAnalise',
+        cta: 'Scarica Documento',
+        variant: 'green',
+      },
+      {
+        title: 'Steam Deals Monitor Bot — Interactive HUD',
+        badge: 'AUTOMAZIONE / STEAM DEALS / HUD',
+        summary: 'Interfaccia HUD interattiva e pannello di monitoraggio per tracciare offerte, sconti e avvisi sui giochi Steam in stile telemetria.',
+        stack: ['Steam Deals', 'Bot di Monitoraggio', 'HUD Interattivo', 'GitHub Pages'],
+        url: 'https://github.com/binootto/SteamDealsMonitorBotInteractiveHUD',
+        cta: 'Vedi Repository',
+        siteUrl: 'https://binootto.github.io/SteamDealsMonitorBotInteractiveHUD/',
+        siteCta: 'Apri Sito',
+        variant: 'magenta',
+      },
+    ],
+    playgroundItems: [
+      {
+        title: 'Assistente Magico 3D',
+        badge: 'WEBGL / THREE.JS',
+        desc: 'Assistente mago 3D interattivo con bloom, GSAP, fisica, audio procedurale e terminale integrato.',
+        url: 'https://binootto.github.io/bruxoarcano/',
+        cta: 'Apri Gioco',
+        variant: '',
+      },
+      {
+        title: 'Ibitiraquire 3D Viewer',
+        badge: 'TERRENO 3D / STL',
+        desc: 'Visualizzatore topografico 3D interattivo e simulatore di sentieri e campeggi della Serra do Ibitiraquire.',
+        url: 'https://binootto.github.io/ibitiraquire-3d-viewer/',
+        cta: 'Apri Viewer',
+        variant: 'green',
+      },
+      {
+        title: 'Guardiana delle Araucarie',
+        badge: 'THREE.JS / GIOCO',
+        desc: 'Gioco 3D low-poly di riforestazione in cui guidi una ghiandaia azzurra (Gralha-Azul) per piantare e annaffiare araucarie.',
+        url: 'https://binootto.github.io/gralhaazul/',
+        cta: 'Apri Gioco',
+        variant: 'magenta',
+      },
+      {
+        title: 'Radar di Frequenza',
+        badge: 'CANVAS / AUDIO',
+        desc: 'Mini-gioco interattivo in HTML5 Canvas e Web Audio API creato come esperimento creativo su misura.',
+        url: 'https://binootto.github.io/thauane/',
+        cta: 'Apri Gioco',
+        variant: '',
+      },
+      {
+        title: 'Masmorra',
+        badge: 'PUZZLE / GIOCO',
+        desc: 'Gioco rompicapo e di logica in un dungeon sviluppato per il browser.',
+        url: 'https://binootto.github.io/masmorra/',
+        cta: 'Apri Gioco',
+        variant: 'green',
+      },
+      {
+        title: 'Pico Paraná',
+        badge: 'SPEDIZIONE / CANVAS',
+        desc: 'Gioco di spedizione ed escursione fino alla vetta più alta del Brasile meridionale.',
+        url: 'https://binootto.github.io/picoparana/',
+        cta: 'Apri Gioco',
+        variant: 'magenta',
+      },
+    ],
+    contactCards: {
+      phoneTitle: 'Telefono & WhatsApp',
+      phoneSub: <>Contatto mobile diretto per colloqui, confronti tecnici e opportunità di progetto: <strong>+55 (42) 99909-5468</strong>.</>,
+      whatsappCta: 'Scrivi su WhatsApp Web',
+      copyPhoneCta: 'Copia Numero',
+      linkedinTitle: 'Profilo LinkedIn',
+      linkedinSub: 'Collegati su LinkedIn per visualizzare referenze, tappe di carriera e aggiornamenti professionali.',
+      linkedinCta: 'Apri LinkedIn',
+      githubTitle: 'GitHub & Codice',
+      githubSub: 'Esplora repository, esperimenti web, script di automazione e prototipi di interfacce interattive.',
+      githubCta: 'Apri GitHub',
+      photoTitle: 'Fotografo Professionista',
+      photoSub: <>Storytelling visivo e produzione multimediale tra fotografia tradizionale, riprese d’azione con <strong>GoPro</strong> e cinematografia aerea certificata con <strong>DJI Air 3</strong> — color grading, inquadratura e post-produzione.</>,
+      photoCta: 'Instagram @shotsbybinotto',
+      ytTitle: 'Canale Gaming YouTube',
+      ytSub: <>Sessioni di gioco, walkthrough e momenti salienti dei titoli a cui gioco — registrati, montati e condivisi su <strong>@binottera</strong>.</>,
+      ytCta: 'YouTube @binottera',
+      vcfTitle: 'Biglietto da Visita Digitale',
+      vcfSub: <>Scarica un file <strong>.vcf (vCard)</strong> pronto da importare con telefono, località, LinkedIn e riepilogo del profilo.</>,
+      vcfCta: 'Scarica vCard (.vcf)',
+    },
+    cliWelcome: `Benvenuto! Digita <span class="c-cos">help</span> e premi <span class="c-gold">Invio</span> per esplorare il CV interattivo di <span class="c-sin">Luiz Matheus Binotto</span>.<br><span class="c-muted">Suggerimenti: <span class="c-gold">Tab</span> per completare • <span class="c-gold">↑/↓</span> per la cronologia • <span class="c-gold">ESC</span> per chiudere.</span>`,
+    cliHelp: `
+      <div><span class="c-gold">Comandi Principali:</span></div>
+      <div>• <span class="c-cos">help</span>             — Elenca i comandi disponibili</div>
+      <div>• <span class="c-cos">whoami</span>           — Riepilogo esecutivo &amp; panoramica del profilo</div>
+      <div>• <span class="c-cos">experience</span>       — Percorso professionale ( Dimensa/TOTVS, ecc.)</div>
+      <div>• <span class="c-cos">stack</span>            — Stack tecnico, database, BPM, reti &amp; sviluppo</div>
+      <div>• <span class="c-cos">education</span>        — Titoli accademici &amp; certificazioni</div>
+      <div>• <span class="c-cos">microprojects</span>    — Strumenti, visualizzatori 3D e utility (DICOM, Ibitiraquire, MacCleanOrganizer)</div>
+      <div>• <span class="c-cos">playground</span>       — Giochi browser &amp; laboratori 3D (Masmorra, Pico Paraná, ecc.)</div>
+      <div>• <span class="c-cos">contact</span>          — WhatsApp, LinkedIn, GitHub, Instagram &amp; vCard</div>
+      <div>• <span class="c-cos">goto &lt;sezione&gt;</span>   — Chiudi terminale &amp; vai a <span class="c-sin">home</span>, <span class="c-sin">experience</span>, <span class="c-sin">stack</span>, <span class="c-sin">microprojects</span>, <span class="c-sin">playground</span> o <span class="c-sin">contact</span></div>
+      <div>• <span class="c-cos">clear</span>            — Pulisci lo schermo del terminale</div>
+      <div>• <span class="c-cos">exit</span>             — Chiudi la finestra del terminale</div>
+      <div style="margin-top:6px;"><span class="c-muted">💡 Psst... i più curiosi troveranno anche alcuni comandi nascosti (prova <span class="c-tan">coffee</span>, <span class="c-tan">matrix</span>, <span class="c-tan">python</span> o <span class="c-tan">sudo hire-me</span>).</span></div>
+    `,
+    cliWhoami: `
+      <div><span class="c-sin">Luiz Matheus Binotto</span> <span class="c-muted">| Analista Applicativo I &amp; Analista Sistemi/Processi</span></div>
+      <div>Località: <span class="c-gold">Ponta Grossa, PR, Brasile</span> • Doppia Cittadinanza (<span class="c-cos">Tedesca / Europea &amp; Brasiliana</span>)</div>
+      <div style="margin-top:4px;">Specialista in ecosistemi cloud SaaS sanitari (EHR, RIS, PACS, TISS/TUSS), piattaforme B2B finanziarie e assicurative (Quiver / Dimensa TOTVS), ottimizzazione dei processi As-Is/To-Be, diagnostica SQL complessa, governance ITSM/ITIL e sviluppo web full-stack. Attivo anche come pilota certificato di droni (DJI Air 3) &amp; fotografo (<span class="c-tan">@shotsbybinotto</span>).</div>
+    `,
+    cliExperience: `
+      <div class="cli-item-block"><span class="c-cos">[Ago 2020 — Mag 2026]</span> <strong>Analista di Supporto II</strong> @ <span class="c-cos">Dimensa / TOTVS</span><br><span class="c-muted">Piattaforme B2B critiche di brokeraggio assicurativo (Quiver Plus, MAX, IN, Virtual), Multicálculo, diagnostica SQL, Go-Live ERP &amp; governance ITSM/ITIL.</span></div>
+      <div class="cli-item-block"><span class="c-sin">[Lug 2019 — Ott 2019]</span> <strong>Sviluppatore di Sistemi Junior</strong> @ <span class="c-cos">Minhas Audiências</span><br><span class="c-muted">Sviluppo SaaS legale full-stack con Node.js, AngularJS, MongoDB e API RESTful.</span></div>
+      <div class="cli-item-block"><span class="c-tan">[Set 2018 — Apr 2019]</span> <strong>Analista di Supporto Tecnico Junior</strong> @ <span class="c-cos">Medcloud</span><br><span class="c-muted">Supporto implementazione PACS, flussi DICOM su rete locale (LAN), triage cloud SaaS N1/N2 e formazione utenti.</span></div>
+      <div class="cli-item-block"><span class="c-gold">[Apr 2018 — Set 2018]</span> <strong>Supporto IT Junior</strong> @ <span class="c-cos">Grupo Marista</span><br><span class="c-muted">Infrastruttura LAN/WAN, policy di accesso e supporto postazioni aziendali.</span></div>
+      <div class="cli-item-block"><span class="c-sin">[Feb 2016 — Dic 2017]</span> <strong>Assistente Supporto IT (Tirocinante)</strong> @ <span class="c-cos">Continental</span><br><span class="c-muted">Supporto IT industriale e aziendale, terminali raccolta dati, conformità globale e progetti sociali di donazione computer.</span></div>
+      <div class="cli-item-block"><span class="c-cos">[Gen 2015 — Dic 2015]</span> <strong>Assistente Supporto IT (Tirocinante)</strong> @ <span class="c-cos">Prefeitura Municipal de Carambeí</span><br><span class="c-muted">Sistemi di gestione pubblica, router/switch e routine di backup.</span></div>
+    `,
+    cliStack: `
+      <div><span class="c-sin">Dati &amp; BI:</span> SQL, PostgreSQL, NoSQL, MongoDB, Power BI, Excel Avanzato</div>
+      <div><span class="c-cos">BPM, Governance &amp; ERP:</span> Modellazione As-Is / To-Be, Ottimizzazione Processi, ITSM / ITIL, Gestione SLA / KPI, SAP MM</div>
+      <div><span class="c-gold">Infrastruttura &amp; Reti:</span> Amministrazione Windows &amp; Linux, Virtualizzazione, Sicurezza di Rete, IoT, TCP/IP &amp; Cloud</div>
+      <div><span class="c-tan">Web &amp; Programmazione:</span> JavaScript, Python, Node.js, Angular, React, API REST</div>
+    `,
+    cliEducation: `
+      <div class="cli-item-block"><span class="c-cos">[2022 – Presente | In corso]</span> <strong>Laurea Tecnologica in Processi Gestionali</strong><br><span class="c-muted">Focus: Business Analytical Intelligence, Modellazione &amp; Ottimizzazione dei Processi, Governance &amp; Compliance.</span></div>
+      <div class="cli-item-block"><span class="c-sin">[2022 – 2024 | Completato]</span> <strong>Specializzazione Post-Laurea in Reti Informatiche</strong><br><span class="c-muted">Focus: Architettura Reti Aziendali, Sicurezza, Protocolli &amp; Infrastruttura IT ad Alta Disponibilità.</span></div>
+      <div class="cli-item-block"><span class="c-sin">[2015 – 2017 | Completato]</span> <strong>Laurea Tecnologica in Analisi e Sviluppo di Sistemi</strong><br><span class="c-muted">Focus: Ingegneria del Software, Architettura Sistemi Web, Database SQL &amp; Sicurezza delle Informazioni.</span></div>
+      <div class="cli-item-block"><span class="c-gold">[Certificazioni &amp; Lingue]</span> Studi di Lingua Inglese (CCAA — In corso) • Eccellenza nel Servizio Clienti (V2 Consulting, 02/2021)</div>
+    `,
+    cliMicroProjects: `
+      <div class="cli-item-block"><span class="c-cos">1. Architettura di Simulazione Gateway DICOM</span> — Gateway di imaging medico containerizzato con pydicom, DCMTK storescu/storescp e Orthanc PACS.<br>Repo: <a href="https://github.com/binootto/DICOM-GATEWAY-SIMULATION-ARCHITECTURE-WSL2" target="_blank" rel="noopener noreferrer">https://github.com/binootto/DICOM-GATEWAY-SIMULATION-ARCHITECTURE-WSL2</a></div>
+      <div class="cli-item-block"><span class="c-sin">2. Ispettore Modelli GLB</span> — Visualizzatore web leggero per modelli 3D GLB.<br>Repo: <a href="https://github.com/binootto/glbviewer3d" target="_blank" rel="noopener noreferrer">https://github.com/binootto/glbviewer3d</a> • Demo: <a href="https://binootto.github.io/glbviewer3d/" target="_blank" rel="noopener noreferrer">https://binootto.github.io/glbviewer3d/</a></div>
+      <div class="cli-item-block"><span class="c-cos">3. Portfolio Terminale Interattivo</span> — Modalità CLI con navigazione, cronologia e mini-interprete Python.<br>Repo: <a href="https://github.com/binootto/binootto.github.io" target="_blank" rel="noopener noreferrer">https://github.com/binootto/binootto.github.io</a> • App: <a href="https://binootto.github.io/" target="_blank" rel="noopener noreferrer">https://binootto.github.io/</a></div>
+      <div class="cli-item-block"><span class="c-tan">4. Rilievo 3D &amp; Sentieri Ibitiraquire</span> — Visualizzatore 3D interattivo di rilievo e sentieri.<br>Demo: <a href="https://binootto.github.io/ibitiraquire-3d-viewer/" target="_blank" rel="noopener noreferrer">https://binootto.github.io/ibitiraquire-3d-viewer/</a></div>
+      <div class="cli-item-block"><span class="c-sin">5. MacCleanOrganizer</span> — Organizzatore di file desktop in Python con UI scura ispirata al Terminale macOS (CustomTkinter), scansione radice, ordinamento per estensione, protezione sovrascrittura e annullamento (undo).<br>Repo: <a href="https://github.com/binootto/MacCleanOrganizer" target="_blank" rel="noopener noreferrer">https://github.com/binootto/MacCleanOrganizer</a> • Sito: <a href="https://binootto.github.io/MacCleanOrganizer/" target="_blank" rel="noopener noreferrer">https://binootto.github.io/MacCleanOrganizer/</a></div>
+      <div class="cli-item-block"><span class="c-cos">6. Web Scraper Binotto</span> — Scraper e app locale (es. 127.0.0.1:8000 in WSL2) con Python (.venv, pip), FastAPI, Uvicorn, Pydantic, httpx asincrono, Playwright, BeautifulSoup4 con lxml, export CSV/XLSX/HTML e Jinja2.<br>Repo: <a href="https://github.com/binootto/webscrapperbinotto" target="_blank" rel="noopener noreferrer">https://github.com/binootto/webscrapperbinotto</a> • Sito: <a href="https://binootto.github.io/webscrapperbinotto/" target="_blank" rel="noopener noreferrer">https://binootto.github.io/webscrapperbinotto/</a></div>
+    `,
+    cliPlayground: `
+      <div class="cli-item-block"><span class="c-cos">1. Masmorra (Puzzle)</span> — Gioco di logica in dungeon per browser.<br>Avvia: <a href="https://binootto.github.io/masmorra/" target="_blank" rel="noopener noreferrer">https://binootto.github.io/masmorra/</a></div>
+      <div class="cli-item-block"><span class="c-sin">2. Pico Paraná (Avventura)</span> — Scala la vetta più alta del Brasile meridionale.<br>Avvia: <a href="https://binootto.github.io/picoparana/" target="_blank" rel="noopener noreferrer">https://binootto.github.io/picoparana/</a></div>
+      <div class="cli-item-block"><span class="c-cos">3. Guardiana delle Araucarie (Gioco Ecologico)</span> — Riforestazione nelle foreste di araucarie del Paraná.<br>Avvia: <a href="https://binootto.github.io/gralhaazul/" target="_blank" rel="noopener noreferrer">https://binootto.github.io/gralhaazul/</a></div>
+      <div class="cli-item-block"><span class="c-tan">4. Assistente Magico 3D (WebGL)</span> — Grimorio arcano e assistente 3D interattivo.<br>Avvia: <a href="https://binootto.github.io/bruxoarcano/" target="_blank" rel="noopener noreferrer">https://binootto.github.io/bruxoarcano/</a></div>
+      <div class="cli-item-block"><span class="c-sin">5. Ibitiraquire 3D Viewer (WebGL)</span> — Esploratore topografico 3D della Serra do Ibitiraquire.<br>Avvia: <a href="https://binootto.github.io/ibitiraquire-3d-viewer/" target="_blank" rel="noopener noreferrer">https://binootto.github.io/ibitiraquire-3d-viewer/</a></div>
+      <div class="cli-item-block"><span class="c-gold">6. Radar di Frequenza (Signal Lab)</span> — Esperimento audio e armonico interattivo su Canvas.<br>Avvia: <a href="https://binootto.github.io/thauane/" target="_blank" rel="noopener noreferrer">https://binootto.github.io/thauane/</a></div>
+    `,
+    cliContact: `
+      <div>• <span class="c-cos">Telefono / WhatsApp:</span> <a href="https://web.whatsapp.com/send?phone=5542999095468" target="_blank" rel="noopener noreferrer">+55 (42) 99909-5468</a></div>
+      <div>• <span class="c-sin">LinkedIn:</span> <a href="https://www.linkedin.com/in/matheus-binotto-b944622ba/" target="_blank" rel="noopener noreferrer">linkedin.com/in/matheus-binotto-b944622ba</a></div>
+      <div>• <span class="c-sin">GitHub:</span> <a href="https://github.com/Binotto" target="_blank" rel="noopener noreferrer">github.com/Binotto</a></div>
+      <div>• <span class="c-tan">Gaming &amp; Gameplay (YouTube):</span> <a href="https://www.youtube.com/@binottera" target="_blank" rel="noopener noreferrer">youtube.com/@binottera</a></div>
+      <div>• <span class="c-tan">Fotografia &amp; Drone:</span> <a href="https://www.instagram.com/shotsbybinotto/" target="_blank" rel="noopener noreferrer">@shotsbybinotto</a></div>
+    `,
+    cliSudoHire: `
+      <div><span class="c-cos">[sudo] password per recruiter: ********</span></div>
+      <div><span class="c-sin">✔ Permesso accordato!</span> Inizializzazione del protocollo di assunzione per <span class="c-gold">Luiz Matheus Binotto</span>...</div>
+      <div style="margin-top:4px;">• Mentalità analitica + oltre 10 anni tra SaaS Sanitario, FinTech/Assicurazioni B2B &amp; Infrastruttura IT: <span class="c-cos">VERIFICATO</span></div>
+      <div>• Pronto a ottimizzare processi, scrivere query SQL complesse e rilasciare soluzioni resilienti: <span class="c-cos">CONFERMATO</span></div>
+      <div style="margin-top:6px;">Canali diretti sbloccati → <a href="https://web.whatsapp.com/send?phone=5542999095468" target="_blank" rel="noopener noreferrer">WhatsApp Web (+55 42 99909-5468)</a> • <a href="https://www.linkedin.com/in/matheus-binotto-b944622ba/" target="_blank" rel="noopener noreferrer">Profilo LinkedIn</a> • <a href="https://github.com/Binotto" target="_blank" rel="noopener noreferrer">GitHub</a></div>
+    `,
+    cliCoffee: `
+      <div class="cli-ascii">      (  )   (   )  )
+       ) (   )  (  (
+       ( )  (    ) )
+       _____________
+      &lt;_____________&gt; ___
+      |             |/ _ \
+      |   CAFFÈ     | | | |
+      |   200 OK    |_| |_|
+      |             |\___/
+      \_____________/</div>
+      <div><span class="c-gold">Stato Sistema:</span> Trasformazione della caffeina in query SQL pulite, flussi As-Is/To-Be e web app resilienti dal 2015. ☕⚡</div>
+    `,
+    cliMatrixOn: `<span class="c-cos">Svegliati, Neo...</span> Tema Matrix attivato. Digita di nuovo <span class="c-cos">matrix</span> per ripristinare il tema standard.`,
+    cliMatrixOff: `<span class="c-sin">Disconnesso da Matrix.</span> Tema glassmorphism cyberpunk standard ripristinato.`,
+    cliPythonBanner: `<span class="c-gold">Python 3.12.0 (Console Sandbox Browser)</span> — Prova espressioni come <span class="c-cos">2 + 2</span>, <span class="c-cos">8 * (4 + 3)</span> o <span class="c-cos">print("Ciao!")</span>. Digita <span class="c-tan">exit()</span> per uscire.`,
+    cliPythonExit: `<span class="c-muted">Console interattiva Python chiusa.</span>`,
+    cliRmRfAlert: `<span class="c-tan">⚠️ ALLERTA CRITICA: Eliminazione dei file di sistema...</span>`,
+    cliRmRfJoke: `Ops... Scherzavo! 😉 Ricostruzione della struttura...`,
+    cliRmRfRestored: `<span class="c-cos">[✔] Sistema ripristinato al 100%!</span>`,
+    cliGotoUsage: `Uso: <span class="c-cos">goto &lt;sezione&gt;</span> — Sezioni disponibili: <span class="c-sin">home</span>, <span class="c-sin">experience</span>, <span class="c-sin">stack</span>, <span class="c-sin">playground</span> o <span class="c-sin">contact</span>.`,
+    cliGotoSuccess: (sec: string) => `Navigazione verso <span class="c-cos">${sec}</span>...`,
+    cliNotFound: (cmd: string) => `Comando non trovato: <span class="c-tan">${cmd}</span>. Digita <span class="c-cos">help</span> per vedere i comandi disponibili.`,
+  },
+
+  de: {
+    resumePill: 'Interaktiver Lebenslauf',
+    navHome: 'Start',
+    navExperience: 'Erfahrung',
+    navStack: 'Stack & Ausbildung',
+    navPlayground: 'Playground',
+    navContact: 'Kontakt',
+    heroLocation: 'Luiz Matheus Binotto • Ponta Grossa, PR, Brasilien',
+    heroLine1: 'Du bist jetzt,',
+    heroLine2: 'neugierig.',
+    heroLine3: 'schau dich gerne weiter um',
+    btnExploreText: 'Erfahrung Entdecken',
+    btnStackText: 'Stack & Ausbildung',
+    btnCliText: 'Terminal',
+    expTag: '01 // Beruflicher Werdegang',
+    experienceHeading: 'Berufserfahrung',
+    expSubtitle:
+      'Umfassende Laufbahn in vernetzten Cloud-Healthcare-Ökosystemen (Medcloud), B2B-Finanz- und Versicherungsmakler-Plattformen (Quiver / Dimensa TOTVS), As-Is/To-Be-Geschäftsprozessanalyse, Full-Stack-Webentwicklung und industriellem IT-Betrieb.',
+    stackTag: '02 // Kompetenzen & Abschlüsse',
+    stackHeading: 'Stack & Ausbildung',
+    stackSubtitle:
+      'Multidisziplinärer akademischer Hintergrund in Systementwicklung, Managementprozessen und Computernetzwerken kombiniert mit Datenanalyse, Governance und Full-Stack-Entwicklung.',
+    microTag: '02b // Kompakte Builds & Tools',
+    microHeading: 'Mikroprojekte',
+    microSubtitle:
+      'Fokussierte Tools, Desktop Apps, 3D-/2D-Viewer und leichte Browser-Apps für schnelle Iteration und klaren praktischen Nutzen.',
+    playgroundTag: '03 // Interaktive Experimente & Spiele',
+    playgroundHeading: 'Playground',
+    playgroundSubtitle:
+      'Browser-Minispiele, 3D-WebGL-Gelände & arkane Labore sowie interaktive Signalanalysatoren auf GitHub Pages.',
+    contactTag: '04 // Direkte Kanäle',
+    contactHeading: 'Kontakt & Vernetzung',
+    contactSubtitle:
+      'Ansässig in Ponta Grossa, PR, Brasilien — Doppelte Staatsbürgerschaft (Deutsch / Europäisch & Brasilianisch). Offen für Positionen in Systemanalyse, Prozessoptimierung, IT-Governance und kreativer visueller Produktion.',
+    pauseLabel: 'Pause',
+    playLabel: 'Start',
+    focusLabel: 'Hintergrund-Fokus',
+    toastPhone: 'Telefonnummer in die Zwischenablage kopiert: ',
+    toastWhatsapp: 'WhatsApp Web wird geöffnet (+55 42 99909-5468)...',
+    toastVcf: 'Luiz_Matheus_Binotto.vcf heruntergeladen',
+    toastFocus: 'Fokus-Modus aktiv — ziehe den Punkt direkt auf dem Einheitskreis',
+    toastAlien: '🛸 Strahl aktiviert — Kontakt wird geöffnet!',
+    toastJupiter: '🪐💥 JUPITER ZERSPRENGT!',
+    toastBigBang: '💥 25.0x SINGULARITÄT ERREICHT — URKNALL!',
+    experiences: [
+{
+        title: 'Support Analyst II',
+        period: 'Aug 2020 — Mai 2026',
+        company: 'Dimensa / TOTVS • Remote (São Paulo, SP)',
+        accent: 'var(--accent-cos)',
+        highlight: true,
+        periodStyle: {
+          color: 'var(--accent-cos)',
+          background: 'rgba(0, 255, 136, 0.12)',
+          borderColor: 'rgba(0, 255, 136, 0.3)',
+        },
+        bullets: [
+          <>Spezialisierter technischer und beratender Support für geschäftskritische B2B-Finanz- und Versicherungsplattformen im N1/N2-Bereich mit tiefgreifender funktionaler und technischer Verantwortung in den Ökosystemen <strong>Quiver Plus</strong>, <strong>Quiver MAX</strong>, <strong>Quiver IN</strong> und <strong>Quiver Virtual</strong>.</>,
+          <>Diagnose und Stabilisierung durchgängiger Makler-Workflows in <strong>Quiver Plus / MAX / IN / Virtual</strong> — Policen- und Antragslebenszyklus, automatisierte Verarbeitung von Versichererdateien (<em>baixa automática</em>), Provisionsabrechnung, Schadenmanagement, CRM, Maklerportale und <em>Multicálculo</em>-Integrationen — zur Reduzierung operativer Nacharbeit.</>,
+          <>Durchführung von <strong>As-Is / To-Be</strong>-Prozessanalysen, Anforderungsdefinition und Engpassbeseitigung zur optimalen Abstimmung zwischen Systemlogik und Maklerbetrieb.</>,
+          <>Entwicklung komplexer <strong>SQL</strong>-Abfragen zur Eingrenzung von Produktionsfehlern, Prüfung von Geschäfts- und Provisionsregeln, Erstellung operativer Berichte und sicherer Datenbereinigung.</>,
+          <>Steuerung von Rollout-Meilensteinen und betreuten <em>Go-Live</em>-Übergängen inklusive Post-Cutover-Stabilisierung sowie praxisnaher Schulung von Systemanwendern und Key Usern.</>,
+          <>Aufbau technischer Playbooks, Datenwörterbücher und Wissensdatenbankartikel unter <strong>ITSM / ITIL</strong>-Governance zur Beschleunigung von Analysen und SLA-Einhaltung.</>,
+        ],
+        tags: [
+          'Quiver Plus / MAX / IN / Virtual',
+          'Versicherungsmakler & Multicálculo',
+          'As-Is / To-Be Prozessmodellierung',
+          'SQL-Produktionsdiagnostik',
+          'ERP Go-Live & Anwenderschulung',
+          'ITSM / ITIL Governance',
+        ],
+      },
+{
+        title: 'Junior Systems Developer',
+        period: 'Jul 2019 — Okt 2019',
+        company: 'Minhas Audiências • Ponta Grossa, PR',
+        accent: 'var(--accent-sin)',
+        highlight: false,
+        periodStyle: {},
+        bullets: [
+          <>Full-Stack-Entwicklung neuer Funktionen und Behebung von Produktionsfehlern auf einer juristischen SaaS-Webplattform mit <strong>Node.js</strong> im Back-End und <strong>AngularJS</strong> im Front-End.</>,
+          <>Dokumentenmodellierung, Abfrageoptimierung und Sicherstellung der Datenkonsistenz in <strong>MongoDB</strong>-Collections (NoSQL).</>,
+          <>Entwicklung, Integration und Wartung von <strong>RESTful APIs</strong> mit durchgängiger Auslieferung und Diagnose über Staging- und Produktionsumgebungen hinweg.</>,
+        ],
+        tags: ['Node.js', 'AngularJS', 'MongoDB', 'REST APIs'],
+      },
+{
+        title: 'Junior Technical Support Analyst',
+        period: 'Sep 2018 — Apr 2019',
+        company: 'Medcloud • Ponta Grossa, PR',
+        accent: 'var(--accent-tan)',
+        highlight: false,
+        periodStyle: {
+          color: 'var(--accent-tan)',
+          background: 'rgba(255, 0, 127, 0.1)',
+          borderColor: 'rgba(255, 0, 127, 0.25)',
+        },
+        bullets: [
+          <>Unterstützung bei <strong>PACS-Rollouts</strong> und Aufbau/Fehlersuche von <strong>DICOM-Workflows im lokalen Netzwerk (LAN)</strong>, inklusive <em>AE Title</em>, Port-/IP-Konfiguration, Kommunikationstests zwischen Modalitäten und PACS sowie Reduzierung von Übertragungsfehlern.</>,
+          <>First-Line Cloud-SaaS-Support und <strong>N1/N2-Störungstriage</strong> für Kliniken und Krankenhäuser in hochverfügbaren Betriebsumgebungen.</>,
+          <>Untersuchung von Verbindungsproblemen, Stammdateninkonsistenzen und Überwachung von Web-Integrationen zur Vermeidung von Workflow-Unterbrechungen.</>,
+          <>Durchführung von Onboarding und praxisnahen Schulungen für Systemanwender zur reibungslosen Einführung und Reduzierung wiederkehrender Tickets.</>,
+        ],
+        tags: ['PACS-Rollout', 'DICOM & LAN-Workflows', 'Cloud-SaaS & N1/N2-Triage', 'Anwenderschulung'],
+      },
+{
+        title: 'Junior IT Support',
+        period: 'Apr 2018 — Sep 2018',
+        company: 'Grupo Marista • Ponta Grossa, PR',
+        accent: 'var(--accent-gold)',
+        highlight: false,
+        periodStyle: {
+          color: 'var(--accent-gold)',
+          background: 'rgba(255, 209, 102, 0.1)',
+          borderColor: 'rgba(255, 209, 102, 0.26)',
+        },
+        bullets: [
+          <>Präventive und korrigierende Wartung der IT-Infrastruktur, lokaler und überregionaler Netzwerke (<strong>LAN/WAN</strong>), Server und Netzwerkkomponenten zur Sicherung der Betriebsverfügbarkeit.</>,
+          <>Verwaltung von Benutzerkonten, Verzeichnisrechten und Netzwerkzugriffsrichtlinien gemäß institutionellen Informationssicherheitsstandards.</>,
+          <>N1/N2-Support für Hardware, Arbeitsplätze und Unternehmenssoftware in akademischen und administrativen Bereichen inklusive Geräte-Standardisierung und Asset-Tracking.</>,
+          <><strong>Administrativer, logistischer und technischer Support bei schulischen Veranstaltungen und Studentenfesten</strong>, einschließlich Bereitstellung von Netzwerkinfrastruktur, Medientechnik und operativer Vor-Ort-Betreuung.</>,
+        ],
+        tags: ['LAN / WAN Netzwerke', 'Zugriffsverwaltung', 'IT-Asset-Lifecycle', 'Event-Logistik & IT'],
+      },
+{
+        title: 'IT Support Assistent (Praktikant)',
+        period: 'Feb 2016 — Dez 2017',
+        company: 'Continental • Ponta Grossa, PR',
+        accent: 'var(--accent-sin)',
+        highlight: false,
+        periodStyle: {},
+        bullets: [
+          <>First-Line N1/N2-Support für Produktionswerk und Verwaltungsbüros: Desktops, Notebooks, industrielle Datenerfassungsterminals und OS-Deployment.</>,
+          <>Unterstützung bei der Shopfloor-Netzwerküberwachung, strukturierter Verkabelung und Terminal-Konnektivität unter globaler IT-Governance, Sicherheit und Audit-Compliance.</>,
+          <>Initiierung und Aufbau <strong>sozialer Projekte zur Computerspende</strong>, einschließlich Hardware-Aufbereitung, sicherer Datenlöschung, OS-Installation und Bereitstellung für gemeinnützige Einrichtungen.</>,
+        ],
+        tags: ['Industrie- & Corporate-Support', 'Netzwerk & Verkabelung', 'Globale Compliance & Audit', 'Soziale IT-Projekte'],
+      },
+{
+        title: 'IT Support Assistent (Praktikant)',
+        period: 'Jan 2015 — Dez 2015',
+        company: 'Prefeitura Municipal de Carambeí • Carambeí, PR',
+        accent: 'var(--accent-cos)',
+        highlight: false,
+        periodStyle: {
+          color: 'var(--accent-cos)',
+          background: 'rgba(0, 255, 136, 0.1)',
+          borderColor: 'rgba(0, 255, 136, 0.25)',
+        },
+        bullets: [
+          <>Betreuung integrierter öffentlicher Verwaltungssysteme, lokaler Netzwerkinfrastruktur (Router, Switches und strukturierte Verkabelung), Zugriffsrechte sowie täglicher Backup-Routinen zur Sicherung der Datenkontinuität.</>,
+          <>N1/N2-Support für Hardware, Betriebssysteme und Bürosoftware für Mitarbeitende verschiedener städtischer Fachabteilungen.</>,
+        ],
+        tags: ['Öffentliche Verwaltungssysteme', 'Router & Switches', 'Backup- & Zugriffsroutinen'],
+      }
+    ],
+    stackSection: {
+      skillsTitle: 'Technischer Stack & Kompetenzen',
+      skillsBadge: 'Kernkompetenzen',
+      skillGroups: [
+        {
+          label: 'Daten, Datenbanken & Business Intelligence',
+          chips: ['SQL', 'PostgreSQL', 'NoSQL', 'MongoDB', 'Power BI', 'Excel Fortgeschritten'],
+        },
+        {
+          label: 'Business Process Management (BPM), Governance & ERP',
+          chips: ['As-Is / To-Be Prozessmodellierung', 'Prozessoptimierung', 'ITSM / ITIL', 'SLA / KPI Management', 'SAP MM'],
+        },
+        {
+          label: 'Infrastruktur, Netzwerke & Webentwicklung',
+          chips: [
+            'Windows & Linux Netzwerkadministration',
+            'Server-Virtualisierung',
+            'Netzwerksicherheit',
+            'Internet of Things (IoT)',
+            'TCP/IP & Cloud-Infrastruktur',
+            'JavaScript',
+            'Python',
+            'Node.js',
+            'Angular',
+            'React',
+            'REST APIs',
+          ],
+        },
+      ],
+      eduTitle: 'Akademische Ausbildung',
+      eduBadge: 'Abschlüsse',
+      degrees: [
+        {
+          degree: 'Bachelor (B.Tech) in Managementprozessen',
+          period: '2022 – Heute',
+          status: 'Laufend',
+          ongoing: true,
+          focusLabel: 'Studienschwerpunkt:',
+          focusText: 'Business Analytical Intelligence, Prozessmodellierung & -optimierung, Governance und Compliance.',
+          highlightLabel: 'Highlight:',
+          highlightText: 'Praxisnahe Anwendung von Datenanalyse zur Entscheidungsunterstützung und Steigerung der operativen Leistungsfähigkeit.',
+        },
+        {
+          degree: 'Postgraduale Spezialisierung in Computernetzwerken',
+          period: '2022 – 2024',
+          status: 'Abgeschlossen',
+          ongoing: false,
+          focusLabel: 'Studienschwerpunkt:',
+          focusText: 'Unternehmensnetzwerkarchitektur, Netzwerksicherheit, Kommunikationsprotokolle und IT-Infrastrukturmanagement.',
+          highlightLabel: 'Highlight:',
+          highlightText: 'Erweiterte Konnektivitätsdiagnostik, Fehlerminimierung und Verfügbarkeitssicherung in hochkritischen Umgebungen.',
+        },
+        {
+          degree: 'Bachelor (B.Tech) in Systemanalyse & Softwareentwicklung',
+          period: '2015 – 2017',
+          status: 'Abgeschlossen',
+          ongoing: false,
+          focusLabel: 'Studienschwerpunkt:',
+          focusText: 'Software Engineering, Web-Systemarchitektur, Datenbanken (SQL) und Informationssicherheit.',
+          highlightLabel: 'Highlight:',
+          highlightText: 'Analyse komplexer Systeme, Anwendungsintegration und Programmierlogik für Cloud- und Web-Umgebungen.',
+        },
+      ],
+      addTitle: 'Weiterbildung & Zertifikate',
+      addBadge: 'Zertifizierungen',
+      additional: [
+        {
+          title: 'Englisch-Sprachstudium',
+          meta: 'CCAA • Paraná, Brasilien',
+          status: 'Laufend',
+          ongoing: true,
+        },
+        {
+          title: 'Zertifikat für Exzellenz im Kundenservice',
+          meta: '02/2021 • V2 Consulting',
+          status: 'Zertifiziert',
+          ongoing: false,
+        },
+      ],
+    },
+    microProjects: [
+      {
+        title: 'DICOM-Gateway-Simulationsarchitektur',
+        badge: 'DICOM / PACS / DOCKER',
+        summary: 'Containerisierte Medizinbild-Gateway-Simulation unter Linux/WSL2 mit Docker, Docker Compose, Python (pydicom), DCMTK (storescu/storescp) und Orthanc PACS.',
+        stack: ['Docker', 'Python / pydicom', 'DCMTK & Orthanc', 'WSL2'],
+        url: 'https://github.com/binootto/DICOM-GATEWAY-SIMULATION-ARCHITECTURE-WSL2',
+        cta: 'Repository öffnen',
+        siteUrl: 'https://binootto.github.io/DICOM-GATEWAY-SIMULATION-ARCHITECTURE/',
+        siteCta: 'Website öffnen',
+        variant: '',
+      },
+      {
+        title: 'GLB-Modell-Inspektor',
+        badge: 'THREE.JS / GLTF',
+        summary: 'Browser-3D-Viewer zum Laden, Drehen und Beleuchten von GLTF/GLB-Modellen mit Three.js und WebGL, bereitgestellt auf GitHub Pages.',
+        stack: ['Three.js', 'WebGL / GLB', 'TypeScript', 'GitHub Pages'],
+        url: 'https://github.com/binootto/glbviewer3d',
+        cta: 'Repository öffnen',
+        siteUrl: 'https://binootto.github.io/glbviewer3d/',
+        siteCta: 'Demo öffnen',
+        variant: 'green',
+      },
+      {
+        title: 'Interaktives CLI-Portfolio',
+        badge: 'TERMINAL / CLI',
+        summary: 'Dunkles macOS-Terminal mit React, TypeScript, HTML5 und CSS3, inklusive Tastaturkürzeln (Pfeile, Tab, Esc), Bereichsnavigation und Mini-Python.',
+        stack: ['React', 'TypeScript', 'HTML5 / CSS3', 'Mini-Python'],
+        url: 'https://github.com/binootto/binootto.github.io',
+        cta: 'Repository öffnen',
+        siteUrl: 'https://binootto.github.io/',
+        siteCta: 'App starten',
+        variant: 'magenta',
+      },
+      {
+        title: 'Ibitiraquire 3D-Gelände & Routen',
+        badge: '3D / STL / WEB',
+        summary: '3D-Viewer für STL-Geländenetze und Etappen von Pico Paraná und Serra do Ibitiraquire mit React, TypeScript, Three.js und WebGL auf GitHub Pages.',
+        stack: ['React & TypeScript', 'Three.js / STL', '3D-Gelände', 'GitHub Pages'],
+        url: 'https://binootto.github.io/ibitiraquire-3d-viewer/',
+        cta: 'Demo öffnen',
+        siteUrl: 'https://raw.githubusercontent.com/binootto/ibitiraquire3d/main/ibitiraquire.stl',
+        siteCta: 'STL herunterladen',
+        variant: '',
+      },
+      {
+        title: 'MacCleanOrganizer',
+        badge: 'PYTHON / DESKTOP UI',
+        summary: 'Dunkler macOS-Terminal-Dateiorganisator mit Python und CustomTkinter, der Stammordner scannt, nach Endung sortiert, Überschreiben verhindert und Undo bietet.',
+        stack: ['Python', 'CustomTkinter', 'Dateisystem', 'Sicheres Undo'],
+        url: 'https://github.com/binootto/MacCleanOrganizer',
+        cta: 'Repository öffnen',
+        siteUrl: 'https://binootto.github.io/MacCleanOrganizer/',
+        siteCta: 'Website öffnen',
+        variant: 'green',
+      },
+      {
+        title: 'Web Scraper Binotto',
+        badge: 'PYTHON / FASTAPI / PLAYWRIGHT',
+        summary: 'Scraper und lokale App (z. B. 127.0.0.1:8000 unter WSL2) mit Python (.venv, pip), FastAPI, Uvicorn, Pydantic, asynchronem httpx, Playwright (Headless-Chromium mit optionaler Medienblockade), BeautifulSoup4 mit lxml, CSV- (UTF-8 BOM), XLSX- (openpyxl) und Roh-HTML-Export, HTML5, CSS3, JavaScript, Jinja2 sowie öffentlicher URL-Prüfung.',
+        stack: ['Python / FastAPI', 'Playwright & httpx', 'BeautifulSoup4 / lxml', 'CSV / XLSX / Jinja2'],
+        url: 'https://github.com/binootto/webscrapperbinotto',
+        cta: 'Repository öffnen',
+        siteUrl: 'https://binootto.github.io/webscrapperbinotto/',
+        siteCta: 'Website öffnen',
+        variant: 'magenta',
+      },
+      {
+        title: 'Echtzeit-Chat-Anwendung',
+        badge: 'NODE.JS / WEBSOCKETS / FRONTEND',
+        summary: 'Echtzeit-Chat (Commits vom 13. Mai bis 1. Juni 2019; chat-app-master.zip, 20 Einträge, ~133 KB) mit Backend in src/index.js, src/utils/users.js und src/utils/messages.js sowie statischem Frontend in public/ (index.html, chat.html, css/styles.css, css/styles.min.css, img/chat.png, js/chat.js) für Räume, Nutzerliste, Zeitstempel, Standortfreigabe, Formular-/Button-Status, Auto-Scroll und visuellem index.html-Guide.',
+        stack: ['Node.js / WebSockets', 'JavaScript (src & public)', 'HTML5 / CSS3', 'GitHub Pages'],
+        url: 'https://github.com/Binotto/chat-app',
+        cta: 'Repository öffnen',
+        siteUrl: 'https://binootto.github.io/chat-app/',
+        siteCta: 'Website öffnen',
+        variant: '',
+      },
+      {
+        title: 'Task Manager API',
+        badge: 'NODE.JS / EXPRESS / REST API',
+        summary: 'Multi-User-Aufgaben-Backend-API (erster Commit am 27.04.2019; Schwerpunkt bis Mai 2019; README.md-Anpassungen 2019 und 2021) mit Trennung von app.js und index.js, Ordnern db, emails, middleware, models und routers, Tests, Fixtures sowie SendGrid-Mock; geeignet für CRUD-Grundlagen und dokumentiert in index.html und README.md.',
+        stack: ['Node.js / Express', 'REST-API & Tests', 'db / models / routers', 'GitHub Pages'],
+        url: 'https://github.com/Binotto/task-manager-api',
+        cta: 'Repository öffnen',
+        siteUrl: 'https://binootto.github.io/taskmngapi/',
+        siteCta: 'Website öffnen',
+        variant: 'green',
+      },
+      {
+        title: 'Choices App',
+        badge: 'REACT / WEBPACK / EXPRESS',
+        summary: 'Legacy-Lern-App für Entscheidungen (16.–31. Mai 2019; 128 Commits) mit React-Komponenten (Header, Action, Options, Option, AddOption, Footer), react-modal, Persistenz, SCSS/normalize.css, Babel/Webpack (mini-css-extract-plugin), Node/Express-Server, Heroku-Historie, ES6+/React-Prototypen und Modernisierungsplan.',
+        stack: ['React & react-modal', 'SCSS & Webpack / Babel', 'Node.js / Express', 'GitHub Pages'],
+        url: 'https://github.com/Binotto/choices-app',
+        cta: 'Repository öffnen',
+        siteUrl: 'https://binootto.github.io/choicesapp/',
+        siteCta: 'Website öffnen',
+        variant: '',
+      },
+      {
+        title: 'Voranalyse-Dokument (Sustainment)',
+        badge: 'FALLSTUDIE / SUSTAINMENT / DOCS',
+        summary: 'Voranalyse-Dokument aus dem Sustainment-Bereich zur Strukturierung von Ticket-Triage, Ursachenanalyse, Auswirkungsbereich und Übergabe bei der Störungsbehebung.',
+        stack: ['Sustainment', 'Voranalyse', 'Support-Betrieb', 'Dokumentation'],
+        url: 'https://github.com/binootto/DocPreAnalise',
+        cta: 'Dokument herunterladen',
+        variant: 'green',
+      },
+      {
+        title: 'Steam Deals Monitor Bot — Interactive HUD',
+        badge: 'AUTOMATISIERUNG / STEAM DEALS / HUD',
+        summary: 'Interaktives HUD und Monitoring-Dashboard im Telemetrie-Stil zur Überwachung von Steam-Angeboten, Rabatten und Preisalarmen.',
+        stack: ['Steam Deals', 'Monitoring-Bot', 'Interaktives HUD', 'GitHub Pages'],
+        url: 'https://github.com/binootto/SteamDealsMonitorBotInteractiveHUD',
+        cta: 'Repository öffnen',
+        siteUrl: 'https://binootto.github.io/SteamDealsMonitorBotInteractiveHUD/',
+        siteCta: 'Website öffnen',
+        variant: 'magenta',
+      },
+    ],
+    playgroundItems: [
+      {
+        title: '3D-Magie-Assistent',
+        badge: 'WEBGL / THREE.JS',
+        desc: 'Interaktiver 3D-Zauberer-Assistent mit Bloom, GSAP, Physik, prozeduralem Audio und integriertem Terminal.',
+        url: 'https://binootto.github.io/bruxoarcano/',
+        cta: 'Spiel Öffnen',
+        variant: '',
+      },
+      {
+        title: 'Ibitiraquire 3D Viewer',
+        badge: '3D-GELÄNDE / STL',
+        desc: 'Interaktiver topografischer 3D-Gelände-Viewer und Wander-/Camping-Routensimulator für die Serra do Ibitiraquire.',
+        url: 'https://binootto.github.io/ibitiraquire-3d-viewer/',
+        cta: 'Viewer Öffnen',
+        variant: 'green',
+      },
+      {
+        title: 'Hüterin der Araukarien',
+        badge: 'THREE.JS / SPIEL',
+        desc: 'Low-Poly-3D-Aufforstungsspiel, in dem du einen Azurblauraben (Gralha-Azul) steuerst, um Araukarien zu pflanzen und zu gießen.',
+        url: 'https://binootto.github.io/gralhaazul/',
+        cta: 'Spiel Öffnen',
+        variant: 'magenta',
+      },
+      {
+        title: 'Frequenz-Radar',
+        badge: 'CANVAS / AUDIO',
+        desc: 'Interaktives HTML5-Canvas- und Web-Audio-API-Minispiel als maßgeschneidertes kreatives Experiment.',
+        url: 'https://binootto.github.io/thauane/',
+        cta: 'Spiel Öffnen',
+        variant: '',
+      },
+      {
+        title: 'Masmorra',
+        badge: 'PUZZLE / SPIEL',
+        desc: 'Dungeon-Logik-Puzzlespiel entwickelt für den Browser.',
+        url: 'https://binootto.github.io/masmorra/',
+        cta: 'Spiel Öffnen',
+        variant: 'green',
+      },
+      {
+        title: 'Pico Paraná',
+        badge: 'EXPEDITION / CANVAS',
+        desc: 'Wander-Expeditionsspiel auf den höchsten Gipfel Südbrasiliens.',
+        url: 'https://binootto.github.io/picoparana/',
+        cta: 'Spiel Öffnen',
+        variant: 'magenta',
+      },
+    ],
+    contactCards: {
+      phoneTitle: 'Telefon & WhatsApp',
+      phoneSub: <>Direkter Mobilkontakt für Vorstellungsgespräche, technische Gespräche und Projektanfragen: <strong>+55 (42) 99909-5468</strong>.</>,
+      whatsappCta: 'Nachricht via WhatsApp Web',
+      copyPhoneCta: 'Nummer Kopieren',
+      linkedinTitle: 'LinkedIn-Profil',
+      linkedinSub: 'Vernetze dich auf LinkedIn, um Empfehlungen, Karrieremeilensteine und berufliche Updates einzusehen.',
+      linkedinCta: 'LinkedIn Öffnen',
+      githubTitle: 'GitHub & Code',
+      githubSub: 'Entdecke Repositories, Web-Experimente, Automatisierungsskripte und interaktive UI-Prototypen.',
+      githubCta: 'GitHub Öffnen',
+      photoTitle: 'Professioneller Fotograf',
+      photoSub: <>Visuelles Storytelling und Multimediaproduktion mit klassischer Fotografie, Action-Aufnahmen per <strong>GoPro</strong> und zertifizierter Luftbild-Kinematografie mit <strong>DJI Air 3</strong> — inklusive Color Grading, Bildkomposition und Postproduktion.</>,
+      photoCta: 'Instagram @shotsbybinotto',
+      ytTitle: 'YouTube-Gaming-Kanal',
+      ytSub: <>Gaming-Sessions, Walkthroughs und Gameplay-Highlights aus meinen Spielen — aufgenommen, geschnitten und geteilt auf <strong>@binottera</strong>.</>,
+      ytCta: 'YouTube @binottera',
+      vcfTitle: 'Digitale Visitenkarte',
+      vcfSub: <>Lade eine sofort importierbare <strong>.vcf (vCard)</strong>-Datei mit Telefonnummer, Standort, LinkedIn und Profilübersicht herunter.</>,
+      vcfCta: 'vCard Herunterladen (.vcf)',
+    },
+    cliWelcome: `Willkommen! Gib <span class="c-cos">help</span> ein und drücke <span class="c-gold">Enter</span>, um den interaktiven Lebenslauf von <span class="c-sin">Luiz Matheus Binotto</span> zu erkunden.<br><span class="c-muted">Tipps: <span class="c-gold">Tab</span> zur Autovervollständigung • <span class="c-gold">↑/↓</span> für Verlauf • <span class="c-gold">ESC</span> zum Schließen.</span>`,
+    cliHelp: `
+      <div><span class="c-gold">Hauptbefehle:</span></div>
+      <div>• <span class="c-cos">help</span>             — Verfügbare Befehle auflisten</div>
+      <div>• <span class="c-cos">whoami</span>           — Kurzprofil &amp; Zusammenfassung</div>
+      <div>• <span class="c-cos">experience</span>       — Beruflicher Werdegang ( Dimensa/TOTVS usw.)</div>
+      <div>• <span class="c-cos">stack</span>            — Technischer Stack, Datenbanken, BPM, Netzwerke &amp; Dev</div>
+      <div>• <span class="c-cos">education</span>        — Akademische Abschlüsse &amp; Zertifizierungen</div>
+      <div>• <span class="c-cos">microprojects</span>    — Kompakte Tools, 3D-Viewer &amp; Utilities (DICOM, Ibitiraquire, MacCleanOrganizer)</div>
+      <div>• <span class="c-cos">playground</span>       — Browser-Spiele &amp; 3D-Labore (Masmorra, Pico Paraná usw.)</div>
+      <div>• <span class="c-cos">contact</span>          — WhatsApp, LinkedIn, GitHub, Instagram &amp; vCard</div>
+      <div>• <span class="c-cos">goto &lt;bereich&gt;</span>   — Terminal schließen &amp; zu <span class="c-sin">home</span>, <span class="c-sin">experience</span>, <span class="c-sin">stack</span>, <span class="c-sin">microprojects</span>, <span class="c-sin">playground</span> oder <span class="c-sin">contact</span> wechseln</div>
+      <div>• <span class="c-cos">clear</span>            — Terminal-Ausgabe leeren</div>
+      <div>• <span class="c-cos">exit</span>             — Terminal-Fenster schließen</div>
+      <div style="margin-top:6px;"><span class="c-muted">💡 Psst... Neugierige entdecken auch ein paar versteckte Befehle (probiere <span class="c-tan">coffee</span>, <span class="c-tan">matrix</span>, <span class="c-tan">python</span> oder <span class="c-tan">sudo hire-me</span>).</span></div>
+    `,
+    cliWhoami: `
+      <div><span class="c-sin">Luiz Matheus Binotto</span> <span class="c-muted">| Application Analyst I &amp; System-/Prozessanalyst</span></div>
+      <div>Standort: <span class="c-gold">Ponta Grossa, PR, Brasilien</span> • Doppelte Staatsbürgerschaft (<span class="c-cos">Deutsch / Europäisch &amp; Brasilianisch</span>)</div>
+      <div style="margin-top:4px;">Spezialist für Cloud-Healthcare-SaaS-Ökosysteme (EHR, RIS, PACS, TISS/TUSS), B2B-Finanz- und Versicherungsplattformen (Quiver / Dimensa TOTVS), As-Is/To-Be-Prozessoptimierung, komplexe SQL-Diagnostik, ITSM/ITIL-Governance und Full-Stack-Webentwicklung. Zudem zertifizierter Drohnenpilot (DJI Air 3) &amp; Fotograf (<span class="c-tan">@shotsbybinotto</span>).</div>
+    `,
+    cliExperience: `
+      <div class="cli-item-block"><span class="c-cos">[Aug 2020 — Mai 2026]</span> <strong>Support Analyst II</strong> @ <span class="c-cos">Dimensa / TOTVS</span><br><span class="c-muted">Geschäftskritische B2B-Versicherungsmakler-Plattformen (Quiver Plus, MAX, IN, Virtual), Multicálculo, SQL-Diagnostik, ERP Go-Live &amp; ITSM/ITIL.</span></div>
+      <div class="cli-item-block"><span class="c-sin">[Jul 2019 — Okt 2019]</span> <strong>Junior Systems Developer</strong> @ <span class="c-cos">Minhas Audiências</span><br><span class="c-muted">Full-Stack-Entwicklung einer Legal-SaaS-Plattform mit Node.js, AngularJS, MongoDB und RESTful APIs.</span></div>
+      <div class="cli-item-block"><span class="c-tan">[Set 2018 — Apr 2019]</span> <strong>Analista di Supporto Tecnico Junior</strong> @ <span class="c-cos">Medcloud</span><br><span class="c-muted">Supporto implementazione PACS, flussi DICOM su rete locale (LAN), triage cloud SaaS N1/N2 e formazione utenti.</span></div>
+      <div class="cli-item-block"><span class="c-gold">[Apr 2018 — Sep 2018]</span> <strong>Junior IT Support</strong> @ <span class="c-cos">Grupo Marista</span><br><span class="c-muted">LAN/WAN-Infrastruktur, Zugriffsrichtlinien und Unternehmens-Arbeitsplatzsupport.</span></div>
+      <div class="cli-item-block"><span class="c-sin">[Feb 2016 — Dez 2017]</span> <strong>IT Support Assistent (Praktikant)</strong> @ <span class="c-cos">Continental</span><br><span class="c-muted">Werk- und Corporate-IT-Support, industrielle Datenerfassung, globale Compliance und soziale Computerspende-Projekte.</span></div>
+      <div class="cli-item-block"><span class="c-cos">[Jan 2015 — Dez 2015]</span> <strong>IT Support Assistent (Praktikant)</strong> @ <span class="c-cos">Prefeitura Municipal de Carambeí</span><br><span class="c-muted">Öffentliche Verwaltungssysteme, Router/Switches und Backup-Routinen.</span></div>
+    `,
+    cliStack: `
+      <div><span class="c-sin">Daten &amp; BI:</span> SQL, PostgreSQL, NoSQL, MongoDB, Power BI, Excel Fortgeschritten</div>
+      <div><span class="c-cos">BPM, Governance &amp; ERP:</span> As-Is / To-Be Prozessmodellierung, Prozessoptimierung, ITSM / ITIL, SLA / KPI Management, SAP MM</div>
+      <div><span class="c-gold">Infrastruktur &amp; Netzwerke:</span> Windows &amp; Linux Administration, Virtualisierung, Netzwerksicherheit, IoT, TCP/IP &amp; Cloud</div>
+      <div><span class="c-tan">Web &amp; Programmierung:</span> JavaScript, Python, Node.js, Angular, React, REST APIs</div>
+    `,
+    cliEducation: `
+      <div class="cli-item-block"><span class="c-cos">[2022 – Heute | Laufend]</span> <strong>Bachelor (B.Tech) in Managementprozessen</strong><br><span class="c-muted">Schwerpunkt: Business Analytical Intelligence, Prozessmodellierung &amp; -optimierung, Governance &amp; Compliance.</span></div>
+      <div class="cli-item-block"><span class="c-sin">[2022 – 2024 | Abgeschlossen]</span> <strong>Postgraduale Spezialisierung in Computernetzwerken</strong><br><span class="c-muted">Schwerpunkt: Unternehmensnetzwerkarchitektur, Sicherheit, Protokolle &amp; hochverfügbare IT-Infrastruktur.</span></div>
+      <div class="cli-item-block"><span class="c-sin">[2015 – 2017 | Abgeschlossen]</span> <strong>Bachelor (B.Tech) in Systemanalyse &amp; Softwareentwicklung</strong><br><span class="c-muted">Schwerpunkt: Software Engineering, Web-Systemarchitektur, SQL-Datenbanken &amp; Informationssicherheit.</span></div>
+      <div class="cli-item-block"><span class="c-gold">[Zertifikate &amp; Sprachen]</span> Englisch-Sprachstudium (CCAA — Laufend) • Exzellenz im Kundenservice (V2 Consulting, 02/2021)</div>
+    `,
+    cliMicroProjects: `
+      <div class="cli-item-block"><span class="c-cos">1. DICOM-Gateway-Simulationsarchitektur</span> — Containerisiertes Medizinbild-Gateway mit pydicom, DCMTK storescu/storescp und Orthanc PACS.<br>Repo: <a href="https://github.com/binootto/DICOM-GATEWAY-SIMULATION-ARCHITECTURE-WSL2" target="_blank" rel="noopener noreferrer">https://github.com/binootto/DICOM-GATEWAY-SIMULATION-ARCHITECTURE-WSL2</a></div>
+      <div class="cli-item-block"><span class="c-sin">2. GLB-Modell-Inspektor</span> — Schlanker Web-Viewer für 3D-GLB-Modelle.<br>Repo: <a href="https://github.com/binootto/glbviewer3d" target="_blank" rel="noopener noreferrer">https://github.com/binootto/glbviewer3d</a> • Demo: <a href="https://binootto.github.io/glbviewer3d/" target="_blank" rel="noopener noreferrer">https://binootto.github.io/glbviewer3d/</a></div>
+      <div class="cli-item-block"><span class="c-cos">3. Interaktives CLI-Portfolio</span> — CLI-Modus mit Navigation, Verlauf und Mini-Python-Prompt.<br>Repo: <a href="https://github.com/binootto/binootto.github.io" target="_blank" rel="noopener noreferrer">https://github.com/binootto/binootto.github.io</a> • App: <a href="https://binootto.github.io/" target="_blank" rel="noopener noreferrer">https://binootto.github.io/</a></div>
+      <div class="cli-item-block"><span class="c-tan">4. Ibitiraquire 3D-Gelände &amp; Routen</span> — Interaktiver 3D-Gelände- und Routen-Viewer.<br>Demo: <a href="https://binootto.github.io/ibitiraquire-3d-viewer/" target="_blank" rel="noopener noreferrer">https://binootto.github.io/ibitiraquire-3d-viewer/</a></div>
+      <div class="cli-item-block"><span class="c-sin">5. MacCleanOrganizer</span> — Python-Desktop-Dateiorganisator mit dunkler macOS-Terminal-UI (CustomTkinter), Root-Scan, Sortierung nach Endung, Überschreibschutz und sicherem Undo.<br>Repo: <a href="https://github.com/binootto/MacCleanOrganizer" target="_blank" rel="noopener noreferrer">https://github.com/binootto/MacCleanOrganizer</a> • Site: <a href="https://binootto.github.io/MacCleanOrganizer/" target="_blank" rel="noopener noreferrer">https://binootto.github.io/MacCleanOrganizer/</a></div>
+      <div class="cli-item-block"><span class="c-cos">6. Web Scraper Binotto</span> — Scraper und lokale App (z. B. 127.0.0.1:8000 unter WSL2) mit Python (.venv, pip), FastAPI, Uvicorn, Pydantic, asynchronem httpx, Playwright, BeautifulSoup4 mit lxml, CSV-/XLSX-/HTML-Export und Jinja2.<br>Repo: <a href="https://github.com/binootto/webscrapperbinotto" target="_blank" rel="noopener noreferrer">https://github.com/binootto/webscrapperbinotto</a> • Site: <a href="https://binootto.github.io/webscrapperbinotto/" target="_blank" rel="noopener noreferrer">https://binootto.github.io/webscrapperbinotto/</a></div>
+    `,
+    cliPlayground: `
+      <div class="cli-item-block"><span class="c-cos">1. Masmorra (Puzzle)</span> — Dungeon-Logikspiel für den Browser.<br>Starten: <a href="https://binootto.github.io/masmorra/" target="_blank" rel="noopener noreferrer">https://binootto.github.io/masmorra/</a></div>
+      <div class="cli-item-block"><span class="c-sin">2. Pico Paraná (Abenteuer)</span> — Besteige den höchsten Gipfel Südbrasiliens.<br>Starten: <a href="https://binootto.github.io/picoparana/" target="_blank" rel="noopener noreferrer">https://binootto.github.io/picoparana/</a></div>
+      <div class="cli-item-block"><span class="c-cos">3. Hüterin der Araukarien (Öko-Spiel)</span> — Aufforstung in den Araukarienwäldern von Paraná.<br>Starten: <a href="https://binootto.github.io/gralhaazul/" target="_blank" rel="noopener noreferrer">https://binootto.github.io/gralhaazul/</a></div>
+      <div class="cli-item-block"><span class="c-tan">4. 3D-Magie-Assistent (WebGL)</span> — Interaktives arkanes Zauberbuch &amp; 3D-Assistent.<br>Starten: <a href="https://binootto.github.io/bruxoarcano/" target="_blank" rel="noopener noreferrer">https://binootto.github.io/bruxoarcano/</a></div>
+      <div class="cli-item-block"><span class="c-sin">5. Ibitiraquire 3D Viewer (WebGL)</span> — Topografischer 3D-Gelände-Explorer für Ibitiraquire.<br>Starten: <a href="https://binootto.github.io/ibitiraquire-3d-viewer/" target="_blank" rel="noopener noreferrer">https://binootto.github.io/ibitiraquire-3d-viewer/</a></div>
+      <div class="cli-item-block"><span class="c-gold">6. Frequenz-Radar (Signal Lab)</span> — Interaktives Canvas- und Audio-Experiment.<br>Starten: <a href="https://binootto.github.io/thauane/" target="_blank" rel="noopener noreferrer">https://binootto.github.io/thauane/</a></div>
+    `,
+    cliContact: `
+      <div>• <span class="c-cos">Telefon / WhatsApp:</span> <a href="https://web.whatsapp.com/send?phone=5542999095468" target="_blank" rel="noopener noreferrer">+55 (42) 99909-5468</a></div>
+      <div>• <span class="c-sin">LinkedIn:</span> <a href="https://www.linkedin.com/in/matheus-binotto-b944622ba/" target="_blank" rel="noopener noreferrer">linkedin.com/in/matheus-binotto-b944622ba</a></div>
+      <div>• <span class="c-sin">GitHub:</span> <a href="https://github.com/Binotto" target="_blank" rel="noopener noreferrer">github.com/Binotto</a></div>
+      <div>• <span class="c-tan">Gaming &amp; Gameplays (YouTube):</span> <a href="https://www.youtube.com/@binottera" target="_blank" rel="noopener noreferrer">youtube.com/@binottera</a></div>
+      <div>• <span class="c-tan">Fotografie &amp; Drohne:</span> <a href="https://www.instagram.com/shotsbybinotto/" target="_blank" rel="noopener noreferrer">@shotsbybinotto</a></div>
+    `,
+    cliSudoHire: `
+      <div><span class="c-cos">[sudo] Passwort für Recruiter: ********</span></div>
+      <div><span class="c-sin">✔ Berechtigung erteilt!</span> Einstellungsprotokoll für <span class="c-gold">Luiz Matheus Binotto</span> wird initialisiert...</div>
+      <div style="margin-top:4px;">• Analytische Denkweise + über 10 Jahre Erfahrung in Healthcare SaaS, B2B FinTech/Versicherung &amp; IT-Infrastruktur: <span class="c-cos">VERIFIZIERT</span></div>
+      <div>• Bereit, Prozesse zu optimieren, komplexe SQL-Abfragen zu schreiben und robuste Lösungen zu liefern: <span class="c-cos">BESTÄTIGT</span></div>
+      <div style="margin-top:6px;">Direktkanäle freigeschaltet → <a href="https://web.whatsapp.com/send?phone=5542999095468" target="_blank" rel="noopener noreferrer">WhatsApp Web (+55 42 99909-5468)</a> • <a href="https://www.linkedin.com/in/matheus-binotto-b944622ba/" target="_blank" rel="noopener noreferrer">LinkedIn-Profil</a> • <a href="https://github.com/Binotto" target="_blank" rel="noopener noreferrer">GitHub</a></div>
+    `,
+    cliCoffee: `
+      <div class="cli-ascii">      (  )   (   )  )
+       ) (   )  (  (
+       ( )  (    ) )
+       _____________
+      &lt;_____________&gt; ___
+      |             |/ _ \
+      |   KAFFEE    | | | |
+      |   200 OK    |_| |_|
+      |             |\___/
+      \_____________/</div>
+      <div><span class="c-gold">Systemstatus:</span> Verwandelt seit 2015 Koffein in saubere SQL-Abfragen, As-Is/To-Be-Workflows und resiliente Web-Apps. ☕⚡</div>
+    `,
+    cliMatrixOn: `<span class="c-cos">Wach auf, Neo...</span> Matrix-Design aktiviert. Gib erneut <span class="c-cos">matrix</span> ein, um das Standard-Design wiederherzustellen.`,
+    cliMatrixOff: `<span class="c-sin">Von der Matrix getrennt.</span> Standard-Cyberpunk-Glass-Design wiederhergestellt.`,
+    cliPythonBanner: `<span class="c-gold">Python 3.12.0 (Browser-Sandbox-REPL)</span> — Teste Ausdrücke wie <span class="c-cos">2 + 2</span>, <span class="c-cos">8 * (4 + 3)</span> oder <span class="c-cos">print("Hallo!")</span>. Gib <span class="c-tan">exit()</span> zum Beenden ein.`,
+    cliPythonExit: `<span class="c-muted">Interaktive Python-Konsole beendet.</span>`,
+    cliRmRfAlert: `<span class="c-tan">⚠️ KRITISCHE WARNUNG: Systemdateien werden gelöscht...</span>`,
+    cliRmRfJoke: `Ups... Nur ein Scherz! 😉 Struktur wird wiederhergestellt...`,
+    cliRmRfRestored: `<span class="c-cos">[✔] System zu 100 % wiederhergestellt!</span>`,
+    cliGotoUsage: `Verwendung: <span class="c-cos">goto &lt;bereich&gt;</span> — Verfügbare Bereiche: <span class="c-sin">home</span>, <span class="c-sin">experience</span>, <span class="c-sin">stack</span>, <span class="c-sin">playground</span> oder <span class="c-sin">contact</span>.`,
+    cliGotoSuccess: (sec: string) => `Navigiere zu <span class="c-cos">${sec}</span>...`,
+    cliNotFound: (cmd: string) => `Befehl nicht gefunden: <span class="c-tan">${cmd}</span>. Gib <span class="c-cos">help</span> ein, um verfügbare Befehle anzuzeigen.`,
+  },
+};
+
+export function escapeHtml(raw: string): string {
+  return raw
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
