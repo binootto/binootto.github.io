@@ -1,0 +1,74 @@
+# Dependências e builds
+node_modules/
+dist/
+dist-ssr/
+build/
+coverage/
+*.tsbuildinfo
+
+# Variáveis de ambiente e segredos locais
+.env
+.env.*
+!.env.example
+!.env.template
+*.local
+
+# Chaves privadas, certificados, credenciais e tokens
+*.pem
+*.key
+*.crt
+*.cer
+*.pfx
+*.p12
+*.jks
+*.keystore
+*.der
+*.asc
+*.gpg
+id_rsa
+id_rsa.pub
+id_ed25519
+id_ed25519.pub
+*secret*
+*secrets*
+*credential*
+*credentials*
+*token*
+.npmrc
+.pypirc
+service-account*.json
+
+# Dumps de banco de dados, backups e arquivos sensíveis locais
+*.sqlite
+*.sqlite3
+*.db
+*.sql
+*.dump
+*.bak
+*.backup
+*.zip
+*.tar
+*.tar.gz
+*.tgz
+*.7z
+*.rar
+
+# Logs e caches locais
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+.cache/
+.parcel-cache/
+.eslintcache
+
+# Arquivos de sistema e IDEs
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
+!.vscode/tasks.json
+.idea/
+*.swp
+*.swo
